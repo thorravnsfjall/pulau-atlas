@@ -1,0 +1,592 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PULAU · Plat II — Data Harvester</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Antonio:wght@300;400;500&family=Fraunces:ital,opsz,wght@0,9..144,200;0,9..144,300;0,9..144,400;0,9..144,500;1,9..144,300;1,9..144,400&family=JetBrains+Mono:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#f4ecdc; --paper-deep:#ebe1cb; --paper-soft:#faf4e4; --paper-warm:#f0e6d0;
+  --line:#d5c6a5; --line-2:#b8a478;
+  --ink:#2a2420; --ink-dim:#6b5f4f; --ink-faint:#a89578;
+  --jungle:#2a5d4e; --teak:#b8612e; --teak-deep:#965025; --sky:#5d92b1;
+  --serif:'Fraunces',Georgia,serif; --mono:'JetBrains Mono',monospace; --display:'Antonio',sans-serif;
+}
+*{box-sizing:border-box; margin:0; padding:0;}
+html,body{background:var(--paper); color:var(--ink); font-family:var(--serif);}
+body::before{content:''; position:fixed; inset:0; z-index:0; pointer-events:none; opacity:1;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.16 0 0 0 0 0.14 0 0 0 0 0.12 0 0 0 0.04 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");}
+.wrap{position:relative; z-index:1; max-width:980px; margin:0 auto; padding:44px 28px 80px;}
+.mark{font-family:var(--mono); font-size:9px; letter-spacing:.35em; color:var(--teak); text-transform:uppercase; margin-bottom:8px;}
+h1{font-style:italic; font-weight:200; font-size:34px; line-height:1.05;}
+h1 b{font-weight:500;}
+.sub{font-style:italic; font-size:13px; color:var(--ink-dim); margin-top:7px; line-height:1.5; max-width:640px;}
+.rules{margin-top:12px; font-family:var(--mono); font-size:9px; letter-spacing:.14em; text-transform:uppercase; color:var(--teak-deep);
+  border:1px solid rgba(184,97,46,.4); background:rgba(184,97,46,.09); border-radius:999px; display:inline-block; padding:6px 16px;}
+section{margin-top:30px; border:1px solid var(--line); background:var(--paper-soft); border-radius:3px; padding:20px 22px;
+  box-shadow:0 1px 0 rgba(68,54,38,.05);}
+section h2{font-family:var(--mono); font-size:10px; letter-spacing:.3em; text-transform:uppercase; color:var(--ink-dim); margin-bottom:14px;}
+section h2 .n{color:var(--teak); margin-right:8px;}
+.row{display:flex; gap:10px; flex-wrap:wrap; align-items:center;}
+button{font-family:var(--mono); font-size:10px; letter-spacing:.18em; text-transform:uppercase; color:var(--teak-deep);
+  background:var(--paper-warm); border:1px solid var(--line-2); border-radius:2px; padding:9px 16px; cursor:pointer;}
+button:hover{background:var(--paper-deep); border-color:var(--teak);}
+button:disabled{opacity:.45; cursor:default;}
+button.primary{background:var(--teak); color:var(--paper-soft); border-color:var(--teak-deep);}
+button.primary:hover{background:var(--teak-deep);}
+input[type=text]{flex:1; min-width:320px; font-family:var(--mono); font-size:11.5px; color:var(--ink);
+  background:#fffdf6; border:1px solid var(--line-2); border-radius:2px; padding:9px 12px;}
+input[type=text]::placeholder{color:var(--ink-faint);}
+.presets{display:flex; gap:8px; flex-wrap:wrap; margin-bottom:12px;}
+.preset{font-family:var(--mono); font-size:9.5px; letter-spacing:.08em; padding:7px 12px; border:1px dashed var(--line-2);
+  border-radius:2px; cursor:pointer; color:var(--ink-dim); background:transparent;}
+.preset:hover{color:var(--teak-deep); border-color:var(--teak);}
+.preset small{display:block; letter-spacing:.02em; color:var(--ink-faint); margin-top:2px; text-transform:none;}
+.hint{font-size:12.5px; font-style:italic; color:var(--ink-dim); margin-top:10px; line-height:1.55;}
+#layers{margin-top:14px; display:none; max-height:440px; overflow-y:auto;}
+.layer.hit{background:rgba(184,97,46,.08);}
+.layer.hit:hover{background:var(--paper-deep);}
+#layerFilter{width:100%; min-width:0; margin:0 0 8px; font-family:var(--mono); font-size:11px; padding:7px 10px;
+  background:#fffdf6; border:1px solid var(--line-2); border-radius:2px; color:var(--ink); position:sticky; top:0;}
+.layer{display:flex; align-items:center; gap:10px; padding:7px 10px; border-bottom:1px dotted var(--line); font-size:13px;}
+.layer:hover{background:var(--paper-warm);}
+.layer input{accent-color:var(--teak);}
+.layer .meta{font-family:var(--mono); font-size:9px; color:var(--ink-faint); letter-spacing:.06em; margin-left:auto; white-space:nowrap;}
+.layer .go{margin-left:8px;}
+.svc{cursor:pointer; color:var(--teak-deep);}
+.svc:hover{text-decoration:underline;}
+#log{font-family:var(--mono); font-size:10.5px; line-height:1.75; background:#26211b; color:#d9cdb4;
+  border-radius:3px; padding:14px 16px; height:300px; overflow-y:auto; white-space:pre-wrap; word-break:break-all;}
+#log .ok{color:#9fc78f;} #log .err{color:#e08b6d;} #log .dim{color:#8a7d68;} #log .url{color:#8fb6cc;}
+.steps{counter-reset:st; font-size:13.5px; line-height:1.7;}
+.steps li{list-style:none; margin-bottom:10px; padding-left:34px; position:relative;}
+.steps li::before{counter-increment:st; content:counter(st,decimal-leading-zero); position:absolute; left:0; top:2px;
+  font-family:var(--mono); font-size:10px; color:var(--teak); letter-spacing:.1em;}
+.steps b{font-weight:500;}
+.steps code{font-family:var(--mono); font-size:11px; background:var(--paper-warm); border:1px solid var(--line); padding:1px 5px; border-radius:2px;}
+.foot{margin-top:34px; font-family:var(--mono); font-size:8.5px; letter-spacing:.3em; text-transform:uppercase; color:var(--ink-faint); text-align:center; line-height:2;}
+details{margin-top:10px;} summary{cursor:pointer; font-family:var(--mono); font-size:10px; letter-spacing:.2em; text-transform:uppercase; color:var(--teak-deep);}
+details .steps{margin-top:12px;}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="mark">Pulau — Vita Nova · Plat II · Field Tool 01</div>
+  <h1><b>Data</b> Harvester</h1>
+  <p class="sub">Runs in your browser, where the zoning portals are reachable. It probes a portal's map services, pages every feature out of the layers you pick, and saves official GeoJSON — plus a manifest — straight into <code>data-in/</code>. Nothing is drawn, guessed, or invented.</p>
+  <div class="rules">Official vectors only · raster-only layers become WMS notes · never trace</div>
+
+  <section>
+    <h2><span class="n">01</span>Output folder</h2>
+    <div class="row">
+      <button id="pickBtn" class="primary">Choose data-in/ folder</button>
+      <span id="pickState" class="hint" style="margin-top:0">No folder picked — files will fall back to your Downloads.</span>
+    </div>
+    <p class="hint">Pick <code>Vita Nova Land/pulau-bali/data-in/</code> so harvested files land directly in the project.</p>
+  </section>
+
+  <section>
+    <h2><span class="n">02</span>Portal / service endpoint</h2>
+    <div class="presets" id="presets"></div>
+    <div class="row">
+      <input type="text" id="url" placeholder="https://…/arcgis/rest/services  ·  https://…/MapServer  ·  https://…/geoserver/ows">
+      <button id="probeBtn" class="primary">Probe</button>
+    </div>
+    <p class="hint">Preset addresses are educated candidates — the Probe tells you what actually answers. If none do, sniff the real endpoint (guide below) or use the portal's own download panel (SIMTARU → <i>Unduhan</i>).</p>
+    <div id="layers"></div>
+    <div class="row" style="margin-top:14px; display:none;" id="harvestRow">
+      <button id="harvestBtn" class="primary">Harvest selected layers</button>
+      <button id="zoneBtn">Tick zoning layers</button>
+      <button id="allBtn">Select all</button>
+      <button id="noneBtn">Select none</button>
+    </div>
+  </section>
+
+  <section>
+    <h2><span class="n">03</span>Log</h2>
+    <div id="log"></div>
+  </section>
+
+  <section>
+    <h2><span class="n">04</span>Field guide</h2>
+    <ol class="steps">
+      <li><b>Pick the output folder</b> (step 01), then <b>Probe</b> a preset. If a service list appears, click a service to open its layers, tick the zoning ones (pola ruang / RDTR / zonasi), and <b>Harvest</b>.</li>
+      <li>Each layer is paged completely (<code>resultOffset</code> / <code>startIndex</code>) until the server has nothing left — counts are shown live in the log.</li>
+      <li>Files are named <code>&lt;portal&gt;__&lt;layer&gt;__&lt;date&gt;.geojson</code>; a <code>_manifest…json</code> records portal, URL, count and retrieval date for every pull. Leave all names as-is.</li>
+      <li>Done? Tell Claude data is in — the next scheduled run inventories and normalizes it.</li>
+    </ol>
+    <details>
+      <summary>If probes fail — sniff the real endpoint (2 min)</summary>
+      <ol class="steps">
+        <li>Open the portal's map page in Chrome. Press <code>F12</code> → <b>Network</b> tab, filter <code>query</code> (ArcGIS) or <code>GetFeature</code>/<code>wfs</code> (GeoServer).</li>
+        <li>Pan/zoom the map or toggle the RDTR layer so it fetches data.</li>
+        <li>Right-click a matching request → Copy URL — and just paste the <b>whole</b> thing above: the harvester trims query URLs, extracts WFS layer names, and flags WMS/tile URLs as raster automatically.</li>
+        <li>If every request is a <code>.png</code>/tile image, that layer is <b>raster-only (WMS)</b>: don't harvest — paste that URL above too and the tool writes the overlay note itself. Writing the note by hand instead? It <b>must</b> be named <code>wms__&lt;host&gt;__&lt;YYYY-MM-DD&gt;.note.txt</code> and contain a <code>url: &lt;full URL&gt;</code> line (optional <code>retrieved:</code> / <code>purpose:</code> lines) — any other name is invisible to the overlay registry (the pipeline aborts with the exact rename if it spots one). We overlay official rasters — we never trace them.</li>
+        <li>If the log says <b>CORS blocked</b>: the query URL still works in a normal tab — open it, save the response into <code>data-in/</code>, and record the URL in a note named after the saved file: <code>&lt;saved-name&gt;.note.txt</code> (e.g. <code>pola.geojson</code> → <code>pola.geojson.note.txt</code>) so it reads as drop provenance, not an overlay note. (Or run <code>python -m http.server</code> in the folder and open the harvester via <code>localhost</code>.)</li>
+      </ol>
+    </details>
+  </section>
+
+  <div class="foot">Pulau · Plat II — All-Bali Zoning · Harvester v1.3 · 2026<br>Every polygon traceable to an official source — that is the whole point.</div>
+</div>
+
+<script>
+'use strict';
+/* ---------- presets (candidates, unverified until probed) ---------- */
+const PRESETS = [
+  { id:'simtaru-badung', hunt:/RDTR|POLA|ZONASI|BADUNG/i, label:'SIMTARU Badung · RDTR 2023',
+    candidates:['https://simtaru-badung.citymap.id/arcgis/rest/services',
+                'https://simtaru-badung.citymap.id/server/rest/services',
+                'https://simtaru-badung.citymap.id/geoserver/ows'],
+    note:'endpoints unverified — sniff if silent' },
+  { id:'gistaru-rdtr', hunt:/_RDTR_51(0[1-8]|71)_|PROVINSI_?BALI|PARKIRAN/i, label:'GISTARU RDTR (ATR/BPN)',
+    candidates:['https://gistaru.atrbpn.go.id/arcgis/rest/services'],
+    note:'national RDTR viewer — RDTR folders look like 0NN_RDTR_PROVINSI_* and PARKIRAN/_RDTR_<bps4>_<name>/MapServer (Bangli=5106, Badung=5103); ArcGIS 10.8.1, some layers token-gated → if drilldown 403s, sniff rdtrinteraktif in DevTools' },
+  { id:'tarubali', hunt:/RTRW|POLA_?RUANG|ZONASI|BALI/i, label:'Tata Ruang Prov. Bali',
+    candidates:['https://tarubali.baliprov.go.id/arcgis/rest/services',
+                'https://tarubali.baliprov.go.id/geoserver/ows'],
+    note:'province RTRW' },
+  { id:'gistaru-bali-prov', hunt:/RTRW|POLA_?RUANG|ZONASI|BALI/i, label:'GISTARU Bali · RTRW Prov (Perda 2/2023)',
+    candidates:['https://gistarubali.id/geoserver/ows',
+                'https://gistarubali.id/arcgis/rest/services',
+                'http://baliprov.ina-sdi.or.id:8080/geoserver/ows'],
+    note:'PUPRKIM province viewer w/ per-kabupaten pola ruang (all 9 incl. Bangli) + ketentuan khusus; site live 2026-07-11, service paths unverified → sniff if silent; 3rd = 2018 INA-SDI node, may be dead' },
+  { id:'bangli-rdtr', hunt:/_RDTR_5106_|PARKIRAN|BATUR|BANGLI/i, label:'RDTR Bangli · Geopark Batur (Perbup 6/2024)',
+    candidates:['https://gistaru.atrbpn.go.id/arcgis/rest/services'],
+    note:'kab. portal wangitarumenyan.banglikab.go.id SUSPENDED (checked 2026-07-11) → RDTR likely only on GISTARU national: hunt _RDTR_5106_* in the drilldown, else sniff rdtrinteraktif w/ WP Geopark Batur open' },
+  { id:'denpasar-rdtr', hunt:/_RDTR_5171_|PARKIRAN|DENPASAR/i, label:'RDTR Kota Denpasar · 5 WP (100%)',
+    candidates:['https://gistaru.atrbpn.go.id/arcgis/rest/services'],
+    note:'5 perwali RDTRs — WP Utara 1/2022 · Timur 7/2023 · Selatan 8/2023 · Barat 59/2022 · Tengah 58/2022 (INVENTORY §1b) → hunt _RDTR_5171_* on GISTARU national; city GeoServer = the «Geoportal Kota Denpasar» preset' },
+  { id:'gianyar-rdtr', hunt:/_RDTR_5104_|PARKIRAN|UBUD|SUKAWATI|TEGALL?ALANG|PAYANGAN|BLAHBATUH|TAMPAKSIRING|GIANYAR/i, label:'RDTR Gianyar · 7 per Feb-2026 note',
+    candidates:['https://gistaru.atrbpn.go.id/arcgis/rest/services'],
+    note:'Ubud 7/2023 · Sukawati 24/2023 · Tegalalang 1/2024 · Payangan 23/2023 established; Gianyar/Blahbatuh/Tampaksiring pending-verify (INVENTORY §1b) → hunt _RDTR_5104_*; no kab portal documented — sniff rdtrinteraktif if GISTARU silent' },
+  { id:'tabanan-rdtr', hunt:/_RDTR_5102_|PARKIRAN|TABANAN|SELEMADEG|TANAH_?LOT/i, label:'RDTR Tabanan · 2 (+8 in process)',
+    candidates:['https://gistaru.atrbpn.go.id/arcgis/rest/services'],
+    note:'Kaw. Perkotaan Tabanan 101/2023 · Selemadeg Barat 20/2024 established, 8 in process incl. Tanah Lot KEP (INVENTORY §1b) → hunt _RDTR_5102_*; no kab portal documented — sniff if silent' },
+  { id:'buleleng-rdtr', hunt:/_RDTR_5108_|PARKIRAN|SINGARAJA|BATU_?AMPAR|BULELENG/i, label:'RDTR Buleleng · 2 (+5 in process)',
+    candidates:['https://gistaru.atrbpn.go.id/arcgis/rest/services'],
+    note:'Kaw. Terpadu Batu Ampar 37/2023 · Kaw. Perkotaan Singaraja 5/2021 (INVENTORY §1b) → hunt _RDTR_5108_*; no kab portal documented — sniff if silent' },
+  { id:'karangasem-rdtr', hunt:/_RDTR_5107_|PARKIRAN|AMLAPURA|KARANGASEM/i, label:'RDTR Karangasem · 2 (+7 in process)',
+    candidates:['https://gistaru.atrbpn.go.id/arcgis/rest/services'],
+    note:'Kaw. Perkotaan Amlapura 6/2023 · WP Karangasem 5/2024 (INVENTORY §1b) → hunt _RDTR_5107_*; no kab portal documented — sniff if silent' },
+  { id:'jembrana-rdtr', hunt:/_RDTR_5101_|PARKIRAN|NEGARA|MELAYA|JEMBRANA/i, label:'RDTR Jembrana · 2 (+5 in process)',
+    candidates:['https://gistaru.atrbpn.go.id/arcgis/rest/services'],
+    note:'Kaw. Perkotaan Negara 4/2023 · Melaya 7/2024 (INVENTORY §1b) → hunt _RDTR_5101_*; no kab portal documented — sniff if silent' },
+  { id:'denpasar-geoserver', hunt:/RDTR|POLA|ZONASI|LANDUSE|DENPASAR/i, label:'Geoportal Kota Denpasar',
+    candidates:['https://geoportal.denpasarkota.go.id/geoserver/ows',
+                'http://geoportal.denpasarkota.go.id:8080/geoserver/ows'],
+    note:'city geoserver (INA-SDI catalogue 2018: admin/landuse layers) — probe may be dead; Denpasar = priority 2 after Badung' },
+];
+let activePreset = null;
+const GENERIC_HUNT = /RDTR|RTRW|POLA_?RUANG|ZONASI|TATA_?RUANG/i; /* ranking aid only \u2014 nothing is hidden */
+function huntRe(){ return (activePreset && activePreset.hunt) || GENERIC_HUNT; }
+
+/* ---------- tiny dom + log ---------- */
+const $ = id => document.getElementById(id);
+const logEl = $('log');
+function log(msg, cls){
+  const t = new Date().toTimeString().slice(0,8);
+  const line = document.createElement('div');
+  if (cls) line.className = cls;
+  line.textContent = '[' + t + '] ' + msg;
+  logEl.appendChild(line); logEl.scrollTop = logEl.scrollHeight;
+}
+function today(){ return new Date().toISOString().slice(0,10); }
+function sanitize(s){ return String(s).replace(/[^\w.-]+/g,'_').replace(/^_+|_+$/g,'').slice(0,90) || 'layer'; }
+
+/* ---------- fetch helpers ---------- */
+async function getRaw(url, ms){
+  const ctl = new AbortController();
+  const timer = setTimeout(() => ctl.abort(), ms || 25000);
+  try { return await fetch(url, { signal: ctl.signal }); }
+  finally { clearTimeout(timer); }
+}
+async function getJSON(url, ms){
+  const r = await getRaw(url, ms);
+  if (!r.ok) throw new Error('HTTP ' + r.status);
+  return r.json();
+}
+function corsHint(e, url){
+  if (e && e.name === 'AbortError') return 'timed out';
+  if (e instanceof TypeError) return 'unreachable or CORS blocked — try the URL in a normal tab: ' + url;
+  return e && e.message ? e.message : String(e);
+}
+
+/* ---------- output ---------- */
+let dirHandle = null;
+const manifest = { tool:'harvester v1', retrieved: today(), pulls: [] };
+$('pickBtn').onclick = async () => {
+  if (!window.showDirectoryPicker){ log('This browser lacks the folder API — files will download to Downloads instead.', 'err'); return; }
+  try {
+    dirHandle = await window.showDirectoryPicker({ mode:'readwrite' });
+    $('pickState').textContent = 'Writing into: ' + dirHandle.name + '/';
+    log('Output folder set: ' + dirHandle.name + '/', 'ok');
+  } catch(e){ log('Folder pick cancelled.', 'dim'); }
+};
+async function saveFile(name, text){
+  if (dirHandle){
+    const fh = await dirHandle.getFileHandle(name, { create:true });
+    const w = await fh.createWritable(); await w.write(text); await w.close();
+  } else {
+    const blob = new Blob([text], { type:'application/json' });
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob); a.download = name;
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(a.href), 8000);
+  }
+}
+
+/* ---------- presets ui ---------- */
+const presetBox = $('presets');
+PRESETS.forEach(p => {
+  const b = document.createElement('button');
+  b.type = 'button'; b.className = 'preset';
+  b.innerHTML = p.label + '<small>' + p.note + '</small>';
+  b.onclick = () => { activePreset = p; probeCandidates(p); };
+  presetBox.appendChild(b);
+});
+
+/* ---------- probing ---------- */
+const layersBox = $('layers');
+function clearLayers(){ layersBox.innerHTML = ''; layersBox.style.display = 'none'; $('harvestRow').style.display = 'none'; }
+
+/* fast concurrent pre-check: which candidates answer at all? (8 s cap; reorders only, never drops) */
+async function quickCheck(c){
+  const base = normUrl(c);
+  const u = /\/(ows|wfs)$/i.test(base)
+    ? base + '?service=WFS&version=2.0.0&request=GetCapabilities'
+    : base + '?f=json';
+  try { const r = await getRaw(u, 8000); return r.ok; } catch(e){ return false; }
+}
+async function probeCandidates(p){
+  activePreset = p; /* self-claim: hunt-ranking + portal naming must not depend on caller order */
+  clearLayers();
+  log('Probing preset "' + p.label + '" — ' + p.candidates.length + ' candidate address(es)…');
+  let order = p.candidates;
+  if (p.candidates.length > 1){
+    const checks = await Promise.allSettled(p.candidates.map(quickCheck));
+    const alive = p.candidates.filter((c, i) => checks[i].status === 'fulfilled' && checks[i].value === true);
+    if (alive.length){
+      order = alive.concat(p.candidates.filter(c => !alive.includes(c)));
+      log('  pre-check: ' + alive.length + '/' + p.candidates.length + ' answered within 8 s — trying those first', 'dim');
+    } else {
+      log('  pre-check: nothing answered within 8 s — probing all sequentially (slow servers may still reply)', 'dim');
+    }
+  }
+  for (const c of order){
+    $('url').value = c;
+    const ok = await probe(c, true);
+    if (ok) return;
+  }
+  log('No candidate answered. Sniff the real endpoint (guide, step 04) or use the portal download panel.', 'err');
+}
+
+$('probeBtn').onclick = () => {
+  const u = $('url').value.trim(); if (!u) return;
+  if (activePreset){ /* pasted a different portal? drop the stale preset so naming + hunt stay honest */
+    let h = ''; try { h = new URL(u).hostname; } catch(e){}
+    const same = activePreset.candidates.some(c => { try { return new URL(c).hostname === h; } catch(e){ return false; } });
+    if (!same){ activePreset = null; log('Preset cleared — pasted URL is a different portal (files will be named by hostname).', 'dim'); }
+  }
+  probe(u, false);
+};
+
+function normUrl(u){ return u.replace(/[?#].*$/,'').replace(/\/+$/,''); }
+
+/* pasted-URL classifier: accepts full request URLs copied from DevTools */
+function classifyPasted(raw){
+  const q = raw.toLowerCase();
+  if (q.includes('service=wms') || q.includes('request=getmap') || /\/wmsserver/i.test(raw) ||
+      /\/tile\/\d+/i.test(raw) || /\.(png|jpe?g)(\?|$)/i.test(q))
+    return { kind:'wms', url: raw };
+  if (q.includes('request=getfeature')){
+    let tn = '';
+    try { for (const [k, v] of new URL(raw).searchParams) if (/^typenames?$/i.test(k)) tn = v; } catch(e){}
+    return { kind:'wfs-layer', url: raw.split('?')[0], typeName: tn };
+  }
+  const mq = raw.match(/^(.*?\/(?:MapServer|FeatureServer)\/\d+)\/query/i);
+  if (mq) return { kind:'arcgis-layer', url: mq[1] };
+  return null;
+}
+async function saveWmsNote(raw){
+  let host = 'portal'; try { host = new URL(raw).hostname; } catch(e){}
+  const name = 'wms__' + host + '__' + today() + '.note.txt';
+  await saveFile(name,
+    'RASTER-ONLY (WMS) OVERLAY NOTE - no vectors exist here to download; never trace.\n' +
+    'url: ' + raw + '\nretrieved: ' + today() + '\npurpose: official raster overlay for the viewer (Phase 4).\n');
+  log('Raster layer -> WMS overlay note saved: ' + name, 'ok');
+}
+
+async function probe(rawUrl, quiet){
+  const cls = classifyPasted(rawUrl);
+  if (cls){
+    if (cls.kind === 'wms'){
+      log('That URL is WMS/tile imagery — raster only. Not harvesting (we never trace).', 'err');
+      await saveWmsNote(rawUrl);
+      return false;
+    }
+    if (cls.kind === 'arcgis-layer'){
+      log('Pasted query URL trimmed to layer root: ' + cls.url, 'dim');
+      rawUrl = cls.url; $('url').value = cls.url;
+    }
+    if (cls.kind === 'wfs-layer'){
+      $('url').value = cls.url;
+      if (cls.typeName){
+        log('Pasted GetFeature URL — layer "' + cls.typeName + '" ready below.', 'ok');
+        renderWfsLayers(cls.url, [{ name: cls.typeName, title: cls.typeName + ' (from pasted URL)' }]);
+        return true;
+      }
+      return probeWfs(cls.url, quiet);
+    }
+  }
+  const url = normUrl(rawUrl);
+  clearLayers();
+  /* GeoServer / WFS */
+  if (/\/(ows|wfs|geoserver.*)$/i.test(url) || /service=wfs/i.test(rawUrl)){
+    return probeWfs(url, quiet);
+  }
+  /* ArcGIS */
+  try {
+    const j = await getJSON(url + '?f=json', 15000);
+    if (j.error) throw new Error(j.error.message || 'service error');
+    if (Array.isArray(j.layers) && (j.mapName !== undefined || j.serviceDescription !== undefined || url.match(/(Map|Feature)Server$/i))){
+      log('ArcGIS service: ' + url, 'ok');
+      renderArcgisLayers(url, j.layers);
+      return true;
+    }
+    if (j.services || j.folders){
+      log('ArcGIS services root: ' + url, 'ok');
+      renderArcgisRoot(url, j);
+      return true;
+    }
+    if (j.type && j.geometryType){ // single layer
+      log('ArcGIS single layer: ' + (j.name || url), 'ok');
+      renderArcgisLayers(url.replace(/\/\d+$/,''), [{ id:(j.id ?? url.match(/(\d+)$/)?.[1] ?? 0), name:j.name || 'layer', geometryType:j.geometryType }]);
+      return true;
+    }
+    throw new Error('answered, but not a recognizable ArcGIS endpoint');
+  } catch(e){
+    (quiet ? log : log)('  ✗ ' + url + ' — ' + corsHint(e, url + '?f=json'), quiet ? 'dim' : 'err');
+    return false;
+  }
+}
+
+async function probeWfs(base, quiet){
+  const capUrl = base + '?service=WFS&version=2.0.0&request=GetCapabilities';
+  try {
+    const r = await getRaw(capUrl, 20000);
+    if (!r.ok) throw new Error('HTTP ' + r.status);
+    const xml = new DOMParser().parseFromString(await r.text(), 'text/xml');
+    const names = [...xml.getElementsByTagNameNS('*','FeatureType')].map(ft => {
+      const n = ft.getElementsByTagNameNS('*','Name')[0];
+      const t = ft.getElementsByTagNameNS('*','Title')[0];
+      return { name: n ? n.textContent : '', title: t ? t.textContent : '' };
+    }).filter(x => x.name);
+    if (!names.length) throw new Error('no FeatureTypes in capabilities');
+    log('WFS capabilities OK — ' + names.length + ' feature types.', 'ok');
+    renderWfsLayers(base, names);
+    return true;
+  } catch(e){
+    log('  ✗ WFS ' + base + ' — ' + corsHint(e, capUrl), quiet ? 'dim' : 'err');
+    return false;
+  }
+}
+
+/* ---------- layer list rendering ---------- */
+function showHarvestRow(){ layersBox.style.display = 'block'; $('harvestRow').style.display = 'flex'; }
+
+function renderArcgisRoot(url, j){
+  layersBox.style.display = 'block';
+  const re = huntRe();
+  const entries = [];
+  (j.services || []).forEach(s => {
+    const short = s.name.split('/').pop();
+    entries.push({ name: s.name, label: '▸ ' + short, meta: s.type,
+      go: () => { const svcUrl = url + '/' + short + '/' + s.type; $('url').value = svcUrl; probe(svcUrl, false); } });
+  });
+  (j.folders || []).forEach(f => {
+    entries.push({ name: f, label: '▸ ' + f + '/', meta: 'folder',
+      go: () => { const fUrl = url + '/' + f; $('url').value = fUrl; probe(fUrl, false); } });
+  });
+  entries.sort((a, b) => re.test(b.name) - re.test(a.name));
+  const hits = entries.reduce((n, en) => n + re.test(en.name), 0);
+  const frag = document.createDocumentFragment();
+  entries.forEach(en => {
+    const hit = re.test(en.name);
+    const row = document.createElement('div'); row.className = 'layer' + (hit ? ' hit' : '');
+    const a = document.createElement('span'); a.className = 'svc';
+    a.textContent = (hit ? '◈ ' : '') + en.label;
+    const m = document.createElement('span'); m.className = 'meta';
+    m.textContent = en.meta + (hit ? ' · match' : '');
+    a.onclick = en.go;
+    row.appendChild(a); row.appendChild(m);
+    frag.appendChild(row);
+  });
+  layersBox.replaceChildren(frag);
+  if (!entries.length){ log('Root answered but lists nothing — likely secured.', 'err'); return; }
+  if (hits) log('  ◈ ' + hits + '/' + entries.length + ' entries match /' + re.source + '/ — sorted to top.', 'ok');
+  else if (entries.length > 20) log('  no /' + re.source + '/ matches among ' + entries.length + ' entries — use the filter box above the list.', 'dim');
+  attachFilter();
+}
+
+function renderArcgisLayers(svcUrl, layers){
+  const frag = document.createDocumentFragment();
+  layers.filter(l => !/group/i.test(l.type || '')).forEach(l => {
+    const row = document.createElement('div'); row.className = 'layer';
+    const cb = document.createElement('input'); cb.type = 'checkbox';
+    cb.dataset.kind = 'arcgis'; cb.dataset.url = svcUrl + '/' + l.id; cb.dataset.name = l.name;
+    row.appendChild(cb);
+    const lab = document.createElement('span'); lab.textContent = l.name; row.appendChild(lab);
+    const meta = document.createElement('span'); meta.className = 'meta';
+    meta.textContent = (l.geometryType || l.type || '').replace('esriGeometry',''); row.appendChild(meta);
+    frag.appendChild(row);
+  });
+  layersBox.replaceChildren(frag); showHarvestRow(); attachFilter();
+}
+
+function renderWfsLayers(base, names){
+  const frag = document.createDocumentFragment();
+  names.forEach(n => {
+    const row = document.createElement('div'); row.className = 'layer';
+    const cb = document.createElement('input'); cb.type = 'checkbox';
+    cb.dataset.kind = 'wfs'; cb.dataset.url = base; cb.dataset.name = n.name;
+    row.appendChild(cb);
+    const lab = document.createElement('span'); lab.textContent = n.title || n.name; row.appendChild(lab);
+    const meta = document.createElement('span'); meta.className = 'meta'; meta.textContent = n.name; row.appendChild(meta);
+    frag.appendChild(row);
+  });
+  layersBox.replaceChildren(frag); showHarvestRow(); attachFilter();
+}
+
+$('allBtn').onclick = () => layersBox.querySelectorAll('input[type=checkbox]').forEach(c => c.checked = true);
+$('noneBtn').onclick = () => layersBox.querySelectorAll('input[type=checkbox]').forEach(c => c.checked = false);
+/* type-to-narrow box, injected only when a listing is long; display-only — hides rows, drops nothing */
+function attachFilter(){
+  const rows = [...layersBox.querySelectorAll('.layer')];
+  if (rows.length <= 15) return;
+  const inp = document.createElement('input');
+  inp.type = 'text'; inp.id = 'layerFilter';
+  inp.placeholder = 'filter ' + rows.length + ' entries — e.g. RDTR, 5103, pola…';
+  inp.oninput = () => {
+    const q = inp.value.trim().toLowerCase();
+    rows.forEach(r => { r.style.display = (!q || r.textContent.toLowerCase().includes(q)) ? 'flex' : 'none'; });
+  };
+  layersBox.prepend(inp);
+}
+const ZONE_RE = /pola.?ruang|zonasi|rdtr|rtrw|kawasan|pemanfaatan|tata.?ruang/i;
+$('zoneBtn').onclick = () => {
+  let n = 0;
+  layersBox.querySelectorAll('input[type=checkbox]').forEach(c => {
+    const hit = ZONE_RE.test((c.dataset.name || '') + ' ' + (c.parentElement ? c.parentElement.textContent : ''));
+    c.checked = hit; if (hit) n++;
+  });
+  log(n ? 'Ticked ' + n + ' likely zoning layer(s) — review the list, then Harvest.'
+        : 'No layer names look like zoning (pola ruang / zonasi / RDTR / RTRW) — tick manually.', n ? 'ok' : 'dim');
+};
+
+/* ---------- harvesting ---------- */
+$('harvestBtn').onclick = async () => {
+  const picked = [...layersBox.querySelectorAll('input[type=checkbox]:checked')];
+  if (!picked.length){ log('Nothing ticked.', 'err'); return; }
+  $('harvestBtn').disabled = true;
+  const portal = activePreset ? activePreset.id : (new URL($('url').value).hostname);
+  for (const cb of picked){
+    try {
+      if (cb.dataset.kind === 'arcgis') await harvestArcgis(portal, cb.dataset.url, cb.dataset.name);
+      else await harvestWfs(portal, cb.dataset.url, cb.dataset.name);
+    } catch(e){ log('  ✗ ' + cb.dataset.name + ' — ' + corsHint(e, cb.dataset.url), 'err'); }
+  }
+  const mName = '_manifest__' + portal + '__' + today() + '.json';
+  await saveFile(mName, JSON.stringify(manifest, null, 2));
+  log('Manifest saved: ' + mName, 'ok');
+  log('Harvest pass complete. Drop folder is ready for the pipeline.', 'ok');
+  $('harvestBtn').disabled = false;
+};
+
+async function harvestArcgis(portal, layerUrl, name){
+  log('Layer "' + name + '" — counting…');
+  let total = null;
+  try {
+    const c = await getJSON(layerUrl + '/query?where=1%3D1&returnCountOnly=true&f=json');
+    total = c.count;
+    log('  server reports ' + total + ' features');
+  } catch(e){ log('  count unavailable (' + corsHint(e, layerUrl) + ') — paging blind', 'dim'); }
+  let info = {};
+  try { info = await getJSON(layerUrl + '?f=json'); } catch(e){}
+  const step = Math.min(info.maxRecordCount || 1000, 2000);
+  /* detect geojson support */
+  let fmt = 'geojson';
+  try {
+    const probe1 = await getJSON(layerUrl + '/query?where=1%3D1&outFields=*&outSR=4326&f=geojson&resultRecordCount=1');
+    if (probe1.type !== 'FeatureCollection') fmt = 'esrijson';
+  } catch(e){ fmt = 'esrijson'; }
+  const feats = [];
+  let offset = 0;
+  for (;;){
+    const q = layerUrl + '/query?where=1%3D1&outFields=*&outSR=4326&resultOffset=' + offset +
+              '&resultRecordCount=' + step + '&f=' + (fmt === 'geojson' ? 'geojson' : 'json');
+    const j = await getJSON(q, 60000);
+    const page = j.features || [];
+    feats.push(...page);
+    log('  …' + feats.length + (total ? '/' + total : '') + ' features', 'dim');
+    const more = (fmt === 'geojson')
+      ? (page.length === step || j.exceededTransferLimit === true || (j.properties && j.properties.exceededTransferLimit === true))
+      : (j.exceededTransferLimit === true || page.length === step);
+    if (!page.length || !more) break;
+    offset += page.length;
+    if (offset > 800000) throw new Error('runaway paging safeguard');
+  }
+  if (total !== null && feats.length !== total)
+    log('  ⚠ got ' + feats.length + ' vs server count ' + total + ' — noted in manifest', 'err');
+  const ext = fmt === 'geojson' ? '.geojson' : '.esri.json';
+  const fname = portal + '__' + sanitize(name) + '__' + today() + ext;
+  const body = fmt === 'geojson'
+    ? JSON.stringify({ type:'FeatureCollection', features:feats })
+    : JSON.stringify({ _format:'esriJSON', _layerUrl:layerUrl, _note:'convert in pipeline', features:feats, spatialReference:{ wkid:4326 } });
+  await saveFile(fname, body);
+  await saveFile(fname + '.note.txt',
+    'source url: ' + layerUrl + '\nlayer: ' + name + '\nfeatures: ' + feats.length +
+    (total !== null ? ' (server count ' + total + ')' : '') + '\nformat: ' + fmt +
+    '\nretrieved: ' + today() + '\nportal: ' + portal + '\nvia: harvester\n');
+  manifest.pulls.push({ portal, layer:name, url:layerUrl, format:fmt, features:feats.length, server_count:total, saved_as:fname, retrieved:today() });
+  log('  ✔ saved ' + fname + ' (+ .note.txt, ' + feats.length + ' features)', 'ok');
+}
+
+async function harvestWfs(portal, base, typeName){
+  log('WFS layer "' + typeName + '" — paging…');
+  const feats = [];
+  let start = 0; const step = 1000; let v2 = true;
+  for (;;){
+    const u = v2
+      ? base + '?service=WFS&version=2.0.0&request=GetFeature&typeNames=' + encodeURIComponent(typeName) + '&outputFormat=application/json&srsName=EPSG:4326&count=' + step + '&startIndex=' + start
+      : base + '?service=WFS&version=1.1.0&request=GetFeature&typeName=' + encodeURIComponent(typeName) + '&outputFormat=application/json&srsName=EPSG:4326&maxFeatures=' + step + '&startIndex=' + start;
+    let j;
+    try { j = await getJSON(u, 60000); }
+    catch(e){
+      if (v2 && start === 0){ v2 = false; log('  WFS 2.0 refused — retrying as 1.1.0', 'dim'); continue; }
+      throw e;
+    }
+    const page = j.features || [];
+    feats.push(...page);
+    log('  …' + feats.length + ' features', 'dim');
+    if (page.length < step) break;
+    start += page.length;
+    if (start > 800000) throw new Error('runaway paging safeguard');
+  }
+  const fname = portal + '__' + sanitize(typeName) + '__' + today() + '.geojson';
+  await saveFile(fname, JSON.stringify({ type:'FeatureCollection', features:feats }));
+  await saveFile(fname + '.note.txt',
+    'source url: ' + base + '\nlayer: ' + typeName + '\nfeatures: ' + feats.length +
+    '\nformat: geojson (wfs)\nretrieved: ' + today() + '\nportal: ' + portal + '\nvia: harvester\n');
+  manifest.pulls.push({ portal, layer:typeName, url:base, format:'geojson(wfs)', features:feats.length, saved_as:fname, retrieved:today() });
+  log('  ✔ saved ' + fname + ' (+ .note.txt, ' + feats.length + ' features)', 'ok');
+}
+
+log('Harvester ready. Pick the data-in/ folder, then probe a portal.', 'ok');
+if (location.protocol === 'file:') log('Running from file:// — some portals reject the null origin. If everything CORS-fails, serve locally: python -m http.server', 'dim');
+</script>
+</body>
+</html>

@@ -1,0 +1,805 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=5" />
+<title>PULAU — Sheet</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Antonio:wght@300;400;500;600&family=JetBrains+Mono:wght@300;400;500&family=Fraunces:ital,opsz,wght@1,9..144,400&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#f4ecdc; --paper-soft:#faf4e4; --paper-warm:#f0e6d0;
+  --line:#d5c6a5; --line-2:#c8b791; --ink:#2a2420; --ink-dim:#6b5f4f; --ink-faint:#a89578;
+  --jungle:#2a5d4e; --teak:#b8612e; --teak-deep:#965025;
+  --serif:'Fraunces',Georgia,serif; --display:'Antonio','Oswald',sans-serif; --mono:'JetBrains Mono','Courier New',monospace;
+  --bar-h:52px; --z:2147482000;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;height:100%;background:var(--paper);overscroll-behavior:none}
+/* ===== top nav bar ===== */
+#nav{position:fixed;top:0;left:0;right:0;height:calc(var(--bar-h) + env(safe-area-inset-top));
+  padding-top:env(safe-area-inset-top); z-index:var(--z);
+  display:flex;align-items:center;gap:8px; background:linear-gradient(180deg,var(--paper-soft),var(--paper));
+  border-bottom:1px solid var(--line-2); box-shadow:0 6px 18px -14px rgba(60,45,25,.7);
+  padding-left:max(10px,env(safe-area-inset-left)); padding-right:max(10px,env(safe-area-inset-right));
+  font-family:var(--mono); -webkit-font-smoothing:antialiased}
+.nbtn{appearance:none;border:1px solid var(--line-2);background:var(--paper);color:var(--ink);
+  font-family:var(--mono);font-size:12px;letter-spacing:.06em;height:36px;padding:0 12px;border-radius:4px;
+  display:inline-flex;align-items:center;gap:7px;cursor:pointer;text-decoration:none;white-space:nowrap;
+  transition:border-color .15s,background .15s,transform .12s}
+.nbtn:hover{border-color:var(--teak);background:var(--paper-soft)}
+.nbtn:active{transform:translateY(1px)}
+.nbtn.icon{padding:0;width:36px;justify-content:center;font-size:17px}
+#back{color:var(--teak-deep);font-weight:500}
+#titlewrap{flex:1;min-width:0;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;line-height:1.05;overflow:hidden}
+#sheetName{font-family:var(--display);font-weight:500;font-size:19px;letter-spacing:.02em;color:var(--ink);
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+#sheetSub{font-family:var(--mono);font-size:9.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--ink-faint);
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+#islandsBtn{font-weight:500}
+#islandsBtn .car{transition:transform .2s}
+#nav.open #islandsBtn .car{transform:rotate(180deg)}
+/* mode strip — Land / Ledger (mirrors cover chip groups) */
+#modeStrip{display:flex;align-items:center;gap:5px;flex:none;margin-right:2px}
+#modeStrip .mbtn{appearance:none;border:1px dashed var(--line-2);background:var(--paper);color:var(--ink-dim);
+  font-family:var(--mono);font-size:10.5px;letter-spacing:.08em;height:32px;padding:0 10px;border-radius:16px;
+  cursor:pointer;white-space:nowrap;transition:border-color .15s,background .15s,color .15s}
+#modeStrip .mbtn:hover{border-color:var(--teak);color:var(--teak-deep);background:var(--paper-soft)}
+#modeStrip .mbtn.on{border-style:solid;border-color:var(--jungle);color:var(--jungle);background:var(--paper-warm);font-weight:500}
+#modeStrip .mbtn.ledger.on{border-color:var(--teak-deep);color:var(--teak-deep)}
+#modeStrip .mbtn.plat{border-color:rgba(184,97,46,.4)}
+#modeStrip .mbtn.plat.on{border-color:var(--teak);color:var(--teak)}
+#modeStrip[data-hide="1"]{display:none}
+/* copy shareable deep-link (sheet · mode · area) */
+#copyLink{font-weight:500;letter-spacing:.08em;min-width:36px}
+#copyLink.ok{border-color:var(--jungle);color:var(--jungle);background:var(--paper-warm)}
+#copyLink .oklbl{display:none}
+#copyLink.ok .deflbl{display:none}
+#copyLink.ok .oklbl{display:inline}
+.psec{font-family:var(--mono);font-size:9px;letter-spacing:.2em;text-transform:uppercase;color:var(--ink-faint);
+  padding:12px 16px 4px;background:var(--paper)}
+.mode-row{display:flex;gap:6px;padding:8px 16px 12px;flex-wrap:wrap;border-bottom:1px solid var(--line);background:var(--paper)}
+.mode-row .mchip{appearance:none;border:1px dashed var(--line-2);background:var(--paper-soft);color:var(--ink);
+  font-family:var(--mono);font-size:11px;letter-spacing:.06em;padding:6px 11px;border-radius:14px;cursor:pointer;text-decoration:none}
+.mode-row .mchip:hover{border-color:var(--teak);color:var(--teak-deep)}
+.mode-row .mchip.on{border-style:solid;border-color:var(--jungle);color:var(--jungle)}
+/* ===== the map frame ===== */
+#stage{position:fixed;left:0;right:0;bottom:0;top:calc(var(--bar-h) + env(safe-area-inset-top));background:var(--paper)}
+#frame{width:100%;height:100%;border:0;display:block;background:var(--paper)}
+#loader{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;
+  background:var(--paper);color:var(--ink-faint);font-family:var(--mono);font-size:11px;letter-spacing:.24em;text-transform:uppercase;transition:opacity .4s}
+#loader.gone{opacity:0;pointer-events:none}
+#loader .spin{width:34px;height:34px;border:2px solid var(--line);border-top-color:var(--teak);border-radius:50%;animation:sp 1s linear infinite}
+@keyframes sp{to{transform:rotate(360deg)}}
+/* ===== switcher panel / bottom sheet ===== */
+#backdrop{position:fixed;inset:0;background:rgba(40,32,22,.28);opacity:0;pointer-events:none;transition:opacity .22s;z-index:calc(var(--z) + 1)}
+#backdrop.show{opacity:1;pointer-events:auto}
+#sheetPanel{position:fixed;z-index:calc(var(--z) + 2);background:var(--paper-soft);border:1px solid var(--line-2);
+  box-shadow:0 24px 60px -24px rgba(50,38,22,.7);border-radius:8px;overflow:hidden;
+  transform:translateY(-8px) scale(.98);opacity:0;pointer-events:none;transition:transform .2s,opacity .2s;
+  /* desktop: dropdown near the Islands button */
+  top:calc(var(--bar-h) + env(safe-area-inset-top) + 8px); right:10px; width:300px}
+#sheetPanel.show{transform:none;opacity:1;pointer-events:auto}
+.grab{display:none}
+.phead{font-family:var(--mono);font-size:10px;letter-spacing:.26em;text-transform:uppercase;color:var(--ink-faint);
+  padding:14px 16px 8px;border-bottom:1px solid var(--line)}
+.srow{display:flex;align-items:center;gap:12px;padding:13px 16px;text-decoration:none;color:var(--ink);
+  border-bottom:1px solid var(--line);transition:background .14s;cursor:pointer}
+.srow:last-child{border-bottom:0}
+.srow:hover{background:var(--paper-warm)}
+.srow .no{font-family:var(--mono);font-size:10px;color:var(--ink-faint);width:22px;flex:none}
+.srow .nm{font-family:var(--display);font-weight:500;font-size:20px;letter-spacing:.01em;line-height:1;flex:1}
+.srow .cd{font-family:var(--mono);font-size:9.5px;letter-spacing:.1em;color:var(--ink-faint)}
+.srow.sub .nm{font-size:15px;color:var(--ink-dim)}
+.srow.sub .no{color:var(--teak)}
+.srow.here{background:var(--paper-warm)}
+.srow.here .nm{color:var(--teak-deep)}
+.srow.here .cd{color:var(--jungle)}
+.srow .pin{font-family:var(--mono);font-size:8.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--paper-soft);
+  background:var(--jungle);padding:3px 7px;border-radius:2px}
+.badge-beta{font-family:var(--mono);font-size:8px;letter-spacing:.14em;text-transform:uppercase;color:var(--paper-soft);
+  background:var(--teak);padding:2px 6px;border-radius:2px}
+.pfoot{padding:11px 16px;font-family:var(--mono);font-size:9px;letter-spacing:.05em;color:var(--ink-faint);line-height:1.6;background:var(--paper-warm)}
+.pfoot a{color:var(--teak-deep)}
+/* ===== mobile: bottom sheet + slimmer bar ===== */
+@media(max-width:700px){
+  :root{--bar-h:48px}
+  #sheetName{font-size:17px}
+  .hide-sm{display:none}
+  #modeStrip .mbtn .mlbl{display:none}
+  #modeStrip .mbtn{padding:0 9px;letter-spacing:.04em}
+  #sheetPanel{top:auto;bottom:0;right:0;left:0;width:auto;border-radius:16px 16px 0 0;border-bottom:0;
+    transform:translateY(100%);max-height:80vh;overflow-y:auto;padding-bottom:env(safe-area-inset-bottom)}
+  #sheetPanel.show{transform:none}
+  .grab{display:block;width:40px;height:4px;border-radius:2px;background:var(--line-2);margin:9px auto 3px}
+  .srow{padding:16px 18px}
+  .srow .nm{font-size:23px}
+  .nbtn{height:38px}
+}
+@media(max-width:380px){
+  #back span.lbl{display:none}
+  #modeStrip .mbtn{font-size:10px;padding:0 7px}
+  #copyLink .deflbl{font-size:10px}
+}
+</style>
+</head>
+<body>
+<nav id="nav">
+  <a id="back" class="nbtn" href="index.html" aria-label="Back to the atlas">← <span class="lbl">Atlas</span></a>
+  <button id="prev" class="nbtn icon hide-sm" aria-label="Previous island" title="Previous island">‹</button>
+  <div id="titlewrap"><div id="sheetName">Bali</div><div id="sheetSub">the island</div></div>
+  <button id="next" class="nbtn icon hide-sm" aria-label="Next island" title="Next island">›</button>
+  <div id="modeStrip" role="group" aria-label="Sheet mode" data-hide="0">
+    <button type="button" class="mbtn" data-mode="land" title="Land bands · product segments · tenure">Land</button>
+    <button type="button" class="mbtn ledger" data-mode="compare" title="Compare ledger · Core mid · tenure">Ledger</button>
+    <button type="button" class="mbtn plat hide-sm" data-mode="plat" title="Bali Plat II zoning" id="platBtn">Plat</button>
+  </div>
+  <button type="button" id="copyLink" class="nbtn" title="Copy shareable link · sheet · mode · place" aria-label="Copy shareable link">
+    <span class="deflbl" id="copyLinkLbl">Link</span><span class="oklbl">Copied</span>
+  </button>
+  <button id="islandsBtn" class="nbtn" aria-haspopup="true" aria-expanded="false">Islands <span class="car">⌄</span></button>
+</nav>
+
+<div id="stage">
+  <div id="loader"><div class="spin"></div><span>unfolding the sheet</span></div>
+  <iframe id="frame" title="Island map" allow="fullscreen"></iframe>
+</div>
+
+<div id="backdrop"></div>
+<aside id="sheetPanel" role="menu" aria-label="Choose a sheet">
+  <div class="grab"></div>
+  <div class="phead">Vita Nova Land · choose a sheet</div>
+  <div class="psec">On this island</div>
+  <div class="mode-row" id="panelModes" role="group" aria-label="Mode on this island"></div>
+  <div class="psec">Sheets</div>
+  <div id="rows"></div>
+  <div class="pfoot">Mode is kept when you hop islands. <a href="index.html">Return to the atlas cover →</a></div>
+</aside>
+
+<noscript>
+  <div style="padding:70px 22px;font-family:Georgia,serif;color:#2a2420">
+    <h1>PULAU — sheets</h1>
+    <p><a href="pulau-bali/index.html">Bali</a> · <a href="pulau-bali/plat2.html">Bali zoning</a> ·
+       <a href="pulau-lombok-cloudflare-ready/index.html">Lombok</a> ·
+       <a href="sumbawa-map/index.html">Sumbawa</a> ·
+       <a href="pulau-sumba/index.html">Sumba</a> ·
+       <a href="gili-islands/index.html">Gili</a> · <a href="index.html">Atlas</a></p>
+  </div>
+</noscript>
+
+<script>
+const SHEETS = {
+  // places = priced map keys (must sum to cover hero 235)
+  'bali':        {file:'pulau-bali/index.html',                name:'Bali',          sub:'78 places · the island',   coord:"8°20′S · 115°05′E", no:'I',   places:78},
+  'bali-zoning': {file:'pulau-bali/plat2.html',                name:'Bali · Plat II',sub:'land zoning · beta',       coord:"8°20′S · 115°05′E", no:'I·z', parent:'bali', beta:true},
+  'lombok':      {file:'pulau-lombok-cloudflare-ready/index.html', name:'Lombok',   sub:'53 places · Vol. II',      coord:"8°34′S · 116°21′E", no:'II',  places:53},
+  'sumbawa':     {file:'sumbawa-map/index.html',              name:'Sumbawa',       sub:'41 places · Vol. II',      coord:"8°40′S · 117°45′E", no:'III', places:41},
+  'sumba':       {file:'pulau-sumba/index.html',              name:'Sumba',         sub:'44 places · Vol. I',       coord:"9°39′S · 120°00′E", no:'IV',  places:44},
+  'gili':        {file:'gili-islands/index.html',             name:'Gili',          sub:'19 places · three islets', coord:"8°21′S · 116°04′E", no:'V',   places:19},
+};
+const ORDER = ['bali','lombok','sumbawa','sumba','gili'];  // prev/next cycle (islands only)
+const SWITCH_LIST = ['bali','bali-zoning','lombok','sumbawa','sumba','gili'];
+
+function liveQs(){ return new URLSearchParams(location.search); }
+let current = liveQs().get('sheet');
+if(!SHEETS[current]) current = 'bali';
+// Display name for open place (from iframe atlas-state); key stays in URL
+let liveAreaKey = '';
+let liveAreaName = '';
+
+const frame = document.getElementById('frame');
+const loader = document.getElementById('loader');
+const nameEl = document.getElementById('sheetName');
+const subEl  = document.getElementById('sheetSub');
+
+// deep-link restore: #<relative-map-url> overrides the default sheet file
+// Also forward ?mode=discover|rental|buying|land|compare and optional ?area=key into the map sheet.
+// Plat II (plat2.html): also forward lat/lon/z/key so land → zoning stays shareable in the atlas bar.
+function withMode(file){
+  const qs = liveQs();
+  const mode = (qs.get('mode') || '').toLowerCase().replace(/[\s_]+/g, '-');
+  const area = (qs.get('area') || qs.get('place') || '').trim();
+  let out = file;
+  const isPlat2 = /plat2\.html/i.test(file);
+  if(!isPlat2 && ['discover','rental','buying','land','compare'].includes(mode)){
+    const sep = out.includes('?') ? '&' : '?';
+    out = out + sep + 'mode=' + encodeURIComponent(mode);
+  }
+  if(area && /^[a-z0-9_]{2,48}$/i.test(area)){
+    const sep = out.includes('?') ? '&' : '?';
+    out = out + sep + 'area=' + encodeURIComponent(area.toLowerCase());
+  }
+  if(isPlat2){
+    for(const k of ['lat','lon','z','key']){
+      const v = qs.get(k);
+      if(v == null || v === '') continue;
+      if(k === 'key' && !/^[a-z0-9_]{2,48}$/i.test(v)) continue;
+      if((k === 'lat' || k === 'lon' || k === 'z') && !isFinite(parseFloat(v))) continue;
+      const sep = out.includes('?') ? '&' : '?';
+      out = out + sep + k + '=' + encodeURIComponent(v);
+    }
+  }
+  return out;
+}
+
+function initialSrc(key){
+  const h = location.hash;
+  if(h && h.length>1){
+    try{ return decodeURIComponent(h.slice(1)); }catch(e){}
+  }
+  return withMode(SHEETS[key].file);
+}
+
+/** Friendly mode chips for the atlas title bar (raw keys stay in the URL). */
+const MODE_LABEL = {
+  discover: '',
+  rental: 'Rental',
+  buying: 'Buying',
+  land: 'Land',
+  compare: 'Ledger',
+  plat: 'Plat II',
+};
+function prettyAreaKey(a){
+  return String(a || '')
+    .replace(/_/g, ' ')
+    .replace(/\b\w/g, (c) => c.toUpperCase());
+}
+function setTitle(key){
+  const s = SHEETS[key];
+  const modeRaw = (liveQs().get('mode') || '').toLowerCase().replace(/[\s_]+/g, '-');
+  const mode = (key === 'bali-zoning') ? 'plat'
+    : (['discover','rental','buying','land','compare'].includes(modeRaw) ? modeRaw : 'discover');
+  const area = (liveQs().get('area') || liveQs().get('place') || '').toLowerCase().trim();
+  nameEl.textContent = s.name;
+
+  // Subtitle: Mode · Place · N places · vol/identity · coord
+  // (skip raw "compare"/"land"; skip area on ledger/plat; strip places already in s.sub)
+  const bits = [];
+  const ml = MODE_LABEL[mode] || '';
+  if (ml) bits.push(ml);
+  if (area && mode !== 'compare' && mode !== 'plat' && /^[a-z0-9_]{2,48}$/i.test(area)) {
+    const label = (liveAreaName && liveAreaKey === area) ? liveAreaName : prettyAreaKey(area);
+    bits.push(label);
+  }
+  if (s.places) bits.push(s.places + ' places');
+  const base = String(s.sub || '').replace(/^\d+\s+places\s*·\s*/i, '').trim();
+  if (base) bits.push(base);
+  if (s.coord) bits.push(s.coord);
+  subEl.textContent = bits.join(' · ');
+
+  const titleBits = ['PULAU — ' + s.name];
+  if (ml) titleBits.push(ml);
+  if (area && mode !== 'compare' && mode !== 'plat' && /^[a-z0-9_]{2,48}$/i.test(area)) {
+    titleBits.push((liveAreaName && liveAreaKey === area) ? liveAreaName : prettyAreaKey(area));
+  }
+  document.title = titleBits.join(' · ');
+  updateModeStrip();
+  updateHopTitles();
+  if(typeof updateCopyTip === 'function') updateCopyTip();
+}
+
+/** Current atlas mode (discover when absent). Plat II has no pricing modes. */
+function currentMode(){
+  if(current === 'bali-zoning') return 'plat';
+  const m = (liveQs().get('mode') || 'discover').toLowerCase().replace(/[\s_]+/g, '-');
+  return ['discover','rental','buying','land','compare'].includes(m) ? m : 'discover';
+}
+
+function placeCountTip(key){
+  const sheet = SHEETS[key];
+  if(!sheet) return { places:0, name:'Island', label:'' };
+  const parent = sheet.parent ? SHEETS[sheet.parent] : null;
+  const places = sheet.places || (parent && parent.places) || 0;
+  const name = parent ? parent.name : sheet.name;
+  return { places, name, label: places ? (places + ' places') : '' };
+}
+
+function updateModeStrip(){
+  const strip = document.getElementById('modeStrip');
+  if(!strip) return;
+  const isPlat = current === 'bali-zoning';
+  // Always show Land/Ledger on island sheets; Plat only useful from Bali family
+  strip.dataset.hide = '0';
+  const mode = currentMode();
+  const tip = placeCountTip(isPlat ? 'bali' : current);
+  const n = tip.label || 'places';
+  strip.querySelectorAll('.mbtn').forEach(btn=>{
+    const bm = btn.getAttribute('data-mode');
+    if(bm === 'plat'){
+      btn.classList.toggle('on', isPlat);
+      btn.hidden = !(current === 'bali' || current === 'bali-zoning');
+      btn.title = 'Plat II · land zoning screening · Bali';
+    } else if(bm === 'land'){
+      btn.classList.toggle('on', !isPlat && mode === bm);
+      btn.disabled = isPlat;
+      btn.style.opacity = isPlat ? '0.45' : '';
+      btn.title = tip.name + ' land · ' + n + ' · product segments & tenure';
+      btn.setAttribute('aria-label', tip.name + ' land · ' + n);
+    } else if(bm === 'compare'){
+      btn.classList.toggle('on', !isPlat && mode === bm);
+      btn.disabled = isPlat;
+      btn.style.opacity = isPlat ? '0.45' : '';
+      btn.title = tip.name + ' ledger · ' + n + ' · Core mid & tenure';
+      btn.setAttribute('aria-label', tip.name + ' ledger · ' + n);
+    } else {
+      btn.classList.toggle('on', !isPlat && mode === bm);
+      btn.disabled = isPlat;
+      btn.style.opacity = isPlat ? '0.45' : '';
+    }
+  });
+  buildPanelModes();
+}
+
+/** Switch land / compare / discover without losing the framed island; clear place keys. */
+function setAtlasMode(mode){
+  if(mode === 'plat'){
+    if(current !== 'bali' && current !== 'bali-zoning') return;
+    load('bali-zoning');
+    return;
+  }
+  // Leaving Plat II → parent island with chosen mode
+  if(current === 'bali-zoning'){
+    const u = new URL(location.href);
+    u.searchParams.set('sheet', 'bali');
+    if(mode === 'discover') u.searchParams.delete('mode');
+    else u.searchParams.set('mode', mode);
+    u.searchParams.delete('area');
+    u.searchParams.delete('place');
+    u.searchParams.delete('lat');
+    u.searchParams.delete('lon');
+    u.searchParams.delete('z');
+    u.searchParams.delete('key');
+    u.hash = '';
+    history.replaceState({sheet:'bali'}, '', u);
+    current = 'bali';
+    loader.classList.remove('gone');
+    frame.src = withMode(SHEETS.bali.file);
+    setTitle('bali');
+    buildRows();
+    return;
+  }
+  const u = new URL(location.href);
+  if(mode === 'discover') u.searchParams.delete('mode');
+  else u.searchParams.set('mode', mode);
+  // place keys are mode-shareable for land/rental/buying; drop for compare (ledger is full-island)
+  if(mode === 'compare') u.searchParams.delete('area');
+  u.searchParams.delete('place');
+  if(mode === 'compare' || mode === 'discover'){ liveAreaKey = ''; liveAreaName = ''; }
+  u.hash = '';
+  history.replaceState({sheet:current}, '', u);
+  loader.classList.remove('gone');
+  frame.src = withMode(SHEETS[current].file);
+  setTitle(current);
+  buildRows();
+}
+
+function buildPanelModes(){
+  const wrap = document.getElementById('panelModes');
+  if(!wrap) return;
+  const mode = currentMode();
+  const isPlat = current === 'bali-zoning';
+  const base = isPlat ? 'bali' : (SHEETS[current].parent || current);
+  const tip = placeCountTip(base);
+  const n = tip.label || 'places';
+  const items = [
+    { mode:'land', label:'◆ Land', title: tip.name + ' land · ' + n + ' · product segments & tenure' },
+    { mode:'compare', label:'◆ Ledger', title: tip.name + ' ledger · ' + n + ' · Core mid & tenure' },
+    { mode:'discover', label:'Map', title: tip.name + ' map · ' + n },
+  ];
+  if(base === 'bali') items.push({ mode:'plat', label:'◆ Plat II', title:'Plat II · land zoning screening · Bali' });
+  wrap.innerHTML = items.map(it=>{
+    const on = (it.mode === 'plat' && isPlat) || (!isPlat && mode === it.mode) || (it.mode === 'discover' && !isPlat && mode === 'discover');
+    return '<button type="button" class="mchip'+(on?' on':'')+'" data-mode="'+it.mode+'" title="'+it.title+'" aria-label="'+it.title+'">'+it.label+'</button>';
+  }).join('');
+  wrap.querySelectorAll('.mchip').forEach(btn=>{
+    btn.addEventListener('click', ()=>{
+      closePanel();
+      setAtlasMode(btn.getAttribute('data-mode'));
+    });
+  });
+}
+
+function load(key, {push=true, src=null} = {}){
+  if(!SHEETS[key]) key='bali';
+  current = key;
+  // place names are island-specific — clear until the new sheet posts atlas-state
+  liveAreaKey = '';
+  liveAreaName = '';
+  loader.classList.remove('gone');
+  // hopping onto plat: drop pricing mode from URL so withMode stays clean
+  if(push){
+    const u = new URL(location.href);
+    u.searchParams.set('sheet', key);
+    // preserve mode= across islands; drop area= (keys are island-specific)
+    u.searchParams.delete('area');
+    u.searchParams.delete('place');
+    // zoning probe coords are sheet-specific — clear on hop
+    u.searchParams.delete('lat');
+    u.searchParams.delete('lon');
+    u.searchParams.delete('z');
+    u.searchParams.delete('key');
+    if(key === 'bali-zoning') u.searchParams.delete('mode');
+    u.hash = '';
+    history.replaceState({sheet:key}, '', u);
+  }
+  frame.src = src || withMode(SHEETS[key].file);
+  setTitle(key);
+  buildRows();
+}
+
+// mirror the iframe's own URL up into the address bar (same-origin) so
+// map permalinks stay shareable, without polluting history.
+function mirror(){
+  try{
+    const loc = frame.contentWindow.location;
+    if(loc.origin !== location.origin) return;
+    let rel = (loc.pathname + loc.search + loc.hash).replace(/^\//,'');
+    const base = location.pathname.replace(/[^/]*$/,''); // dir of view.html
+    if(rel.startsWith(base)) rel = rel.slice(base.length);
+    // If iframe drifted onto Plat II without atlas-navigate, re-label sheet
+    if(/plat2\.html/i.test(loc.pathname) && current !== 'bali-zoning'){
+      current = 'bali-zoning';
+      buildRows();
+    } else if(/pulau-bali\/index\.html/i.test(loc.pathname) && current === 'bali-zoning'){
+      current = 'bali';
+      buildRows();
+    }
+    const u = new URL(location.href);
+    u.searchParams.set('sheet', current);
+    // Prefer structured mode/area from the iframe query when present
+    try{
+      const childQs = new URLSearchParams(loc.search);
+      const m = (childQs.get('mode') || '').toLowerCase();
+      const a = (childQs.get('area') || childQs.get('place') || '').toLowerCase();
+      if(current === 'bali-zoning'){
+        u.searchParams.delete('mode');
+        for(const k of ['lat','lon','z','key']){
+          if(childQs.has(k)) u.searchParams.set(k, childQs.get(k));
+        }
+        if(a && /^[a-z0-9_]{2,48}$/.test(a)) u.searchParams.set('area', a);
+        else if(childQs.get('key') && /^[a-z0-9_]{2,48}$/i.test(childQs.get('key')))
+          u.searchParams.set('area', childQs.get('key').toLowerCase());
+      } else {
+        if(['discover','rental','buying','land','compare'].includes(m)) u.searchParams.set('mode', m);
+        if(a && /^[a-z0-9_]{2,48}$/.test(a)) u.searchParams.set('area', a);
+        u.searchParams.delete('lat');
+        u.searchParams.delete('lon');
+        u.searchParams.delete('z');
+        u.searchParams.delete('key');
+      }
+    }catch(_){}
+    u.hash = rel && rel !== withMode(SHEETS[current].file) && rel !== SHEETS[current].file ? encodeURI(rel) : '';
+    history.replaceState({sheet:current}, '', u);
+    setTitle(current);
+  }catch(e){ /* cross-origin or not ready — ignore */ }
+}
+
+// Live state from framed island sheets (open place / switch mode / close panel)
+// + atlas-navigate: land panel Plat II CTA switches chrome to bali-zoning with lat/lon
+window.addEventListener('message', (e)=>{
+  if(e.origin !== location.origin) return;
+  const d = e.data;
+  if(!d || d.source !== 'pulau-sheet') return;
+
+  if(d.type === 'atlas-navigate' && d.sheet && SHEETS[d.sheet]){
+    const file = SHEETS[d.sheet].file;
+    let src = file;
+    const q = (d.query == null ? '' : String(d.query)).replace(/^\?/, '');
+    if(q) src = file + (file.includes('?') ? '&' : '?') + q;
+    const u = new URL(location.href);
+    u.searchParams.set('sheet', d.sheet);
+    u.searchParams.delete('place');
+    const isZoning = d.sheet === 'bali-zoning' || /plat2\.html/i.test(file);
+    try{
+      const cq = new URLSearchParams(q);
+      if(isZoning){
+        // entering zoning: drop island modes; keep probe coords shareable
+        u.searchParams.delete('mode');
+        for(const k of ['lat','lon','z','key']){
+          if(cq.has(k)) u.searchParams.set(k, cq.get(k));
+          else u.searchParams.delete(k);
+        }
+      } else {
+        // e.g. Plat II → Plat I land: restore mode + clear zoning probes
+        const m = (cq.get('mode') || d.mode || '').toLowerCase().replace(/[\s_]+/g, '-');
+        if(['discover','rental','buying','land','compare'].includes(m)){
+          if(m === 'discover') u.searchParams.delete('mode');
+          else u.searchParams.set('mode', m);
+        } else {
+          u.searchParams.delete('mode');
+        }
+        u.searchParams.delete('lat');
+        u.searchParams.delete('lon');
+        u.searchParams.delete('z');
+        u.searchParams.delete('key');
+      }
+      const areaFromMsg = (d.area == null ? '' : String(d.area)).toLowerCase().trim();
+      const areaFromQ = (cq.get('area') || cq.get('key') || '').toLowerCase().trim();
+      const area = areaFromMsg || areaFromQ;
+      if(area && /^[a-z0-9_]{2,48}$/.test(area)) u.searchParams.set('area', area);
+      else u.searchParams.delete('area');
+    }catch(_){
+      u.searchParams.delete('mode');
+    }
+    u.hash = '';
+    history.replaceState({sheet:d.sheet}, '', u);
+    load(d.sheet, {push:false, src});
+    return;
+  }
+
+  if(d.type !== 'atlas-state') return;
+  const u = new URL(location.href);
+  u.searchParams.set('sheet', current);
+  const mode = (d.mode || '').toLowerCase().replace(/[\s_]+/g, '-');
+  if(['discover','rental','buying','land','compare'].includes(mode)){
+    if(mode === 'discover') u.searchParams.delete('mode');
+    else u.searchParams.set('mode', mode);
+  }
+  const area = (d.area == null ? '' : String(d.area)).toLowerCase().trim();
+  if(area && /^[a-z0-9_]{2,48}$/.test(area)) {
+    u.searchParams.set('area', area);
+    liveAreaKey = area;
+    const nm = (d.areaName == null ? '' : String(d.areaName)).trim();
+    liveAreaName = nm ? nm.slice(0, 80) : '';
+  } else {
+    u.searchParams.delete('area');
+    liveAreaKey = '';
+    liveAreaName = '';
+  }
+  u.hash = '';
+  history.replaceState({sheet:current}, '', u);
+  setTitle(current);
+});
+
+frame.addEventListener('load', ()=>{
+  loader.classList.add('gone');
+  mirror();
+});
+
+/* ---- switcher rows ---- */
+const rows = document.getElementById('rows');
+function buildRows(){
+  rows.innerHTML = '';
+  const mode = currentMode();
+  const modeQ = (mode === 'plat' || mode === 'discover') ? '' : ('&mode=' + encodeURIComponent(mode));
+  for(const key of SWITCH_LIST){
+    const s = SHEETS[key];
+    const el = document.createElement('a');
+    el.className = 'srow' + (s.parent?' sub':'') + (key===current?' here':'');
+    // Preserve land/ledger when hopping; zoning sheet has no mode=
+    el.href = 'view.html?sheet=' + key + (key === 'bali-zoning' ? '' : modeQ);
+    el.setAttribute('role','menuitem');
+    const here = key===current;
+    const cd = s.places
+      ? (s.places + ' places · ' + s.coord)
+      : s.coord;
+    const hopMode = (key === 'bali-zoning' || !modeQ) ? '' : mode.replace('compare','ledger');
+    const hopTip = s.places
+      ? (s.name + ' · ' + s.places + ' places' + (hopMode ? ' · open in ' + hopMode : ''))
+      : (s.name + (s.beta ? ' · zoning screening' : ''));
+    el.title = hopTip;
+    el.setAttribute('aria-label', hopTip + (here ? ' · current sheet' : ''));
+    el.innerHTML =
+      '<span class="no">'+(s.parent?'↳':s.no)+'</span>'+
+      '<span class="nm">'+s.name+'</span>'+
+      (s.beta?'<span class="badge-beta">beta</span>':'')+
+      (here?'<span class="pin">here</span>':'<span class="cd">'+cd+'</span>');
+    el.addEventListener('click',(e)=>{
+      e.preventDefault();
+      closePanel();
+      if(key!==current) load(key);
+      else { /* re-center current: reload with live mode */ load(key); }
+    });
+    rows.appendChild(el);
+  }
+  buildPanelModes();
+}
+
+/* ---- panel open/close ---- */
+const nav = document.getElementById('nav');
+const panel = document.getElementById('sheetPanel');
+const backdrop = document.getElementById('backdrop');
+const islandsBtn = document.getElementById('islandsBtn');
+function openPanel(){ panel.classList.add('show'); backdrop.classList.add('show'); nav.classList.add('open'); islandsBtn.setAttribute('aria-expanded','true'); }
+function closePanel(){ panel.classList.remove('show'); backdrop.classList.remove('show'); nav.classList.remove('open'); islandsBtn.setAttribute('aria-expanded','false'); }
+islandsBtn.addEventListener('click',()=> panel.classList.contains('show')?closePanel():openPanel());
+backdrop.addEventListener('click', closePanel);
+
+/* ---- prev / next island (smart hop) ---- */
+function hop(dir){
+  let base = SHEETS[current].parent || current;
+  let i = ORDER.indexOf(base);
+  if(i<0) i=0;
+  i = (i + dir + ORDER.length) % ORDER.length;
+  load(ORDER[i]);
+}
+function placePanelOpen(){
+  const area = liveAreaKey || (liveQs().get('area') || liveQs().get('place') || '').toLowerCase();
+  const mode = currentMode();
+  return !!(area && mode !== 'plat' && mode !== 'compare' && current !== 'bali-zoning');
+}
+function updateHopTitles(){
+  const base = SHEETS[current] ? (SHEETS[current].parent || current) : current;
+  let i = ORDER.indexOf(base);
+  if(i<0) i=0;
+  const prev = ORDER[(i - 1 + ORDER.length) % ORDER.length];
+  const next = ORDER[(i + 1) % ORDER.length];
+  const pt = placeCountTip(prev);
+  const nt = placeCountTip(next);
+  const prevEl = document.getElementById('prev');
+  const nextEl = document.getElementById('next');
+  const placeOpen = placePanelOpen();
+  const placeHint = placeOpen ? ' · ←/→ hop places · Shift+←/→ islands' : '';
+  if(prevEl){
+    prevEl.title = 'Previous island · ' + pt.name + (pt.label ? ' · ' + pt.label : '') + placeHint;
+    prevEl.setAttribute('aria-label', prevEl.title);
+  }
+  if(nextEl){
+    nextEl.title = 'Next island · ' + nt.name + (nt.label ? ' · ' + nt.label : '') + placeHint;
+    nextEl.setAttribute('aria-label', nextEl.title);
+  }
+}
+document.getElementById('prev').addEventListener('click',()=>hop(-1));
+document.getElementById('next').addEventListener('click',()=>hop(1));
+
+/* ---- keyboard ---- */
+function postToSheet(msg){
+  try{
+    if(!frame.contentWindow) return false;
+    frame.contentWindow.postMessage(Object.assign({ source: 'pulau-atlas' }, msg), location.origin);
+    return true;
+  }catch(_){ return false; }
+}
+function postPlaceHop(delta){
+  return postToSheet({ type: 'hop-area', delta: delta });
+}
+function postClosePlace(){
+  return postToSheet({ type: 'close-area' });
+}
+document.addEventListener('keydown',(e)=>{
+  if(e.target.closest('input,textarea,[contenteditable]')) return;
+  if(e.key==='Escape'){
+    closePanel();
+    // Framed place open + focus on atlas chrome → close the sheet panel too
+    if(placePanelOpen() && postClosePlace()){
+      e.preventDefault();
+    }
+    return;
+  }
+  const left = e.key==='ArrowLeft' || e.key==='[';
+  const right = e.key==='ArrowRight' || e.key===']';
+  if(!left && !right) return;
+  // Shift+←/→ always hops islands (escape hatch when a place is open)
+  if(e.shiftKey && (e.key==='ArrowLeft' || e.key==='ArrowRight')){
+    hop(e.key === 'ArrowLeft' ? -1 : 1);
+    e.preventDefault();
+    return;
+  }
+  // When a place panel is open, ←/→ and [/] hop places
+  if(placePanelOpen() && postPlaceHop(left ? -1 : 1)){
+    e.preventDefault();
+    return;
+  }
+  if(e.key==='ArrowLeft' || e.key==='ArrowRight') hop(left ? -1 : 1);
+});
+
+/* ---- mobile: swipe down on the panel closes it ---- */
+let touchY=null;
+panel.addEventListener('touchstart',(e)=>{ touchY=e.touches[0].clientY; },{passive:true});
+panel.addEventListener('touchmove',(e)=>{
+  if(touchY===null) return;
+  const dy=e.touches[0].clientY-touchY;
+  if(dy>60 && panel.scrollTop<=0){ closePanel(); touchY=null; }
+},{passive:true});
+
+/* ---- mode strip clicks ---- */
+document.getElementById('modeStrip').addEventListener('click', (e)=>{
+  const btn = e.target.closest('.mbtn');
+  if(!btn || btn.disabled) return;
+  const m = btn.getAttribute('data-mode');
+  // Toggle off Land/Ledger → back to discover map
+  if(m !== 'plat' && btn.classList.contains('on')) setAtlasMode('discover');
+  else setAtlasMode(m);
+});
+
+/* ---- copy shareable deep-link (live address bar after mirror) ---- */
+function shareUrl(){
+  // Prefer current address bar (mirror keeps sheet/mode/area in sync)
+  try{
+    const u = new URL(location.href);
+    u.hash = '';
+    return u.toString();
+  }catch(_){
+    return location.href.split('#')[0];
+  }
+}
+function canNativeShare(){
+  try{
+    return !!(navigator.share && (!navigator.canShare || navigator.canShare({ url: location.href })));
+  }catch(_){ return false; }
+}
+function updateCopyTip(){
+  const btn = document.getElementById('copyLink');
+  if(!btn) return;
+  const qs = liveQs();
+  const mode = (qs.get('mode') || '').toLowerCase();
+  const area = (qs.get('area') || qs.get('place') || '').toLowerCase();
+  const bits = [SHEETS[current]?.name || current];
+  if(current === 'bali-zoning') bits.push('Plat II');
+  else if(MODE_LABEL[mode]) bits.push(MODE_LABEL[mode]);
+  if(area && /^[a-z0-9_]{2,48}$/i.test(area)){
+    bits.push((liveAreaName && liveAreaKey === area) ? liveAreaName : prettyAreaKey(area));
+  }
+  const native = canNativeShare();
+  const lbl = document.getElementById('copyLinkLbl');
+  if(lbl && !btn.classList.contains('ok')) lbl.textContent = native ? 'Share' : 'Link';
+  const tip = (native ? 'Share link · ' : 'Copy link · ') + bits.join(' · ');
+  btn.title = tip;
+  btn.setAttribute('aria-label', tip);
+}
+async function copyShareLink(){
+  const btn = document.getElementById('copyLink');
+  const url = shareUrl();
+  const title = document.title || 'PULAU';
+  // Mobile / supporting browsers: system share sheet first
+  if(canNativeShare()){
+    try{
+      await navigator.share({ title, url, text: title });
+      if(btn){
+        btn.classList.add('ok');
+        clearTimeout(copyShareLink._t);
+        copyShareLink._t = setTimeout(()=>{
+          btn.classList.remove('ok');
+          updateCopyTip();
+        }, 1200);
+      }
+      return;
+    }catch(e){
+      // user cancel → stop; other errors fall through to clipboard
+      if(e && (e.name === 'AbortError' || e.name === 'NotAllowedError')) return;
+    }
+  }
+  let ok = false;
+  try{
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      await navigator.clipboard.writeText(url);
+      ok = true;
+    }
+  }catch(_){ ok = false; }
+  if(!ok){
+    // Fallback for older browsers / insecure context
+    try{
+      const ta = document.createElement('textarea');
+      ta.value = url;
+      ta.setAttribute('readonly','');
+      ta.style.position = 'fixed';
+      ta.style.left = '-9999px';
+      document.body.appendChild(ta);
+      ta.select();
+      ok = document.execCommand('copy');
+      document.body.removeChild(ta);
+    }catch(_){ ok = false; }
+  }
+  if(btn){
+    btn.classList.toggle('ok', ok);
+    btn.title = ok ? ('Copied · ' + url) : ('Copy failed · ' + url);
+    clearTimeout(copyShareLink._t);
+    copyShareLink._t = setTimeout(()=>{
+      btn.classList.remove('ok');
+      updateCopyTip();
+    }, 1600);
+  }
+}
+document.getElementById('copyLink').addEventListener('click', ()=>{ copyShareLink(); });
+
+/* ---- boot ---- */
+setTitle(current);
+buildRows();
+updateHopTitles();
+frame.src = initialSrc(current);
+// periodic light mirror in case internal SPA-style nav doesn't fire load
+setInterval(mirror, 1500);
+</script>
+</body>
+</html>

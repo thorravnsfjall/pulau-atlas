@@ -1,0 +1,12 @@
+{
+  "cleanUrls": false,
+  "trailingSlash": false,
+  "redirects": [
+    { "source": "/bali", "destination": "/view.html?sheet=bali", "type": 302 },
+    { "source": "/zoning", "destination": "/view.html?sheet=bali-zoning", "type": 302 },
+    { "source": "/lombok", "destination": "/view.html?sheet=lombok", "type": 302 },
+    { "source": "/sumbawa", "destination": "/view.html?sheet=sumbawa", "type": 302 },
+    { "source": "/sumba", "destination": "/view.html?sheet=sumba", "type": 302 },
+    { "source": "/gili", "destination": "/view.html?sheet=gili", "type": 302 }
+  ]
+}

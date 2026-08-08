@@ -1,0 +1,1234 @@
+{
+  "tra_harbour": {
+    "tier": "A",
+    "beachfront": true,
+    "land": {
+      "per_are_usd": [
+        16000,
+        20500
+      ],
+      "segments": {
+        "inland": {
+          "usd_per_are": [
+            5000,
+            9900
+          ],
+          "idr_per_are": [
+            80000000,
+            158400000
+          ]
+        },
+        "near_coast": {
+          "usd_per_are": [
+            10000,
+            15000
+          ],
+          "idr_per_are": [
+            160000000,
+            240000000
+          ]
+        },
+        "beachfront": {
+          "usd_per_are": [
+            16000,
+            20500
+          ],
+          "idr_per_are": [
+            256000000,
+            328000000
+          ]
+        }
+      },
+      "has_beachfront": true,
+      "is_cliff": false,
+      "is_urban": false,
+      "notes": "Main pier / boat-arrival spine of Gili T. Near-harbour villa pads and commercial-capable lots screen ~USD 10–15k/are near-coast; raw beach strip extrapolated ~16–20k freehold basis (2025–26 asks). Logistics premium is real — horse-cart / bike access only. Lease term remaining drives value more than cadastral size.",
+      "tenure": "Leasehold 25–30 yr is the foreign norm · freehold via nominee common but fragile · price freehold basis, underwrite as lease",
+      "zoning_note": "Coastal setback + pier/public-access easements · no formal RDTR pink strip like Bali · confirm desa + environmental permits before build",
+      "plot_are_typical": [
+        5,
+        15
+      ],
+      "buildable_pct": [
+        40,
+        60
+      ],
+      "access": "Harbour pier · Bangsal / Teluk Nare boats · bike-lane island, no cars",
+      "water_type": "Harbour / channel water · dive boats dense"
+    },
+    "invest": {
+      "land_appr_pct": 9,
+      "driver": "Harbour logistics premium",
+      "years_to_2x": 8
+    },
+    "snapshot": {
+      "beach": "Coast",
+      "airport_min": 60,
+      "best_for": "Coastal land"
+    },
+    "verified": true
+  },
+  "tra_sentral": {
+    "tier": "S",
+    "beachfront": true,
+    "land": {
+      "per_are_usd": [
+        17500,
+        25000
+      ],
+      "segments": {
+        "inland": {
+          "usd_per_are": [
+            11500,
+            19000
+          ],
+          "idr_per_are": [
+            184000000,
+            304000000
+          ]
+        },
+        "near_coast": {
+          "usd_per_are": [
+            17500,
+            25000
+          ],
+          "idr_per_are": [
+            280000000,
+            400000000
+          ]
+        }
+      },
+      "has_beachfront": false,
+      "is_cliff": false,
+      "is_urban": false,
+      "notes": "Party-strip / main-road core of Trawangan — densest STR demand on the three islands. Freehold-scale near-coast screens ~USD 17–25k/are; inland back-lanes still double-digit. Night economy + walkable F&B is the thesis; noise and lease-stack risk are the offsets. Comps thin at pure beachfront — scarce and often hotel-grade.",
+      "tenure": "Leasehold 25–30 yr is the foreign norm · freehold via nominee common but fragile · price freehold basis, underwrite as lease",
+      "zoning_note": "Mixed commercial/tourism use along strip · setbacks and noise buffers matter · verify building coverage vs neighbour rights",
+      "plot_are_typical": [
+        8,
+        30
+      ],
+      "buildable_pct": [
+        30,
+        55
+      ],
+      "access": "Island centre · 5–10 min bike to harbour · walk-in tourist demand",
+      "water_type": "Inland of east beach · not a waterfront product"
+    },
+    "invest": {
+      "land_appr_pct": 11,
+      "driver": "STR density + strip scarcity",
+      "years_to_2x": 6.5
+    },
+    "snapshot": {
+      "beach": "Inland",
+      "airport_min": 60,
+      "best_for": "Land banking"
+    },
+    "verified": true
+  },
+  "tra_northeast": {
+    "tier": "A",
+    "beachfront": true,
+    "land": {
+      "per_are_usd": [
+        12500,
+        17500
+      ],
+      "segments": {
+        "inland": {
+          "usd_per_are": [
+            8300,
+            13500
+          ],
+          "idr_per_are": [
+            132800000,
+            216000000
+          ]
+        },
+        "near_coast": {
+          "usd_per_are": [
+            12500,
+            17500
+          ],
+          "idr_per_are": [
+            200000000,
+            280000000
+          ]
+        }
+      },
+      "has_beachfront": false,
+      "is_cliff": false,
+      "is_urban": false,
+      "notes": "Quieter NE shore of Trawangan — villa and boutique hotel belt east of the strip. Near-coast freehold-basis asks cluster ~USD 12–17k/are (in line with published GiliT near-beach comps ~10–14k). Less party bleed than Sentral; still bike-only logistics. Good middle ground between strip yield and pure sunset lifestyle.",
+      "tenure": "Leasehold 25–30 yr is the foreign norm · freehold via nominee common but fragile · price freehold basis, underwrite as lease",
+      "zoning_note": "Tourism/residential mix · watch coastal setback and turtle-nesting sensitivity on NE beaches",
+      "plot_are_typical": [
+        8,
+        30
+      ],
+      "buildable_pct": [
+        30,
+        55
+      ],
+      "access": "Bike lanes from harbour · quieter than strip · dive-boat traffic offshore",
+      "water_type": "East / NE reef fringe · snorkel access"
+    },
+    "invest": {
+      "land_appr_pct": 9,
+      "driver": "Villa belt east of strip",
+      "years_to_2x": 8
+    },
+    "snapshot": {
+      "beach": "Inland",
+      "airport_min": 60,
+      "best_for": "Land banking"
+    },
+    "verified": true
+  },
+  "tra_turtle": {
+    "tier": "A",
+    "beachfront": true,
+    "land": {
+      "per_are_usd": [
+        12500,
+        17500
+      ],
+      "segments": {
+        "inland": {
+          "usd_per_are": [
+            8300,
+            13500
+          ],
+          "idr_per_are": [
+            132800000,
+            216000000
+          ]
+        },
+        "near_coast": {
+          "usd_per_are": [
+            12500,
+            17500
+          ],
+          "idr_per_are": [
+            200000000,
+            280000000
+          ]
+        }
+      },
+      "has_beachfront": false,
+      "is_cliff": false,
+      "is_urban": false,
+      "notes": "Turtle Point / NE conservation-flavoured pocket. Near-coast ~USD 12–17k/are freehold basis; beachfront extrapolated and often restricted by nesting/setback practice. Lifestyle + light boutique thesis — not a dense villa grid. Confirm any conservation or desa-level build limits before pricing as prime.",
+      "tenure": "Leasehold 25–30 yr is the foreign norm · freehold via nominee common but fragile · price freehold basis, underwrite as lease",
+      "zoning_note": "Higher conservation sensitivity (turtle nesting lore) · setback and lighting rules can constrain design · verify with desa",
+      "plot_are_typical": [
+        8,
+        30
+      ],
+      "buildable_pct": [
+        30,
+        55
+      ],
+      "access": "NE bike circuit · quieter nights · snorkel entry nearby",
+      "water_type": "Reef fringe · turtle-watching water"
+    },
+    "invest": {
+      "land_appr_pct": 8,
+      "driver": "Quiet NE lifestyle belt",
+      "years_to_2x": 9
+    },
+    "snapshot": {
+      "beach": "Inland",
+      "airport_min": 60,
+      "best_for": "Land banking"
+    },
+    "verified": true
+  },
+  "tra_northend": {
+    "tier": "B",
+    "beachfront": true,
+    "land": {
+      "per_are_usd": [
+        9500,
+        13500
+      ],
+      "segments": {
+        "inland": {
+          "usd_per_are": [
+            6100,
+            10500
+          ],
+          "idr_per_are": [
+            97600000,
+            168000000
+          ]
+        },
+        "near_coast": {
+          "usd_per_are": [
+            9500,
+            13500
+          ],
+          "idr_per_are": [
+            152000000,
+            216000000
+          ]
+        }
+      },
+      "has_beachfront": false,
+      "is_cliff": false,
+      "is_urban": false,
+      "notes": "North tip of Trawangan — more open, thinner F&B stack. Near-coast screens ~USD 9.5–13.5k/are freehold basis. Wind exposure and longer bike haul from harbour discount vs strip. Patient capital / second-home more than pure STR density play.",
+      "tenure": "Leasehold 25–30 yr is the foreign norm · freehold via nominee common but fragile · price freehold basis, underwrite as lease",
+      "zoning_note": "Low-density coastal · setback + storm exposure diligence · power/water runs thinner at the tip",
+      "plot_are_typical": [
+        8,
+        30
+      ],
+      "buildable_pct": [
+        30,
+        55
+      ],
+      "access": "Longer bike from harbour pier · quieter nights",
+      "water_type": "North open water · more wind/swell exposure"
+    },
+    "invest": {
+      "land_appr_pct": 7,
+      "driver": "North-tip space premium",
+      "years_to_2x": 10.3
+    },
+    "snapshot": {
+      "beach": "Inland",
+      "airport_min": 60,
+      "best_for": "Land banking"
+    }
+  },
+  "tra_sunset": {
+    "tier": "A",
+    "beachfront": true,
+    "land": {
+      "per_are_usd": [
+        16000,
+        20500
+      ],
+      "segments": {
+        "inland": {
+          "usd_per_are": [
+            5000,
+            9900
+          ],
+          "idr_per_are": [
+            80000000,
+            158400000
+          ]
+        },
+        "near_coast": {
+          "usd_per_are": [
+            10000,
+            15000
+          ],
+          "idr_per_are": [
+            160000000,
+            240000000
+          ]
+        },
+        "beachfront": {
+          "usd_per_are": [
+            16000,
+            20500
+          ],
+          "idr_per_are": [
+            256000000,
+            328000000
+          ]
+        }
+      },
+      "has_beachfront": true,
+      "is_cliff": false,
+      "is_urban": false,
+      "notes": "West / sunset coast of Trawangan — bars and cliff-edge villas facing Lombok Strait sunsets. Beachfront/near-coast freehold basis ~USD 10–20k/are band (top of published GiliT near-beach asks). Premium is lifestyle and view, not pier logistics. Lease remaining + cliff/setback risk dominate diligence.",
+      "tenure": "Leasehold 25–30 yr is the foreign norm · freehold via nominee common but fragile · price freehold basis, underwrite as lease",
+      "zoning_note": "West-coast cliff/setback and public path access · bar/night-use pockets can conflict with pure residential leases",
+      "plot_are_typical": [
+        5,
+        15
+      ],
+      "buildable_pct": [
+        40,
+        60
+      ],
+      "access": "West bike circuit · sunset economy · harbour 10–15 min bike",
+      "water_type": "Strait sunset water · dive sites offshore (Shark Point axis)"
+    },
+    "invest": {
+      "land_appr_pct": 9,
+      "driver": "Sunset view scarcity",
+      "years_to_2x": 8
+    },
+    "snapshot": {
+      "beach": "Coast",
+      "airport_min": 60,
+      "best_for": "Coastal land"
+    },
+    "verified": true
+  },
+  "tra_hill": {
+    "tier": "E",
+    "beachfront": false,
+    "land": {
+      "per_are_usd": [
+        2400,
+        3800
+      ],
+      "segments": {
+        "inland": {
+          "usd_per_are": [
+            1500,
+            2900
+          ],
+          "idr_per_are": [
+            24000000,
+            46400000
+          ]
+        },
+        "near_coast": {
+          "usd_per_are": [
+            2400,
+            3800
+          ],
+          "idr_per_are": [
+            38400000,
+            60800000
+          ]
+        }
+      },
+      "has_beachfront": false,
+      "is_cliff": false,
+      "is_urban": false,
+      "notes": "Bukit Trawangan (~80 m DEM) — only real elevation on the three islands. Land is cheap vs coast (~USD 2.4–3.8k/are near-road screening); view corridors and climb access set value, not beach. Not an STR density play — viewpoint / retreat / second-row lifestyle. Water and vehicle-less build logistics still apply.",
+      "tenure": "Leasehold 25–30 yr is the foreign norm · freehold via nominee common but fragile · price freehold basis, underwrite as lease",
+      "zoning_note": "Interior hill · confirm slope stability, view easements, and any viewpoint/public path rights",
+      "plot_are_typical": [
+        8,
+        30
+      ],
+      "buildable_pct": [
+        30,
+        55
+      ],
+      "access": "Hill path / bike climb from village · no car · build materials via cart",
+      "water_type": "No beach product · elevation views over strait"
+    },
+    "invest": {
+      "land_appr_pct": 4,
+      "driver": "Hill viewpoint optionality",
+      "years_to_2x": 18
+    },
+    "snapshot": {
+      "beach": "Inland",
+      "airport_min": 60,
+      "best_for": "Land banking"
+    }
+  },
+  "tra_village": {
+    "tier": "D",
+    "beachfront": false,
+    "land": {
+      "per_are_usd": [
+        3800,
+        5700
+      ],
+      "segments": {
+        "inland": {
+          "usd_per_are": [
+            2400,
+            4400
+          ],
+          "idr_per_are": [
+            38400000,
+            70400000
+          ]
+        },
+        "near_coast": {
+          "usd_per_are": [
+            3800,
+            5700
+          ],
+          "idr_per_are": [
+            60800000,
+            91200000
+          ]
+        }
+      },
+      "has_beachfront": false,
+      "is_cliff": false,
+      "is_urban": false,
+      "notes": "Kampung Trawangan — local residential core inland of the strip. Screening ~USD 3.8–5.7k/are near-lane. Cheapest Trawangan entry but neighbour density, drainage, and lease-from-family complexity are high. Underwrite as village land with tourism spillover, not beach product.",
+      "tenure": "Leasehold 25–30 yr is the foreign norm · freehold via nominee common but fragile · price freehold basis, underwrite as lease",
+      "zoning_note": "Village residential · denser neighbour rights · confirm drainage and septic before villa conversion",
+      "plot_are_typical": [
+        8,
+        30
+      ],
+      "buildable_pct": [
+        30,
+        55
+      ],
+      "access": "Walk/bike to strip · no cars · local lanes narrow",
+      "water_type": "Inland village · not coastal"
+    },
+    "invest": {
+      "land_appr_pct": 5,
+      "driver": "Village spillover from strip",
+      "years_to_2x": 14.4
+    },
+    "snapshot": {
+      "beach": "Inland",
+      "airport_min": 60,
+      "best_for": "Land banking"
+    }
+  },
+  "tra_southend": {
+    "tier": "B",
+    "beachfront": true,
+    "land": {
+      "per_are_usd": [
+        9500,
+        13500
+      ],
+      "segments": {
+        "inland": {
+          "usd_per_are": [
+            6100,
+            10500
+          ],
+          "idr_per_are": [
+            97600000,
+            168000000
+          ]
+        },
+        "near_coast": {
+          "usd_per_are": [
+            9500,
+            13500
+          ],
+          "idr_per_are": [
+            152000000,
+            216000000
+          ]
+        }
+      },
+      "has_beachfront": false,
+      "is_cliff": false,
+      "is_urban": false,
+      "notes": "South end of Trawangan — quieter than strip, closer to some dive boat routes. Near-coast ~USD 9.5–13.5k/are freehold basis. Less night economy than Sentral/Sunset; more room and slightly lower entry. Good screening middle for operators who want Trawangan brand without strip noise.",
+      "tenure": "Leasehold 25–30 yr is the foreign norm · freehold via nominee common but fragile · price freehold basis, underwrite as lease",
+      "zoning_note": "Coastal tourism/residential · setback + boat-access lanes · thinner commercial stack than strip",
+      "plot_are_typical": [
+        8,
+        30
+      ],
+      "buildable_pct": [
+        30,
+        55
+      ],
+      "access": "South bike circuit · harbour reachable · quieter nights",
+      "water_type": "South channel / dive-boat water"
+    },
+    "invest": {
+      "land_appr_pct": 7,
+      "driver": "Quiet south Trawangan belt",
+      "years_to_2x": 10.3
+    },
+    "snapshot": {
+      "beach": "Inland",
+      "airport_min": 60,
+      "best_for": "Land banking"
+    }
+  },
+  "meno_north": {
+    "tier": "C",
+    "beachfront": true,
+    "land": {
+      "per_are_usd": [
+        7400,
+        10000
+      ],
+      "segments": {
+        "inland": {
+          "usd_per_are": [
+            2200,
+            5000
+          ],
+          "idr_per_are": [
+            35200000,
+            80000000
+          ]
+        },
+        "near_coast": {
+          "usd_per_are": [
+            4600,
+            7400
+          ],
+          "idr_per_are": [
+            73600000,
+            118400000
+          ]
+        },
+        "beachfront": {
+          "usd_per_are": [
+            7400,
+            10000
+          ],
+          "idr_per_are": [
+            118400000,
+            160000000
+          ]
+        }
+      },
+      "has_beachfront": true,
+      "is_cliff": false,
+      "is_urban": false,
+      "notes": "North tip of Meno — quietest of the three islands’ north shores. Beachfront/near screens ~USD 7.4–10k / 4.6–7.4k freehold basis. Market thinner than T/Air; branded residences (long-lease beachfront) trade far above and are excluded from bands. Thesis is low-density lifestyle, not strip yield.",
+      "tenure": "Leasehold 25–30 yr is the foreign norm · freehold via nominee common but fragile · price freehold basis, underwrite as lease",
+      "zoning_note": "Low-density island · conservation and salt-lake ecology nearby · setback and density norms stricter in practice",
+      "plot_are_typical": [
+        5,
+        15
+      ],
+      "buildable_pct": [
+        40,
+        60
+      ],
+      "access": "Meno harbour east · boat only · bike/foot on island",
+      "water_type": "North open water · quieter than T"
+    },
+    "invest": {
+      "land_appr_pct": 6,
+      "driver": "Meno quiet-north scarcity",
+      "years_to_2x": 12
+    },
+    "snapshot": {
+      "beach": "Coast",
+      "airport_min": 60,
+      "best_for": "Coastal land"
+    }
+  },
+  "meno_harbour": {
+    "tier": "B",
+    "beachfront": true,
+    "land": {
+      "per_are_usd": [
+        12000,
+        16000
+      ],
+      "segments": {
+        "inland": {
+          "usd_per_are": [
+            3600,
+            7700
+          ],
+          "idr_per_are": [
+            57600000,
+            123200000
+          ]
+        },
+        "near_coast": {
+          "usd_per_are": [
+            7400,
+            11500
+          ],
+          "idr_per_are": [
+            118400000,
+            184000000
+          ]
+        },
+        "beachfront": {
+          "usd_per_are": [
+            12000,
+            16000
+          ],
+          "idr_per_are": [
+            192000000,
+            256000000
+          ]
+        }
+      },
+      "has_beachfront": true,
+      "is_cliff": false,
+      "is_urban": false,
+      "notes": "Meno harbour / east arrival — primary boat landing and services node. Beachfront ~USD 12–16k/are freehold basis; near-coast lower. Thin absolute liquidity vs Trawangan but scarcity on a small island supports prices. Confirm pier easements and public path before treating as pure villa pad.",
+      "tenure": "Leasehold 25–30 yr is the foreign norm · freehold via nominee common but fragile · price freehold basis, underwrite as lease",
+      "zoning_note": "Harbour-edge public access + boat logistics · mixed commercial/tourism · setback from high-water",
+      "plot_are_typical": [
+        5,
+        15
+      ],
+      "buildable_pct": [
+        40,
+        60
+      ],
+      "access": "Main Meno pier · Bangsal boats · island bikes only",
+      "water_type": "Harbour / channel to Air & T"
+    },
+    "invest": {
+      "land_appr_pct": 7,
+      "driver": "Meno harbour scarcity",
+      "years_to_2x": 10.3
+    },
+    "snapshot": {
+      "beach": "Coast",
+      "airport_min": 60,
+      "best_for": "Coastal land"
+    },
+    "verified": true
+  },
+  "meno_lake": {
+    "tier": "D",
+    "beachfront": false,
+    "land": {
+      "per_are_usd": [
+        4800,
+        6700
+      ],
+      "segments": {
+        "inland": {
+          "usd_per_are": [
+            1400,
+            3300
+          ],
+          "idr_per_are": [
+            22400000,
+            52800000
+          ]
+        },
+        "near_coast": {
+          "usd_per_are": [
+            3000,
+            4900
+          ],
+          "idr_per_are": [
+            48000000,
+            78400000
+          ]
+        },
+        "beachfront": {
+          "usd_per_are": [
+            4800,
+            6700
+          ],
+          "idr_per_are": [
+            76800000,
+            107200000
+          ]
+        }
+      },
+      "has_beachfront": true,
+      "is_cliff": false,
+      "is_urban": false,
+      "notes": "Salt-lake / interior lagoon side of Meno — the island’s signature ecology. Screening beach/near bands ~USD 4.8–6.7k / 3–4.9k freehold basis, but buildability is the constraint (wetland, bird habitat, drainage). Price as constrained lifestyle land, not beach villa grid. Environmental diligence first.",
+      "tenure": "Leasehold 25–30 yr is the foreign norm · freehold via nominee common but fragile · price freehold basis, underwrite as lease",
+      "zoning_note": "Salt-lake ecology sensitive · bird habitat lore · building coverage and drainage heavily constrained in practice",
+      "plot_are_typical": [
+        5,
+        15
+      ],
+      "buildable_pct": [
+        40,
+        60
+      ],
+      "access": "Interior of Meno · walk/bike from harbour · no cars",
+      "water_type": "Salt lake / brackish lagoon · not open beach product"
+    },
+    "invest": {
+      "land_appr_pct": 5,
+      "driver": "Salt-lake constrained lifestyle",
+      "years_to_2x": 14.4
+    },
+    "snapshot": {
+      "beach": "Coast",
+      "airport_min": 60,
+      "best_for": "Coastal land"
+    }
+  },
+  "meno_west": {
+    "tier": "B",
+    "beachfront": true,
+    "land": {
+      "per_are_usd": [
+        12000,
+        16000
+      ],
+      "segments": {
+        "inland": {
+          "usd_per_are": [
+            3600,
+            7700
+          ],
+          "idr_per_are": [
+            57600000,
+            123200000
+          ]
+        },
+        "near_coast": {
+          "usd_per_are": [
+            7400,
+            11500
+          ],
+          "idr_per_are": [
+            118400000,
+            184000000
+          ]
+        },
+        "beachfront": {
+          "usd_per_are": [
+            12000,
+            16000
+          ],
+          "idr_per_are": [
+            192000000,
+            256000000
+          ]
+        }
+      },
+      "has_beachfront": true,
+      "is_cliff": false,
+      "is_urban": false,
+      "notes": "West beach of Meno — quieter sunset side facing Trawangan channel. Beachfront/near ~USD 12–16k / 7.4–11.5k freehold basis. Boutique villa and honeymoon product more than party STR. Market depth thin; lease remaining and water access dominate. Branded long-lease beach residences are a separate (higher) segment.",
+      "tenure": "Leasehold 25–30 yr is the foreign norm · freehold via nominee common but fragile · price freehold basis, underwrite as lease",
+      "zoning_note": "West-coast setback · low-density Meno norms · confirm well/water and septic capacity",
+      "plot_are_typical": [
+        5,
+        15
+      ],
+      "buildable_pct": [
+        40,
+        60
+      ],
+      "access": "West path from harbour · very quiet nights",
+      "water_type": "West channel sunset water toward Trawangan"
+    },
+    "invest": {
+      "land_appr_pct": 7,
+      "driver": "Meno west boutique scarcity",
+      "years_to_2x": 10.3
+    },
+    "snapshot": {
+      "beach": "Coast",
+      "airport_min": 60,
+      "best_for": "Coastal land"
+    },
+    "verified": true
+  },
+  "meno_south": {
+    "tier": "C",
+    "beachfront": true,
+    "land": {
+      "per_are_usd": [
+        7400,
+        10000
+      ],
+      "segments": {
+        "inland": {
+          "usd_per_are": [
+            2200,
+            5000
+          ],
+          "idr_per_are": [
+            35200000,
+            80000000
+          ]
+        },
+        "near_coast": {
+          "usd_per_are": [
+            4600,
+            7400
+          ],
+          "idr_per_are": [
+            73600000,
+            118400000
+          ]
+        },
+        "beachfront": {
+          "usd_per_are": [
+            7400,
+            10000
+          ],
+          "idr_per_are": [
+            118400000,
+            160000000
+          ]
+        }
+      },
+      "has_beachfront": true,
+      "is_cliff": false,
+      "is_urban": false,
+      "notes": "South tip of Meno — sparse, early. Beachfront/near ~USD 7.4–10k / 4.6–7.4k freehold basis. Liquidity thinner than harbour/west; patient capital only. Good screening discount to T/Air for pure quiet, bad if you need nightly volume.",
+      "tenure": "Leasehold 25–30 yr is the foreign norm · freehold via nominee common but fragile · price freehold basis, underwrite as lease",
+      "zoning_note": "Sparse south coast · setback + infrastructure thin · verify power and fresh water before build",
+      "plot_are_typical": [
+        5,
+        15
+      ],
+      "buildable_pct": [
+        40,
+        60
+      ],
+      "access": "Longer walk/bike from harbour · quietest nights",
+      "water_type": "South open water · thin boat traffic"
+    },
+    "invest": {
+      "land_appr_pct": 6,
+      "driver": "Meno south early land",
+      "years_to_2x": 12
+    },
+    "snapshot": {
+      "beach": "Coast",
+      "airport_min": 60,
+      "best_for": "Coastal land"
+    }
+  },
+  "air_harbour": {
+    "tier": "A",
+    "beachfront": true,
+    "land": {
+      "per_are_usd": [
+        16000,
+        20500
+      ],
+      "segments": {
+        "inland": {
+          "usd_per_are": [
+            5000,
+            9900
+          ],
+          "idr_per_are": [
+            80000000,
+            158400000
+          ]
+        },
+        "near_coast": {
+          "usd_per_are": [
+            10000,
+            15000
+          ],
+          "idr_per_are": [
+            160000000,
+            240000000
+          ]
+        },
+        "beachfront": {
+          "usd_per_are": [
+            16000,
+            20500
+          ],
+          "idr_per_are": [
+            256000000,
+            328000000
+          ]
+        }
+      },
+      "has_beachfront": true,
+      "is_cliff": false,
+      "is_urban": false,
+      "notes": "Gili Air harbour / south arrival — busiest Air node after the beaches. Beachfront freehold basis ~USD 16–20k/are; near-coast ~10–15k. Air is the middle island commercially (families + divers). Published Air near-beach comps have printed ~USD 11–17k/are freehold-scale; harbour adjacency adds logistics premium.",
+      "tenure": "Leasehold 25–30 yr is the foreign norm · freehold via nominee common but fragile · price freehold basis, underwrite as lease",
+      "zoning_note": "Harbour public access + boat traffic · coastal setback · mixed tourism/commercial at pier",
+      "plot_are_typical": [
+        5,
+        15
+      ],
+      "buildable_pct": [
+        40,
+        60
+      ],
+      "access": "Main Air pier · Bangsal boats · bike island",
+      "water_type": "Harbour / channel · dive boats"
+    },
+    "invest": {
+      "land_appr_pct": 9,
+      "driver": "Air harbour logistics",
+      "years_to_2x": 8
+    },
+    "snapshot": {
+      "beach": "Coast",
+      "airport_min": 60,
+      "best_for": "Coastal land"
+    },
+    "verified": true
+  },
+  "air_east": {
+    "tier": "B",
+    "beachfront": true,
+    "land": {
+      "per_are_usd": [
+        12000,
+        16000
+      ],
+      "segments": {
+        "inland": {
+          "usd_per_are": [
+            3600,
+            7700
+          ],
+          "idr_per_are": [
+            57600000,
+            123200000
+          ]
+        },
+        "near_coast": {
+          "usd_per_are": [
+            7400,
+            11500
+          ],
+          "idr_per_are": [
+            118400000,
+            184000000
+          ]
+        },
+        "beachfront": {
+          "usd_per_are": [
+            12000,
+            16000
+          ],
+          "idr_per_are": [
+            192000000,
+            256000000
+          ]
+        }
+      },
+      "has_beachfront": true,
+      "is_cliff": false,
+      "is_urban": false,
+      "notes": "Sunrise / east coast of Gili Air — popular villa and dive-lodge belt. Beachfront/near ~USD 12–16k / 7.4–11.5k freehold basis, consistent with Air near-beach asks (sold examples ~11k; asks to ~17k). Strong walkable beach product; occupancy reality is mid-30s–40s% market-wide (AirROI) so underwrite yield carefully.",
+      "tenure": "Leasehold 25–30 yr is the foreign norm · freehold via nominee common but fragile · price freehold basis, underwrite as lease",
+      "zoning_note": "East-coast tourism strip · setback + beach public path · dive-operator adjacency common",
+      "plot_are_typical": [
+        5,
+        15
+      ],
+      "buildable_pct": [
+        40,
+        60
+      ],
+      "access": "East bike circuit from harbour · walkable beach bars",
+      "water_type": "Sunrise beach · reef/snorkel fringe"
+    },
+    "invest": {
+      "land_appr_pct": 8,
+      "driver": "Air sunrise villa belt",
+      "years_to_2x": 9
+    },
+    "snapshot": {
+      "beach": "Coast",
+      "airport_min": 60,
+      "best_for": "Coastal land"
+    },
+    "verified": true
+  },
+  "air_north": {
+    "tier": "B",
+    "beachfront": true,
+    "land": {
+      "per_are_usd": [
+        12000,
+        16000
+      ],
+      "segments": {
+        "inland": {
+          "usd_per_are": [
+            3600,
+            7700
+          ],
+          "idr_per_are": [
+            57600000,
+            123200000
+          ]
+        },
+        "near_coast": {
+          "usd_per_are": [
+            7400,
+            11500
+          ],
+          "idr_per_are": [
+            118400000,
+            184000000
+          ]
+        },
+        "beachfront": {
+          "usd_per_are": [
+            12000,
+            16000
+          ],
+          "idr_per_are": [
+            192000000,
+            256000000
+          ]
+        }
+      },
+      "has_beachfront": true,
+      "is_cliff": false,
+      "is_urban": false,
+      "notes": "North Air / Camilla Beach axis — quieter villa pads with published sale comps (e.g. 2BR freehold ~USD 214k on ~2.4 are near beach). Land near-coast freehold basis ~USD 7.4–11.5k; beachfront ~12–16k. Lifestyle + light STR; not Trawangan party density. Good reference pocket for calibrated Air bands.",
+      "tenure": "Leasehold 25–30 yr is the foreign norm · freehold via nominee common but fragile · price freehold basis, underwrite as lease",
+      "zoning_note": "North residential/tourism · setback · confirm beach access rights and neighbour leases",
+      "plot_are_typical": [
+        5,
+        15
+      ],
+      "buildable_pct": [
+        40,
+        60
+      ],
+      "access": "North bike from harbour · quieter than east strip",
+      "water_type": "North beach · reef fringe"
+    },
+    "invest": {
+      "land_appr_pct": 8,
+      "driver": "Air north villa comps",
+      "years_to_2x": 9
+    },
+    "snapshot": {
+      "beach": "Coast",
+      "airport_min": 60,
+      "best_for": "Coastal land"
+    },
+    "verified": true
+  },
+  "air_west": {
+    "tier": "C",
+    "beachfront": true,
+    "land": {
+      "per_are_usd": [
+        7400,
+        10000
+      ],
+      "segments": {
+        "inland": {
+          "usd_per_are": [
+            2200,
+            5000
+          ],
+          "idr_per_are": [
+            35200000,
+            80000000
+          ]
+        },
+        "near_coast": {
+          "usd_per_are": [
+            4600,
+            7400
+          ],
+          "idr_per_are": [
+            73600000,
+            118400000
+          ]
+        },
+        "beachfront": {
+          "usd_per_are": [
+            7400,
+            10000
+          ],
+          "idr_per_are": [
+            118400000,
+            160000000
+          ]
+        }
+      },
+      "has_beachfront": true,
+      "is_cliff": false,
+      "is_urban": false,
+      "notes": "West / sunset side of Air facing Meno channel. Beachfront/near ~USD 7.4–10k / 4.6–7.4k freehold basis — discount to east sunrise belt. Quieter nights, thinner F&B. Solid second-choice Air location for lifestyle operators; confirm lagoon/channel setbacks.",
+      "tenure": "Leasehold 25–30 yr is the foreign norm · freehold via nominee common but fragile · price freehold basis, underwrite as lease",
+      "zoning_note": "West channel coast · lower density than east · setback + water/septic diligence",
+      "plot_are_typical": [
+        5,
+        15
+      ],
+      "buildable_pct": [
+        40,
+        60
+      ],
+      "access": "West bike circuit · quieter than harbour/east",
+      "water_type": "Channel water toward Meno · sunset aspect"
+    },
+    "invest": {
+      "land_appr_pct": 6,
+      "driver": "Air west quiet belt",
+      "years_to_2x": 12
+    },
+    "snapshot": {
+      "beach": "Coast",
+      "airport_min": 60,
+      "best_for": "Coastal land"
+    }
+  },
+  "air_village": {
+    "tier": "D",
+    "beachfront": false,
+    "land": {
+      "per_are_usd": [
+        4800,
+        6700
+      ],
+      "segments": {
+        "inland": {
+          "usd_per_are": [
+            1400,
+            3300
+          ],
+          "idr_per_are": [
+            22400000,
+            52800000
+          ]
+        },
+        "near_coast": {
+          "usd_per_are": [
+            3000,
+            4900
+          ],
+          "idr_per_are": [
+            48000000,
+            78400000
+          ]
+        },
+        "beachfront": {
+          "usd_per_are": [
+            4800,
+            6700
+          ],
+          "idr_per_are": [
+            76800000,
+            107200000
+          ]
+        }
+      },
+      "has_beachfront": true,
+      "is_cliff": false,
+      "is_urban": false,
+      "notes": "Kampung Air — local interior lanes. Screening ~USD 3–6.7k/are freehold basis depending on near vs inland. Cheapest Air entry; conversion to tourist villa needs neighbour buy-in, drainage, and lease clarity. Not a beach product — underwrite as village land with island tourism spillover.",
+      "tenure": "Leasehold 25–30 yr is the foreign norm · freehold via nominee common but fragile · price freehold basis, underwrite as lease",
+      "zoning_note": "Village residential · denser neighbour rights · septic/drainage first-class diligence",
+      "plot_are_typical": [
+        5,
+        15
+      ],
+      "buildable_pct": [
+        40,
+        60
+      ],
+      "access": "Interior lanes · bike to harbour/beaches · no cars",
+      "water_type": "Inland village · not coastal"
+    },
+    "invest": {
+      "land_appr_pct": 5,
+      "driver": "Village spillover Air",
+      "years_to_2x": 14.4
+    },
+    "snapshot": {
+      "beach": "Coast",
+      "airport_min": 60,
+      "best_for": "Coastal land"
+    }
+  }
+}

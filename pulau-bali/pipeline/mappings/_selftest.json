@@ -1,0 +1,1 @@
+{ "_note": "Inert leftover from a selftest run (OneDrive mount forbids deletes from sandbox). NOT a portal mapping - normalize.py refuses source ids starting with '_'. Safe for Thor to delete." }

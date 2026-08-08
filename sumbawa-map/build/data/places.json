@@ -1,0 +1,308 @@
+{
+ "taliwang": {
+  "lat": -8.74612,
+  "lon": 116.84533,
+  "display": "Taliwang, Nusa Tenggara Barat",
+  "xy": [
+   70.76,
+   286.26
+  ]
+ },
+ "poto_tano": {
+  "lat": -8.55034,
+  "lon": 116.85466,
+  "display": "Poto Tano, Nusa Tenggara Barat",
+  "xy": [
+   72.97,
+   239.39
+  ]
+ },
+ "pulau_kenawa": {
+  "lat": -8.49857,
+  "lon": 116.83295,
+  "display": "Pulau Kenawa, Nusa Tenggara Barat",
+  "xy": [
+   67.83,
+   227.0
+  ]
+ },
+ "alas": {
+  "lat": -8.51817,
+  "lon": 117.00057,
+  "display": "Alas, Nusa Tenggara Barat",
+  "xy": [
+   107.5,
+   231.69
+  ]
+ },
+ "jereweh": {
+  "lat": -8.85642,
+  "lon": 116.82334,
+  "display": "Jereweh, Nusa Tenggara Barat",
+  "xy": [
+   65.56,
+   312.66
+  ]
+ },
+ "maluk": {
+  "lat": -8.9878,
+  "lon": 117.03287,
+  "display": "Maluk, Nusa Tenggara Barat",
+  "xy": [
+   115.15,
+   344.11
+  ]
+ },
+ "sekongkang": {
+  "lat": -9.03778,
+  "lon": 116.92889,
+  "display": "Sekongkang, Nusa Tenggara Barat",
+  "xy": [
+   90.54,
+   356.07
+  ]
+ },
+ "benete": {
+  "lat": -8.89625,
+  "lon": 116.77161,
+  "display": "Benete, Nusa Tenggara Barat",
+  "xy": [
+   53.32,
+   322.19
+  ]
+ },
+ "sumbawa_besar": {
+  "lat": -8.48986,
+  "lon": 117.4196,
+  "display": "Sumbawa Besar, Nusa Tenggara Barat",
+  "xy": [
+   206.68,
+   224.92
+  ]
+ },
+ "pulau_moyo": {
+  "lat": -8.26687,
+  "lon": 117.55531,
+  "display": "Pulau Moyo, Nusa Tenggara Barat",
+  "xy": [
+   238.8,
+   171.54
+  ]
+ },
+ "pulau_bungin": {
+  "lat": -8.477,
+  "lon": 116.99477,
+  "display": "Pulau Bungin, Nusa Tenggara Barat",
+  "xy": [
+   106.13,
+   221.84
+  ]
+ },
+ "lunyuk": {
+  "lat": -8.97322,
+  "lon": 117.23843,
+  "display": "Lunyuk, Nusa Tenggara Barat",
+  "xy": [
+   163.8,
+   340.62
+  ]
+ },
+ "empang": {
+  "lat": -8.76672,
+  "lon": 118.0031,
+  "display": "Empang, Nusa Tenggara Barat",
+  "xy": [
+   344.78,
+   291.19
+  ]
+ },
+ "plampang": {
+  "lat": -8.78902,
+  "lon": 117.73677,
+  "display": "Plampang, Nusa Tenggara Barat",
+  "xy": [
+   281.74,
+   296.52
+  ]
+ },
+ "dompu": {
+  "lat": -8.51648,
+  "lon": 118.33122,
+  "display": "Dompu, Nusa Tenggara Barat",
+  "xy": [
+   422.43,
+   231.29
+  ]
+ },
+ "huu": {
+  "lat": -8.7672,
+  "lon": 118.39939,
+  "display": "Hu'u, Nusa Tenggara Barat",
+  "xy": [
+   438.57,
+   291.3
+  ]
+ },
+ "pantai_lakey": {
+  "lat": -8.79645,
+  "lon": 118.37855,
+  "display": "Lakey peak, Nusa Tenggara Barat",
+  "xy": [
+   433.63,
+   298.3
+  ]
+ },
+ "calabai": {
+  "lat": -8.20707,
+  "lon": 117.71261,
+  "display": "Calabai, Nusa Tenggara Barat",
+  "xy": [
+   276.02,
+   157.23
+  ]
+ },
+ "pekat": {
+  "lat": -8.34631,
+  "lon": 117.82039,
+  "display": "Doropeti, Nusa Tenggara Barat",
+  "xy": [
+   301.53,
+   190.56
+  ]
+ },
+ "gunung_tambora": {
+  "lat": -8.24669,
+  "lon": 117.95847,
+  "display": "Gunung Tambora, Nusa Tenggara Barat",
+  "xy": [
+   334.21,
+   166.71
+  ]
+ },
+ "pulau_satonda": {
+  "lat": -8.10967,
+  "lon": 117.74809,
+  "display": "Pulau Satonda, Nusa Tenggara Barat",
+  "xy": [
+   284.42,
+   133.92
+  ]
+ },
+ "kilo": {
+  "lat": -8.30741,
+  "lon": 118.39253,
+  "display": "Kilo, Nusa Tenggara Barat",
+  "xy": [
+   436.94,
+   181.25
+  ]
+ },
+ "kota_bima": {
+  "lat": -8.46,
+  "lon": 118.72667,
+  "display": "Kota Bima, Nusa Tenggara Barat",
+  "xy": [
+   516.02,
+   217.77
+  ]
+ },
+ "sape": {
+  "lat": -8.5639,
+  "lon": 118.98785,
+  "display": "Sape, Nusa Tenggara Barat",
+  "xy": [
+   577.84,
+   242.64
+  ]
+ },
+ "wera": {
+  "lat": -8.34722,
+  "lon": 118.89662,
+  "display": "Wera, Nusa Tenggara Barat",
+  "xy": [
+   556.25,
+   190.78
+  ]
+ },
+ "wawo": {
+  "lat": -8.52103,
+  "lon": 118.84445,
+  "display": "Wawo, Nusa Tenggara Barat",
+  "xy": [
+   543.9,
+   232.38
+  ]
+ },
+ "donggo": {
+  "lat": -8.41644,
+  "lon": 118.58999,
+  "display": "Donggo, Nusa Tenggara Barat",
+  "xy": [
+   483.68,
+   207.34
+  ]
+ },
+ "parado": {
+  "lat": -8.74347,
+  "lon": 118.58156,
+  "display": "Parado, Nusa Tenggara Barat",
+  "xy": [
+   481.68,
+   285.62
+  ]
+ },
+ "langgudu": {
+  "lat": -8.68506,
+  "lon": 118.81733,
+  "display": "Langgudu, Nusa Tenggara Barat",
+  "xy": [
+   537.48,
+   271.64
+  ]
+ },
+ "sanggar": {
+  "lat": -8.38557,
+  "lon": 118.2924,
+  "display": "Sanggar, Nusa Tenggara Barat",
+  "xy": [
+   413.24,
+   199.95
+  ]
+ },
+ "tente": {
+  "lat": -8.58171,
+  "lon": 118.69472,
+  "display": "Tente (Woha), Nusa Tenggara Barat",
+  "xy": [
+   508.46,
+   246.9
+  ]
+ },
+ "sila": {
+  "lat": -8.50932,
+  "lon": 118.58375,
+  "display": "Sila (Bolo), Nusa Tenggara Barat",
+  "xy": [
+   482.2,
+   229.58
+  ]
+ },
+ "pulau_sangeang": {
+  "lat": -8.19418,
+  "lon": 119.06134,
+  "display": "Pulau Sangeang, Nusa Tenggara Barat",
+  "xy": [
+   595.23,
+   154.14
+  ]
+ },
+ "monta": {
+  "lat": -8.63093,
+  "lon": 118.71034,
+  "display": "Tolotangga (Monta), Nusa Tenggara Barat",
+  "xy": [
+   512.16,
+   258.68
+  ]
+ }
+}

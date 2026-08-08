@@ -1,0 +1,20 @@
+{
+  "_source": "<source id per data-in/SCHEMA.md SS3, e.g. simtaru-badung>",
+  "_written_from": "<filename of the first real delivery this mapping was derived from>",
+  "_rule": "Every entry below is written from the delivery's OWN attribute table and the portal legend / Perbup text. Nothing is assumed. Unmapped zone values make normalize.py abort by design.",
+  "source_crs": null,
+  "field_map": {
+    "<SOURCE_FIELD_NAME>": "<schema field: zone_code_src | kdb | klb | kdh | gsb | kecamatan | desa | source_fid | regulation | vintage>"
+  },
+  "zone_map": {
+    "<verbatim portal zone value>": "<canonical code from data-in/zone_dictionary.json zones>"
+  },
+  "defaults": {
+    "authority": "<rdtr | rtrw_kab | rtrw_prov>",
+    "regulation": "<Perda/Perbup No. as shown on the portal - never invented>",
+    "vintage": "<YYYY>",
+    "regency": "<Badung>",
+    "kecamatan": "<only if the whole file is one kecamatan>",
+    "source_layer": "<layer/service name in the portal>"
+  }
+}

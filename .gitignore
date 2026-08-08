@@ -1,0 +1,26 @@
+# Dependencies
+node_modules/
+**/node_modules/
+
+# Local / tooling noise
+.DS_Store
+Thumbs.db
+*.log
+.env
+.env.*
+.grok/
+.vscode/
+.idea/
+
+# Assemble / patch dry-run artifacts (not the live atlas sheets)
+lombok-map-build/out/
+**/out/site*.html
+
+# Transient scratch
+ziZthf3M/
+tmp/
+temp/
+*.tmp
+
+# Optional large/local only
+*.local

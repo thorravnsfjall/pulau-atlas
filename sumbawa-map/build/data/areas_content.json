@@ -1,0 +1,2877 @@
+{
+  "poto_tano": {
+    "region": "ksb",
+    "tier": "C",
+    "eyebrow": "◆ GATEWAY · ALAS STRAIT",
+    "name": "Poto Tano",
+    "vibe": "\"Where the island begins.\"",
+    "story": "The ferry harbour from Lombok, ringed by bare savanna hills and a scatter of small islands. Every vehicle on Sumbawa rolled off a ramp here, and the crossing — an hour and a half to two from Kayangan — is the island's front door. Land along the approach road trades early and cheap on the logic that <em>gateways always get built on eventually</em>.",
+    "stats": [
+      [
+        "Typical Buyer",
+        "Land bankers, logistics, early movers"
+      ],
+      [
+        "Ferry",
+        "1.5 – 2 h from Lombok, 24 hours"
+      ],
+      [
+        "Land Price",
+        "$500 – $2,000 / are"
+      ],
+      [
+        "Occupancy",
+        "Transit trade, not stays"
+      ]
+    ],
+    "tags": [
+      "Ferry port",
+      "Savanna hills",
+      "Island hopping",
+      "Cheap land"
+    ],
+    "marker": {
+      "xy": [
+        54.2,
+        213.3
+      ],
+      "anchor": "middle",
+      "label": "POTO TANO",
+      "lx": 54.2,
+      "ly": 206.5
+    },
+    "pricing": {
+      "coast": "near",
+      "factor": 0.9,
+      "notes": "Lombok ferry door — every vehicle rolls off here. Approach-road land trades early/cheap on gateway logic. Not a lifestyle beach market; logistics and kiosk demand.",
+      "land_near_usd": [
+        810,
+        3200
+      ]
+    },
+    "land": {
+      "notes": "Screening 2026-08: Poto Tano — Lombok ferry door; every vehicle rolls off here. Approach-road land trades early/cheap on logistics, not lifestyle. Harbour commercial and truck staging dominate. Useful for operators who need west-island logistics; wrong map for beach villa yield.",
+      "tenure": "Leasehold / local freehold mix · verify carefully",
+      "zoning_note": "Ferry logistics · commercial staging",
+      "access": "West ferry terminal from Lombok · truck corridor",
+      "water_type": "Ferry harbour",
+      "plot_are_typical": [
+        8,
+        30
+      ],
+      "buildable_pct": [
+        30,
+        55
+      ],
+      "has_beachfront": false,
+      "is_cliff": false,
+      "is_urban": false
+    },
+    "invest": {
+      "land_appr_pct": 5,
+      "driver": "Lombok ferry door",
+      "years_to_2x": 14.4
+    }
+  },
+  "kenawa": {
+    "region": "ksb",
+    "tier": "E",
+    "eyebrow": "◆ ISLAND · POTO TANO BAY",
+    "name": "Pulau Kenawa",
+    "vibe": "\"One hill, one jetty, no owners.\"",
+    "story": "A dozen hectares of gold-green grass with a single hill in the middle and a wooden jetty pointing back at the mainland. Day-trippers cross from Poto Tano to camp, swim, and climb the knoll at sunset — Rinjani floats on the horizon across the strait. There is nothing to buy here — Kenawa is one of the eight islets of the Gili Balu marine park — which is precisely the point.",
+    "stats": [
+      [
+        "Access",
+        "15–20 min boat from Poto Tano"
+      ],
+      [
+        "Known for",
+        "Summit view, camping, snorkelling"
+      ],
+      [
+        "Best season",
+        "May – October (dry savanna gold)"
+      ],
+      [
+        "Status",
+        "Gili Balu marine park — undeveloped"
+      ]
+    ],
+    "tags": [
+      "Day trip",
+      "Camping",
+      "Snorkelling",
+      "Savanna islet"
+    ],
+    "marker": {
+      "xy": [
+        42.7,
+        215.8
+      ],
+      "anchor": "end",
+      "label": "KENAWA",
+      "lx": 38.5,
+      "ly": 224.5
+    },
+    "pricing": {
+      "coast": "near",
+      "factor": 0.55,
+      "notes": "Screening 2026-08: Pulau Kenawa (Gili Balu) — day-trip savanna islet off Poto Tano. Marine-park / undeveloped status: there is effectively no private freehold market. Notional frontier band only for comparison; underwrite as tourism concession or skip. Boat access 15–20 min from Poto Tano.",
+      "land_near_usd": [
+        59,
+        340
+      ]
+    },
+    "land": {
+      "notes": "Screening 2026-08: Pulau Kenawa (Gili Balu) — day-trip savanna islet off Poto Tano. Marine-park / undeveloped status: there is effectively no private freehold market. Notional frontier band only for comparison; underwrite as tourism concession or skip. Boat access 15–20 min from Poto Tano.",
+      "tenure": "Park / marine-park / non-tradeable status likely · screening band only — not an offer market",
+      "zoning_note": "Marine park / conservation — private villa thesis usually fails",
+      "access": "15–20 min boat from Poto Tano",
+      "water_type": "Savanna islet · snorkel / camp",
+      "has_beachfront": false,
+      "is_cliff": false,
+      "is_urban": false
+    },
+    "invest": {
+      "land_appr_pct": 3,
+      "driver": "Marine-park day-trip only",
+      "years_to_2x": 24
+    }
+  },
+  "taliwang": {
+    "region": "ksb",
+    "tier": "B",
+    "eyebrow": "◆ TOWN · WEST SUMBAWA",
+    "name": "Taliwang",
+    "vibe": "\"The town that named a chicken.\"",
+    "story": "Capital of West Sumbawa and namesake of <em>ayam Taliwang</em> — though the chilli-split chicken was actually born in Karang Taliwang, the Mataram kampung settled by envoys and cooks this town sent across to Lombok. It is a working government-and-services town fattened by mining money, sitting beside Lebo Taliwang — a lotus-covered lake fished from dugouts. Investors treat it as the supply base for the surf coast half an hour south.",
+    "stats": [
+      [
+        "Typical Buyer",
+        "Commercial, staff housing, services"
+      ],
+      [
+        "Villa Price",
+        "$50k – $150k (town houses)"
+      ],
+      [
+        "Nightly Rate",
+        "$25 – $60 (guesthouses)"
+      ],
+      [
+        "Occupancy",
+        "Business-led, steady"
+      ]
+    ],
+    "tags": [
+      "Regency capital",
+      "Famous food",
+      "Lake Lebo",
+      "Mining economy"
+    ],
+    "marker": {
+      "xy": [
+        70.8,
+        286.3
+      ],
+      "anchor": "start",
+      "label": "TALIWANG",
+      "lx": 82.8,
+      "ly": 288.3
+    },
+    "pricing": {
+      "coast": "near",
+      "factor": 1,
+      "notes": "Screening 2026-08: Taliwang west regency town — services hub for Maluk–Sekongkang surf belt. Residential/commercial bands, not beach premiums. Useful ops base (supplies, staff housing, notaris access); do not apply west-coast USD/m² surf comps to town lots. Freehold local deeper than villages.",
+      "land_near_usd": [
+        2200,
+        8100
+      ]
+    },
+    "land": {
+      "notes": "Screening 2026-08: Taliwang west regency town — services hub for Maluk–Sekongkang surf belt. Residential/commercial bands, not beach premiums. Useful ops base (supplies, staff housing, notaris access); do not apply west-coast USD/m² surf comps to town lots. Freehold local deeper than villages.",
+      "tenure": "Local freehold deeper · foreigners via PT PMA or lease",
+      "zoning_note": "Urban residential/commercial · west services hub",
+      "access": "West regency town · road to Maluk/Sekongkang",
+      "water_type": "Inland town · no beach product",
+      "plot_are_typical": [
+        8,
+        30
+      ],
+      "buildable_pct": [
+        30,
+        55
+      ],
+      "has_beachfront": false,
+      "is_cliff": false,
+      "is_urban": false
+    },
+    "invest": {
+      "land_appr_pct": 6,
+      "driver": "West regency services",
+      "years_to_2x": 12
+    }
+  },
+  "kertasari": {
+    "region": "ksb",
+    "tier": "C",
+    "eyebrow": "◆ WIND COAST · WEST",
+    "name": "Kertasari",
+    "vibe": "\"Seaweed lines and kite lines.\"",
+    "story": "A shallow, wind-raked bay facing Lombok where a Bajo seaweed-farming village strings its ropes across turquoise flats. In the dry season the thermal wind arrives with lunch and blows until dark — kite and wing foilers have quietly made it their Sumbawa base. Beachfront plots still price like farmland, which is why the smart money keeps visiting.",
+    "stats": [
+      [
+        "Typical Buyer",
+        "Kite camps, early beachfront"
+      ],
+      [
+        "Wind",
+        "15–25 kt, May – October"
+      ],
+      [
+        "Land Price",
+        "$800 – $3,500 / are beachfront"
+      ],
+      [
+        "Occupancy",
+        "Seasonal, wind-led"
+      ]
+    ],
+    "tags": [
+      "Kitesurfing",
+      "Seaweed farms",
+      "Flat water",
+      "Frontier beachfront"
+    ],
+    "marker": {
+      "xy": [
+        44.7,
+        288.3
+      ],
+      "anchor": "end",
+      "label": "KERTASARI",
+      "lx": 39.5,
+      "ly": 281.5
+    },
+    "pricing": {
+      "coast": "beach",
+      "factor": 0.9,
+      "notes": "Screening 2026-08 (recal): NW ferry-side / west approach. Early tourism + kite/foil flats; still closer to agri/entry pricing than Maluk beach road. Near-coast ~USD 7–28/m² screening. Infrastructure uneven.",
+      "land_near_usd": [
+        700,
+        2800
+      ],
+      "land_recal": "2026-08"
+    },
+    "land": {
+      "notes": "Screening 2026-08 (recal): NW ferry-side / west approach. Early tourism + kite/foil flats; still closer to agri/entry pricing than Maluk beach road. Near-coast ~USD 7–28/m² screening. Infrastructure uneven.",
+      "tenure": "Leasehold dominant · verify hak status carefully",
+      "zoning_note": "Confirm tourism zoning · wind sports vs agri",
+      "access": "Near Poto Tano ferry logic · west coast road",
+      "water_type": "Wind / kite flats · west coast",
+      "plot_are_typical": [
+        5,
+        15
+      ],
+      "buildable_pct": [
+        40,
+        60
+      ],
+      "has_beachfront": true,
+      "is_cliff": false,
+      "is_urban": false
+    },
+    "invest": {
+      "land_appr_pct": 8,
+      "driver": "West gateway coast",
+      "years_to_2x": 9
+    },
+    "verified": "2026-08"
+  },
+  "jelenga": {
+    "region": "ksb",
+    "tier": "B",
+    "eyebrow": "◆ SURF BAY · JEREWEH",
+    "name": "Jelenga",
+    "vibe": "\"Scar Reef, and the quiet before it.\"",
+    "story": "A deep crescent of sand at the end of the Jereweh road with one of Indonesia's great heavy lefts — <em>Scar Reef</em> — breaking off its point on south-west swell. A handful of surf camps and warungs hold the treeline; the rest is coconut plantation waiting for a decision. When Maluk feels busy, Jelenga is what people mean by \"how it used to be.\"",
+    "stats": [
+      [
+        "Typical Buyer",
+        "Surf lodges, second homes"
+      ],
+      [
+        "Wave",
+        "Scar Reef — hollow left, SW swell"
+      ],
+      [
+        "Villa Price",
+        "$80k – $200k"
+      ],
+      [
+        "Occupancy",
+        "Swell-season led, 45–60%"
+      ]
+    ],
+    "tags": [
+      "World-class left",
+      "Surf camps",
+      "Coconut groves",
+      "Quiet"
+    ],
+    "marker": {
+      "xy": [
+        48.2,
+        307.7
+      ],
+      "anchor": "end",
+      "label": "JELENGA",
+      "lx": 42.5,
+      "ly": 310
+    },
+    "pricing": {
+      "coast": "beach",
+      "factor": 1,
+      "notes": "Screening 2026-08 (recal): west surf pocket between Kertasari and Maluk. Thinner inventory than Maluk town; near-coast tracks the same 12–40/m² corridor at a discount. Beachfront scarce. Patient surf-capital thesis.",
+      "land_near_usd": [
+        1000,
+        3800
+      ],
+      "land_recal": "2026-08"
+    },
+    "land": {
+      "notes": "Screening 2026-08 (recal): west surf pocket between Kertasari and Maluk. Thinner inventory than Maluk town; near-coast tracks the same 12–40/m² corridor at a discount. Beachfront scarce. Patient surf-capital thesis.",
+      "tenure": "Leasehold dominant · verify hak status carefully",
+      "zoning_note": "Coastal tourism strip · setback diligence",
+      "access": "West coast road · services thin vs Maluk",
+      "water_type": "Surf · west rights",
+      "plot_are_typical": [
+        5,
+        15
+      ],
+      "buildable_pct": [
+        40,
+        60
+      ],
+      "has_beachfront": true,
+      "is_cliff": false,
+      "is_urban": false
+    },
+    "invest": {
+      "land_appr_pct": 8,
+      "driver": "West surf pocket",
+      "years_to_2x": 9
+    },
+    "verified": "2026-08"
+  },
+  "benete": {
+    "region": "ksb",
+    "tier": "C",
+    "eyebrow": "◆ PORT · MINE COAST",
+    "name": "Benete",
+    "vibe": "\"The harbour that pays for everything.\"",
+    "story": "The deep-water port of the Batu Hijau copper-and-gold mine, now flanked by Amman Mineral's smelter complex — the single largest reason wages on this coast beat the provincial average. Ships, causeways, and worker buses rather than beach bars; but every surf business from Jelenga to Sekongkang banks on the payroll that moves through here.",
+    "stats": [
+      [
+        "Typical Buyer",
+        "Industrial services, worker housing"
+      ],
+      [
+        "Anchor",
+        "Batu Hijau mine & smelter"
+      ],
+      [
+        "Land Price",
+        "$700 – $2,500 / are"
+      ],
+      [
+        "Occupancy",
+        "Contract-led, year-round"
+      ]
+    ],
+    "tags": [
+      "Deep-water port",
+      "Mining",
+      "Smelter",
+      "Payroll economy"
+    ],
+    "marker": {
+      "xy": [
+        50.6,
+        316.9
+      ],
+      "anchor": "start",
+      "label": "BENETE",
+      "lx": 62.6,
+      "ly": 318.9
+    },
+    "pricing": {
+      "coast": "near",
+      "factor": 1.1,
+      "notes": "Screening 2026-08: Benete — port/industrial adjacency on the west (mining logistics more than tourism). Land prices track industrial access, jetty, and haul roads — not swell. Environmental and industrial-buffer diligence heavy; wrong product for villa STR underwriting.",
+      "land_near_usd": [
+        990,
+        4000
+      ]
+    },
+    "land": {
+      "notes": "Screening 2026-08: Benete — port/industrial adjacency on the west (mining logistics more than tourism). Land prices track industrial access, jetty, and haul roads — not swell. Environmental and industrial-buffer diligence heavy; wrong product for villa STR underwriting.",
+      "tenure": "Industrial / local title mix · diligence heavy",
+      "zoning_note": "Port / industrial corridor · heavy diligence",
+      "access": "West port / industrial roads",
+      "water_type": "Industrial harbour",
+      "plot_are_typical": [
+        8,
+        30
+      ],
+      "buildable_pct": [
+        30,
+        55
+      ],
+      "has_beachfront": false,
+      "is_cliff": false,
+      "is_urban": false
+    },
+    "invest": {
+      "land_appr_pct": 5,
+      "driver": "Port logistics west",
+      "years_to_2x": 14.4
+    }
+  },
+  "maluk": {
+    "region": "ksb",
+    "tier": "B",
+    "eyebrow": "◆ SURF TOWN · MINE COAST",
+    "name": "Maluk",
+    "vibe": "\"A world-class wave with a payroll behind it.\"",
+    "story": "The main town of the south-west coast, set on a wide crescent with <em>Supersuck</em> — by reputation one of the hollowest lefts on earth — detonating at its northern end. Mining wages built the shops, schools and clinics that most surf towns never get, so Maluk works in real life, not just on a swell chart. The obvious first position for anyone taking West Sumbawa seriously.",
+    "stats": [
+      [
+        "Typical Buyer",
+        "Surf investors, STR pioneers, mine staff"
+      ],
+      [
+        "Villa Price",
+        "$120k – $300k"
+      ],
+      [
+        "Nightly Rate",
+        "$60 – $150"
+      ],
+      [
+        "Occupancy",
+        "55 – 65% and climbing"
+      ]
+    ],
+    "tags": [
+      "Supersuck",
+      "Town services",
+      "Mining wages",
+      "Beach crescent"
+    ],
+    "marker": {
+      "xy": [
+        49.9,
+        324.3
+      ],
+      "anchor": "end",
+      "label": "MALUK",
+      "lx": 44,
+      "ly": 328.3
+    },
+    "pricing": {
+      "coast": "beach",
+      "factor": 1.1,
+      "notes": "Screening 2026-08 (recal): west-coast mining + surf (Supersuck). Broker corridor for hill-view / flat tourism land often ~USD 12–42/m² (~1.2–4.5k/are near-coast); beach-road and true beachfront step above. Much SPPT/adat rather than clean SHM — certificate diligence first.",
+      "land_near_usd": [
+        1200,
+        4500
+      ],
+      "land_recal": "2026-08"
+    },
+    "land": {
+      "notes": "Screening 2026-08 (recal): west-coast mining + surf (Supersuck). Broker corridor for hill-view / flat tourism land often ~USD 12–42/m² (~1.2–4.5k/are near-coast); beach-road and true beachfront step above. Much SPPT/adat rather than clean SHM — certificate diligence first.",
+      "tenure": "Leasehold common · freehold via PT PMA · many SPPT/adat — notaris + BPN check mandatory",
+      "zoning_note": "Confirm tourism vs residential strip · coastal setback from high-water line",
+      "access": "West coast road · ~2–3 h from Sumbawa Besar / ferry logic via Poto Tano",
+      "water_type": "Surf · Supersuck / Maluk bay",
+      "plot_are_typical": [
+        5,
+        15
+      ],
+      "buildable_pct": [
+        40,
+        60
+      ],
+      "has_beachfront": true,
+      "is_cliff": false,
+      "is_urban": false
+    },
+    "invest": {
+      "land_appr_pct": 9,
+      "driver": "Surf + mining wages",
+      "years_to_2x": 8
+    },
+    "verified": "2026-08"
+  },
+  "sekongkang": {
+    "region": "ksb",
+    "tier": "B",
+    "eyebrow": "◆ SURF HILLS · SOUTH-WEST",
+    "name": "Sekongkang",
+    "vibe": "\"Green amphitheatres, hollow rights.\"",
+    "story": "A run of jungle-backed bays — Rantung, Yoyo's, Tropicals — each with its own reef and its own morning. Mine executives put hilltop villas here years ago, so the ridge roads, water and power arrived early. Between the school run and the swell window it is the most liveable corner of the coast, and the villa pipeline knows it.",
+    "stats": [
+      [
+        "Typical Buyer",
+        "Second homes, boutique resorts"
+      ],
+      [
+        "Waves",
+        "Yoyo's, Tropicals — year-round"
+      ],
+      [
+        "Villa Price",
+        "$150k – $350k"
+      ],
+      [
+        "Occupancy",
+        "55 – 65% peak season"
+      ]
+    ],
+    "tags": [
+      "Yoyo's",
+      "Hilltop villas",
+      "Family-friendly",
+      "Reef bays"
+    ],
+    "marker": {
+      "xy": [
+        54.2,
+        338.6
+      ],
+      "anchor": "start",
+      "label": "SEKONGKANG",
+      "lx": 66.2,
+      "ly": 340.6
+    },
+    "pricing": {
+      "coast": "beach",
+      "factor": 1.2,
+      "notes": "Screening 2026-08 (recal): Yoyo’s / Tropicals / Rantung. Ridge-view and flat tourism land often listed ~USD 12–42/m² (~1.3–4.5k/are near-coast); true beachfront scarce on short bays and prices a step up. Mine-era hill villas brought early power/water — most liveable SW corner.",
+      "land_near_usd": [
+        1300,
+        4500
+      ],
+      "land_recal": "2026-08"
+    },
+    "land": {
+      "notes": "Screening 2026-08 (recal): Yoyo’s / Tropicals / Rantung. Ridge-view and flat tourism land often listed ~USD 12–42/m² (~1.3–4.5k/are near-coast); true beachfront scarce on short bays and prices a step up. Mine-era hill villas brought early power/water — most liveable SW corner.",
+      "tenure": "Leasehold common · freehold via PT PMA · verify ridge title chains",
+      "zoning_note": "Tourism / residential mix on short bays · setback + cliff stability",
+      "access": "SW coast road · hill roads variable in wet season",
+      "water_type": "Reef rights · Yoyo’s / Tropicals",
+      "plot_are_typical": [
+        5,
+        15
+      ],
+      "buildable_pct": [
+        40,
+        60
+      ],
+      "has_beachfront": true,
+      "is_cliff": false,
+      "is_urban": false
+    },
+    "invest": {
+      "land_appr_pct": 10,
+      "driver": "SW surf liveable",
+      "years_to_2x": 7.3
+    },
+    "verified": "2026-08"
+  },
+  "alas": {
+    "region": "sumbawa",
+    "tier": "C",
+    "eyebrow": "◆ TOWN · NORTH COAST",
+    "name": "Alas",
+    "vibe": "\"The old harbour on the straits road.\"",
+    "story": "A trading port before the trans-island highway existed, Alas is now the market town everything west of Sumbawa Besar leans on — rice mills, boatyards, a jetty crowded with outriggers serving Pulau Bungin next door. Unglamorous and useful, with north-coast land that still prices like agriculture.",
+    "stats": [
+      [
+        "Typical Buyer",
+        "Agri-land, town commerce"
+      ],
+      [
+        "Role",
+        "Market + jetty to Bungin"
+      ],
+      [
+        "Land Price",
+        "$400 – $1,500 / are"
+      ],
+      [
+        "Occupancy",
+        "Local trade, passing traffic"
+      ]
+    ],
+    "tags": [
+      "Market town",
+      "Harbour",
+      "Rice country",
+      "Highway stop"
+    ],
+    "marker": {
+      "xy": [
+        107.5,
+        231.7
+      ],
+      "anchor": "middle",
+      "label": "ALAS",
+      "lx": 107.5,
+      "ly": 241
+    },
+    "pricing": {
+      "coast": "near",
+      "factor": 0.9,
+      "notes": "Old harbour / market town on the straits road — agri and commerce pricing, jetty to Bungin. Unglamorous and useful; not a villa strip.",
+      "land_near_usd": [
+        810,
+        3200
+      ]
+    },
+    "land": {
+      "notes": "Screening 2026-08: Alas old harbour/market town on the straits road — agri and commerce pricing, jetty toward Bungin. Unglamorous and useful staging; not a villa strip. Early per-are; confirm flood/harbour setbacks. Local freehold/lease mix.",
+      "tenure": "Early market · leasehold dominant · verify hak status carefully",
+      "zoning_note": "Market harbour · commerce/agri mix",
+      "access": "Straits road · market town · jetty traffic",
+      "water_type": "Harbour / straits",
+      "plot_are_typical": [
+        8,
+        30
+      ],
+      "buildable_pct": [
+        30,
+        55
+      ],
+      "has_beachfront": false,
+      "is_cliff": false,
+      "is_urban": false
+    },
+    "invest": {
+      "land_appr_pct": 5,
+      "driver": "Straits market harbour",
+      "years_to_2x": 14.4
+    }
+  },
+  "bungin": {
+    "region": "sumbawa",
+    "tier": "E",
+    "eyebrow": "◆ ISLAND VILLAGE · ALAS BAY",
+    "name": "Pulau Bungin",
+    "vibe": "\"The most crowded island on earth.\"",
+    "story": "A Bajau settlement so dense the island itself has to grow: for generations, newlyweds have piled coral rubble onto the reef to build a plot for their stilt house. No beach, no fields — by local telling even the goats have learned to eat paper. Cross the causeway from Alas for one of the strangest, warmest villages in the archipelago.",
+    "stats": [
+      [
+        "Access",
+        "Causeway from Alas, 10 min"
+      ],
+      [
+        "Known for",
+        "Self-built land, Bajau seamanship"
+      ],
+      [
+        "Density",
+        "± 3,000 people on ± 8.5 ha"
+      ],
+      [
+        "Status",
+        "Living village — visit respectfully"
+      ]
+    ],
+    "tags": [
+      "Bajau",
+      "Stilt houses",
+      "Human geography",
+      "Photo essay"
+    ],
+    "marker": {
+      "xy": [
+        106.1,
+        221.8
+      ],
+      "anchor": "end",
+      "label": "P. BUNGIN",
+      "lx": 100.1,
+      "ly": 218
+    },
+    "pricing": {
+      "coast": "near",
+      "factor": 0.85,
+      "notes": "Screening 2026-08: Pulau Bungin — densest Bajau stilt settlement; land is coral-rubble expansion and family plots, not a resort strip. Photo-essay and cultural tourism, not STR yield. Title is village/customary complexity; freehold villa grids conflict with fabric. Frontier village pricing.",
+      "land_near_usd": [
+        92,
+        540
+      ]
+    },
+    "land": {
+      "notes": "Screening 2026-08: Pulau Bungin — densest Bajau stilt settlement; land is coral-rubble expansion and family plots, not a resort strip. Photo-essay and cultural tourism, not STR yield. Title is village/customary complexity; freehold villa grids conflict with fabric. Frontier village pricing.",
+      "tenure": "Village / customary Bajau plots · freehold villa thesis poor fit",
+      "zoning_note": "Dense stilt village · cultural fabric · not resort zoning",
+      "access": "Boat / short crossing from Alas bay shore",
+      "water_type": "Stilt village over reef · no classic beach",
+      "has_beachfront": false,
+      "is_cliff": false,
+      "is_urban": false
+    },
+    "invest": {
+      "land_appr_pct": 4,
+      "driver": "Cultural village density",
+      "years_to_2x": 18
+    }
+  },
+  "rhee_buer": {
+    "region": "sumbawa",
+    "tier": "E",
+    "eyebrow": "◆ FERRY COAST · RHEE & BUER",
+    "name": "Rhee & Buer",
+    "vibe": "\"The coast everyone drives past — plotting its arrival.\"",
+    "story": "Every traveller from Lombok meets this shore first: the trans-Sumbawa road out of the Poto Tano ferry hugs it nearly all the way to Sumbawa Besar, and almost nobody stops. The regency wants that changed. At Pantai Gelora, the managed beach on the highway's seaward shoulder at Rhee Loka, the tourism office is lobbying for a national maritime strategic area — Mandalika lies west, Labuan Bajo east, and Sumbawa, the argument goes, keeps getting leapt over. Westward at Buer, the fishing island of Pulau Kaung farms pearl oysters under a ministerial decree and is bidding to be the landing base that feeds crowded Bungin next door.",
+    "stats": [
+      [
+        "Pantai Gelora",
+        "Strategic-area push · since 2024"
+      ],
+      [
+        "Pulau Kaung",
+        "Pearl-oyster kampung · Kepmen KP 16/2022"
+      ],
+      [
+        "Next door",
+        "Bungin landing-base bid · Apr 2026"
+      ],
+      [
+        "The road",
+        "Trans-Sumbawa trunk runs this shore"
+      ]
+    ],
+    "tags": [
+      "Ferry coast",
+      "Pearl farms",
+      "Beach stop",
+      "Fishing villages"
+    ],
+    "marker": {
+      "xy": [
+        166.1,
+        207.7
+      ],
+      "anchor": "middle",
+      "label": "RHEE",
+      "lx": 166.1,
+      "ly": 202.4
+    },
+    "pricing": {
+      "coast": "near",
+      "factor": 0.9,
+      "notes": "Screening 2026-08: Rhee & Buer ferry coast — first shore after Poto Tano on the trans-Sumbawa road. Almost nobody stops; fishing villages and pearl-farm lore. Land is early agri/coastal; access is excellent, tourism stack near zero. Patient logistics/shoulder thesis, not Maluk comps.",
+      "land_near_usd": [
+        97,
+        580
+      ]
+    },
+    "land": {
+      "notes": "Screening 2026-08: Rhee & Buer ferry coast — first shore after Poto Tano on the trans-Sumbawa road. Almost nobody stops; fishing villages and pearl-farm lore. Land is early agri/coastal; access is excellent, tourism stack near zero. Patient logistics/shoulder thesis, not Maluk comps.",
+      "tenure": "Early market · leasehold dominant · verify hak status carefully",
+      "zoning_note": "Ferry-coast villages · early tourism · setback",
+      "access": "Trans-Sumbawa road from Poto Tano ferry",
+      "water_type": "Ferry coast / fishing shore",
+      "has_beachfront": false,
+      "is_cliff": false,
+      "is_urban": false
+    },
+    "invest": {
+      "land_appr_pct": 4,
+      "driver": "Ferry-coast early shoulder",
+      "years_to_2x": 18
+    }
+  },
+  "sumbawa_besar": {
+    "region": "sumbawa",
+    "tier": "B",
+    "eyebrow": "◆ CAPITAL · SUMBAWA",
+    "name": "Sumbawa Besar",
+    "vibe": "\"The sultan's town, still keeping the books.\"",
+    "story": "The island's western capital, where the <em>Istana Dalam Loka</em> — a vast 1885 palace raised on ninety-nine wooden pillars — still presides over a grid of markets and government offices. Flights land here, honey and wild-horse milk get traded here, and every Moyo itinerary starts here. A services market more than a lifestyle one, which is exactly what makes it investable.",
+    "stats": [
+      [
+        "Typical Buyer",
+        "Commercial, guesthouses, logistics"
+      ],
+      [
+        "Landmark",
+        "Dalam Loka wooden palace"
+      ],
+      [
+        "Villa Price",
+        "$60k – $170k (town)"
+      ],
+      [
+        "Occupancy",
+        "45 – 55%, business-led"
+      ]
+    ],
+    "tags": [
+      "Airport",
+      "Old palace",
+      "Market hub",
+      "Moyo gateway"
+    ],
+    "marker": {
+      "xy": [
+        206.7,
+        224.9
+      ],
+      "anchor": "start",
+      "label": "SUMBAWA BESAR",
+      "lx": 218.7,
+      "ly": 226.9
+    },
+    "pricing": {
+      "coast": "urban",
+      "factor": 1,
+      "notes": "Admin capital + airport underwrite guesthouse and services demand more than beach tourism. Land is urban/residential grid — not villa-coast math. Mining and government travel support occupancy more than Instagram.",
+      "land_near_usd": [
+        2200,
+        8100
+      ]
+    },
+    "land": {
+      "notes": "Admin capital + airport underwrite guesthouse and services demand more than beach tourism. Land is urban/residential grid — not villa-coast math. Mining and government travel support occupancy more than Instagram.",
+      "tenure": "Urban freehold local market deeper · foreigners via PT PMA/HGB or lease",
+      "zoning_note": "Urban / commercial zoning · not coastal tourism RDTR",
+      "access": "Airport town · highway hub",
+      "water_type": "— · inland capital",
+      "plot_are_typical": [
+        8,
+        30
+      ],
+      "buildable_pct": [
+        30,
+        55
+      ],
+      "has_beachfront": false,
+      "is_cliff": false,
+      "is_urban": false
+    },
+    "invest": {
+      "land_appr_pct": 6,
+      "driver": "Capital services",
+      "years_to_2x": 12
+    }
+  },
+  "moyo": {
+    "region": "sumbawa",
+    "tier": "S",
+    "eyebrow": "◆ ISLAND RESERVE · FLORES SEA",
+    "name": "Pulau Moyo",
+    "vibe": "\"The island the helicopters whisper about.\"",
+    "story": "A hunting-reserve-turned-sanctuary the size of Singapore's imagination: waterfalls stepping through jungle at <em>Mata Jitu</em> (Princess Diana came by boat from the Aman tents), deer on the savanna, and reef walls at Angel Reef that drop like curtains. One luxury camp, a few homestays at Labuan Aji, and a firm ceiling on everything else — scarcity is the entire thesis.",
+    "stats": [
+      [
+        "Typical Buyer",
+        "Eco-resort capital, conservation"
+      ],
+      [
+        "Icon",
+        "Mata Jitu falls, Amanwana bay"
+      ],
+      [
+        "Nightly Rate",
+        "$20 – $1,800+ (village to Aman)"
+      ],
+      [
+        "Occupancy",
+        "Season-locked, May – Oct"
+      ]
+    ],
+    "tags": [
+      "Nature reserve",
+      "Diving",
+      "Waterfalls",
+      "One-resort island"
+    ],
+    "marker": {
+      "xy": [
+        238.8,
+        171.5
+      ],
+      "anchor": "middle",
+      "label": "PULAU MOYO",
+      "lx": 238.8,
+      "ly": 165
+    },
+    "pricing": {
+      "coast": "beach",
+      "factor": 1,
+      "notes": "Screening 2026-08 (recal): reserve / one-resort island. Supply capped; positions trade rarely by relationship. Bands are scarcity screens, not deep comps — treat top-of-band cautiously. Boat/heli access only.",
+      "land_near_usd": [
+        5000,
+        16000
+      ],
+      "land_recal": "2026-08"
+    },
+    "island_cell": true,
+    "land": {
+      "notes": "Screening 2026-08 (recal): reserve / one-resort island. Supply capped; positions trade rarely by relationship. Bands are scarcity screens, not deep comps — treat top-of-band cautiously. Boat/heli access only.",
+      "tenure": "Concession / partnership structures · not open freehold market",
+      "zoning_note": "National park / reserve overlays dominate — confirm every square metre",
+      "access": "Boat / heli from Sumbawa Besar · weather dependent",
+      "water_type": "Flores Sea · dive / resort",
+      "plot_are_typical": [
+        5,
+        15
+      ],
+      "buildable_pct": [
+        40,
+        60
+      ],
+      "has_beachfront": true,
+      "is_cliff": false,
+      "is_urban": false
+    },
+    "invest": {
+      "land_appr_pct": 6,
+      "driver": "Reserve scarcity",
+      "years_to_2x": 12
+    },
+    "verified": "2026-08"
+  },
+  "medang": {
+    "region": "sumbawa",
+    "tier": "E",
+    "eyebrow": "◆ ISLAND · FLORES SEA",
+    "name": "Pulau Medang",
+    "vibe": "“Two villages, one lighthouse, all sea.”",
+    "story": "Pancake-flat and eight kilometres west of Moyo, Medang carries two villages — Bajo Medang, where Bajo families fish through the flush and lean seasons, and Bugis Medang, its bigger twin. A lighthouse has swept the Flores Sea from the island since 1970, eighteen nautical miles a flash. Daily life is sampans, seaweed lines, grouper and lobster cages; power used to die at six each morning, until a solar-and-battery plant took the grid round-the-clock in 2022 and the kiosk gensets fell quiet. Charter from Alas port — an hour to ninety minutes across, sea willing.",
+    "stats": [
+      [
+        "Villages",
+        "Bajo & Bugis Medang · 2 desa"
+      ],
+      [
+        "Lighthouse",
+        "Est. 1970 · 18 nm beam"
+      ],
+      [
+        "Power",
+        "24-hr solar hybrid since 2022"
+      ],
+      [
+        "Access",
+        "Boat from Alas · 1–1.5 h"
+      ]
+    ],
+    "tags": [
+      "Bajo & Bugis",
+      "Snorkelling",
+      "Seaweed & grouper",
+      "Solar island"
+    ],
+    "marker": {
+      "xy": [
+        199.5,
+        140.9
+      ],
+      "anchor": "end",
+      "label": "MEDANG",
+      "lx": 186.9,
+      "ly": 143.9
+    },
+    "pricing": {
+      "coast": "near",
+      "factor": 0.8,
+      "notes": "Screening 2026-08: Pulau Medang — flat island west of Moyo with Bajo and Bugis villages. Snorkel and seaweed/grouper economy; solar-island lore. Land is village/coastal early; boat logistics dominate. Not Moyo resort scarcity — community island pricing.",
+      "land_near_usd": [
+        86,
+        500
+      ]
+    },
+    "island_cell": true,
+    "land": {
+      "notes": "Screening 2026-08: Pulau Medang — flat island west of Moyo with Bajo and Bugis villages. Snorkel and seaweed/grouper economy; solar-island lore. Land is village/coastal early; boat logistics dominate. Not Moyo resort scarcity — community island pricing.",
+      "tenure": "Early market · leasehold dominant · verify hak status carefully",
+      "zoning_note": "Island villages · boat access · thin formal market",
+      "access": "Boat from Saleh Bay / Moyo approaches",
+      "water_type": "Snorkel / village coast",
+      "has_beachfront": false,
+      "is_cliff": false,
+      "is_urban": false
+    },
+    "invest": {
+      "land_appr_pct": 4,
+      "driver": "Island village early",
+      "years_to_2x": 18
+    }
+  },
+  "semongkat": {
+    "region": "sumbawa",
+    "tier": "E",
+    "eyebrow": "◆ FOREST POOLS · BATULANTEH",
+    "name": "Semongkat",
+    "vibe": "\"Where the town goes to cool off.\"",
+    "story": "Half an hour up the mountain road from Sumbawa Besar the asphalt starts to climb, the air drops a few degrees, and the river runs clear over grey boulders. Semongkat is where the town has always come to cool off — a hundred hectares of protected forest with bathing spots in the stream and an old public pool that fills through canals straight from the river, no pipes involved. Berugas under the trees, brahminy kites and friarbirds over them. Keep climbing the same road and you reach Batudulang and the Tepal coffee villages.",
+    "stats": [
+      [
+        "Access",
+        "19 km / ± 30 min from Sumbawa Besar"
+      ],
+      [
+        "Status",
+        "Taman Wisata Alam · 100.5 ha"
+      ],
+      [
+        "Altitude",
+        "± 450 m, spring-fed river"
+      ],
+      [
+        "Entry",
+        "Free · parking Rp 5 – 15k"
+      ]
+    ],
+    "tags": [
+      "River pools",
+      "Cool air",
+      "Protected forest",
+      "Day trip"
+    ],
+    "marker": {
+      "xy": [
+        183.2,
+        244.5
+      ],
+      "anchor": "start",
+      "label": "SEMONGKAT",
+      "lx": 186.2,
+      "ly": 247
+    },
+    "pricing": {
+      "coast": "none",
+      "factor": 0.85,
+      "notes": "Screening 2026-08: Semongkat forest pools — cool river day-trip above Sumbawa Besar. Land is approach/homestay fringe and protected-forest edge, not beach. Agri/village base with day-trip gravity; conversion constrained near forest. Underwrite as cool-air weekend product only."
+    },
+    "land": {
+      "notes": "Screening 2026-08: Semongkat forest pools — cool river day-trip above Sumbawa Besar. Land is approach/homestay fringe and protected-forest edge, not beach. Agri/village base with day-trip gravity; conversion constrained near forest. Underwrite as cool-air weekend product only.",
+      "tenure": "Early market · leasehold dominant · verify hak status carefully",
+      "zoning_note": "Protected-forest edge · day-trip pools · village consent",
+      "access": "~30 min mountain road from Sumbawa Besar",
+      "water_type": "River pools · cool highland air",
+      "has_beachfront": false,
+      "is_cliff": false,
+      "is_urban": false
+    },
+    "invest": {
+      "land_appr_pct": 4,
+      "driver": "Forest-pool day-trip",
+      "years_to_2x": 18
+    }
+  },
+  "tepal": {
+    "region": "sumbawa",
+    "tier": "E",
+    "eyebrow": "◆ COFFEE HIGHLANDS · BATULANTEH",
+    "name": "Tepal",
+    "vibe": "\"Coffee villages above the heat.\"",
+    "story": "High on the shoulder of Gunung Batulanteh, reached by a road that is really a dare, Tepal and its neighbours grow the robusta and arabica that quietly fill Sumbawa's cups. Traditional Samawa houses, cold nights, and ridgelines that fall away to both coasts. Nothing here is for sale in the usual sense; go for the walk and the roast.",
+    "stats": [
+      [
+        "Access",
+        "3–4 h rough road / trek from town"
+      ],
+      [
+        "Known for",
+        "Highland coffee, old villages"
+      ],
+      [
+        "Altitude",
+        "± 700 – 1,100 m"
+      ],
+      [
+        "Status",
+        "Community land, homestays only"
+      ]
+    ],
+    "tags": [
+      "Coffee",
+      "Trekking",
+      "Traditional houses",
+      "Cool air"
+    ],
+    "marker": {
+      "xy": [
+        160,
+        266
+      ],
+      "anchor": "end",
+      "label": "TEPAL",
+      "lx": 154,
+      "ly": 264
+    },
+    "pricing": {
+      "coast": "none",
+      "factor": 0.75,
+      "notes": "Screening 2026-08: Tepal coffee highlands on Batulanteh — rough access road, cool air, traditional houses. Land is agri/coffee estate pricing with thin trekking homestay. Not coastal; not liquid. Relationship village land; foreign structures rare without agri thesis."
+    },
+    "land": {
+      "notes": "Screening 2026-08: Tepal coffee highlands on Batulanteh — rough access road, cool air, traditional houses. Land is agri/coffee estate pricing with thin trekking homestay. Not coastal; not liquid. Relationship village land; foreign structures rare without agri thesis.",
+      "tenure": "Early market · leasehold dominant · verify hak status carefully",
+      "zoning_note": "Coffee agri highland · village process · no beach zoning",
+      "access": "Dare of a mountain road from Sumbawa Besar belt",
+      "water_type": "Highland coffee · no beach",
+      "has_beachfront": false,
+      "is_cliff": false,
+      "is_urban": false
+    },
+    "invest": {
+      "land_appr_pct": 4,
+      "driver": "Coffee highland agri",
+      "years_to_2x": 18
+    }
+  },
+  "moyo_hulu": {
+    "region": "sumbawa",
+    "tier": "E",
+    "eyebrow": "◆ MEGALITH COUNTRY · MOYO HULU",
+    "name": "Moyo Hulu",
+    "vibe": "\"Crocodile guardians and talking water.\"",
+    "story": "South of the capital the road climbs into Moyo Hulu's farm valley, where the island keeps its oldest signatures. In the hills past Batu Tering village — thirty-nine kilometres out, the last five a hard 4WD track — lie the Ai Renung sarcophagi: prehistoric stone coffins scattered over five forest sites, carved nearly edge to edge with squatting figures, masks and crocodile guardians that archaeologists read as fertility and protection. Farmers still hold the sedeka orong rice-offering at the most sacred of them. Nearby Sempe village trades stone for water: an hour's trek to Ai Beling, the 'talking water', a stepped cascade locals say carries five kilometres.",
+    "stats": [
+      [
+        "Ai Renung",
+        "5 megalith sites · carved sarcophagi"
+      ],
+      [
+        "Living ritual",
+        "Sedeka orong rice-offering · Site 2"
+      ],
+      [
+        "Ai Beling",
+        "'Talking water' falls · ~1 h trek in"
+      ],
+      [
+        "Access",
+        "39 km from Sumbawa Besar · last 5 km 4WD"
+      ]
+    ],
+    "tags": [
+      "Megaliths",
+      "Waterfalls",
+      "Heritage",
+      "Deep time"
+    ],
+    "marker": {
+      "xy": [
+        220.7,
+        267.2
+      ],
+      "anchor": "middle",
+      "label": "MOYO HULU",
+      "lx": 220.7,
+      "ly": 276.2
+    },
+    "pricing": {
+      "coast": "none",
+      "factor": 0.8,
+      "notes": "Screening 2026-08: Moyo Hulu megalith country — farm valleys south of Sumbawa Besar, waterfalls and deep-time heritage. Land is agri/village with cultural sensitivity around megaliths. Day-trip gravity from capital; not a villa coast. Heritage buffers apply."
+    },
+    "land": {
+      "notes": "Screening 2026-08: Moyo Hulu megalith country — farm valleys south of Sumbawa Besar, waterfalls and deep-time heritage. Land is agri/village with cultural sensitivity around megaliths. Day-trip gravity from capital; not a villa coast. Heritage buffers apply.",
+      "tenure": "Early market · leasehold dominant · verify hak status carefully",
+      "zoning_note": "Megalith / heritage sensitivity · agri base",
+      "access": "South of Sumbawa Besar · farm valley roads",
+      "water_type": "Waterfalls / farm valley · no beach",
+      "has_beachfront": false,
+      "is_cliff": false,
+      "is_urban": false
+    },
+    "invest": {
+      "land_appr_pct": 4,
+      "driver": "Megalith heritage agri",
+      "years_to_2x": 18
+    }
+  },
+  "lunyuk": {
+    "region": "sumbawa",
+    "tier": "D",
+    "eyebrow": "◆ FRONTIER COAST · SOUTH",
+    "name": "Lunyuk",
+    "vibe": "\"The long empty south.\"",
+    "story": "A rich farming plain pressed against an Indian Ocean beach that runs for kilometres without a footprint — sea turtles still haul out to nest here in season. The road in from Sumbawa Besar winds through the mountains and discourages the casual. For land patience at farmland prices with a wild beach attached, the south coast starts here.",
+    "stats": [
+      [
+        "Typical Buyer",
+        "Land patience, eco-camps"
+      ],
+      [
+        "Known for",
+        "Turtle nesting, empty surf"
+      ],
+      [
+        "Land Price",
+        "$150 – $700 / are"
+      ],
+      [
+        "Occupancy",
+        "Not yet a market"
+      ]
+    ],
+    "tags": [
+      "Turtles",
+      "Empty beaches",
+      "Farm plain",
+      "Frontier"
+    ],
+    "marker": {
+      "xy": [
+        163.8,
+        340.6
+      ],
+      "anchor": "middle",
+      "label": "LUNYUK",
+      "lx": 163.8,
+      "ly": 350
+    },
+    "pricing": {
+      "coast": "beach",
+      "factor": 1,
+      "notes": "Screening 2026-08: Lunyuk remote south coast — early agricultural/coastal pricing. Access road and fresh water are the deal, not F&B stack. Thin formal market; relationship village land. Surf/coast lifestyle only for patient capital with logistics budget.",
+      "land_near_usd": [
+        360,
+        1600
+      ]
+    },
+    "land": {
+      "notes": "Screening 2026-08: Lunyuk remote south coast — early agricultural/coastal pricing. Access road and fresh water are the deal, not F&B stack. Thin formal market; relationship village land. Surf/coast lifestyle only for patient capital with logistics budget.",
+      "tenure": "Early market · leasehold dominant · verify hak status carefully",
+      "zoning_note": "Early agri/coastal · water scarcity diligence",
+      "access": "Remote south roads — long and seasonal",
+      "water_type": "Remote south coast",
+      "plot_are_typical": [
+        5,
+        15
+      ],
+      "buildable_pct": [
+        40,
+        60
+      ],
+      "has_beachfront": true,
+      "is_cliff": false,
+      "is_urban": false
+    },
+    "invest": {
+      "land_appr_pct": 5,
+      "driver": "Remote south access",
+      "years_to_2x": 14.4
+    }
+  },
+  "labuhan_jambu": {
+    "region": "sumbawa",
+    "tier": "D",
+    "eyebrow": "◆ FISHING VILLAGE · TELUK SALEH",
+    "name": "Labuhan Jambu",
+    "vibe": "\"Whale sharks at first light.\"",
+    "story": "The village at the south-east corner of Saleh Bay where whale sharks glide up to the <em>bagan</em> lift-net platforms at dawn, year-round, to siphon the night's small fish. Community-run boats take you out before sunrise; homestays take you in after. One of Indonesia's best big-animal encounters, still priced like a village errand.",
+    "stats": [
+      [
+        "Typical Buyer",
+        "Eco-tourism operators, homestays"
+      ],
+      [
+        "Encounter",
+        "Whale sharks, near-daily at dawn"
+      ],
+      [
+        "Nightly Rate",
+        "$15 – $40 (homestay)"
+      ],
+      [
+        "Occupancy",
+        "Growing on the shark trade"
+      ]
+    ],
+    "tags": [
+      "Whale sharks",
+      "Bagan platforms",
+      "Community tourism",
+      "Saleh Bay"
+    ],
+    "marker": {
+      "xy": [
+        356,
+        280
+      ],
+      "anchor": "middle",
+      "label": "LABUHAN JAMBU",
+      "lx": 356,
+      "ly": 274
+    },
+    "pricing": {
+      "coast": "beach",
+      "factor": 1,
+      "notes": "Screening 2026-08: Labuhan Jambu community-managed tourism pocket. Partner with village cooperative rather than around it — thin formal listings, relationship market. Eco/community tourism thesis; freehold speculation conflicts with cooperative norms. Price access and trust first.",
+      "land_near_usd": [
+        360,
+        1600
+      ]
+    },
+    "land": {
+      "notes": "Screening 2026-08: Labuhan Jambu community-managed tourism pocket. Partner with village cooperative rather than around it — thin formal listings, relationship market. Eco/community tourism thesis; freehold speculation conflicts with cooperative norms. Price access and trust first.",
+      "tenure": "Village cooperative / adat pathways common",
+      "zoning_note": "Village cooperative tourism · adat pathways common",
+      "access": "Community tourism roads · boat pockets nearby",
+      "water_type": "Community coast / mangrove pockets",
+      "plot_are_typical": [
+        5,
+        15
+      ],
+      "buildable_pct": [
+        40,
+        60
+      ],
+      "has_beachfront": true,
+      "is_cliff": false,
+      "is_urban": false
+    },
+    "invest": {
+      "land_appr_pct": 6,
+      "driver": "Community tourism pocket",
+      "years_to_2x": 12
+    }
+  },
+  "rakit": {
+    "region": "sumbawa",
+    "tier": "E",
+    "eyebrow": "◆ ISLAND · SALEH BAY",
+    "name": "Pulau Rakit",
+    "vibe": "\"Ten kilometres of island, zero addresses.\"",
+    "story": "The ten-kilometre island sealing Saleh Bay's southeast corner has no village — just white-sand coves, mangrove stands, mound-building megapodes, and the corn plots and buffalo that mainland farmers boat across to tend. Foresters carry it on the books as state forest; since 2023 the waters around it and little Pulau Lipan have been a 26,671-hectare marine tourism park in the bay the whale sharks made famous. Charter from Labuhan Jambu or the Tarano shore, snorkel the reef edge, share the sand with hooves. Bring everything; leave nothing.",
+    "stats": [
+      [
+        "Scale",
+        "10 km long — uninhabited"
+      ],
+      [
+        "Waters",
+        "TWP Lipan–Rakit · 26,671 ha (2023)"
+      ],
+      [
+        "Access",
+        "Boat from Labuhan Jambu"
+      ],
+      [
+        "Known for",
+        "Reefs, mangroves, megapodes"
+      ]
+    ],
+    "tags": [
+      "Marine park",
+      "Empty island",
+      "Snorkelling",
+      "Buffalo & corn"
+    ],
+    "marker": {
+      "xy": [
+        340.9,
+        261.2
+      ],
+      "anchor": "middle",
+      "label": "RAKIT",
+      "lx": 340,
+      "ly": 251
+    },
+    "pricing": {
+      "coast": "near",
+      "factor": 0.6,
+      "notes": "Screening 2026-08: Pulau Rakit seals Saleh Bay SE — white coves, mangroves, megapodes; no village. Marine-park character; corn/buffalo from mainland farmers. Private freehold market essentially absent — notional band for screening only. Boat logistics and park rules dominate.",
+      "land_near_usd": [
+        65,
+        380
+      ]
+    },
+    "island_cell": true,
+    "land": {
+      "notes": "Screening 2026-08: Pulau Rakit seals Saleh Bay SE — white coves, mangroves, megapodes; no village. Marine-park character; corn/buffalo from mainland farmers. Private freehold market essentially absent — notional band for screening only. Boat logistics and park rules dominate.",
+      "tenure": "Park / marine-park / non-tradeable status likely · screening band only — not an offer market",
+      "zoning_note": "Marine park / empty island · concession logic not freehold grid",
+      "access": "Boat across Saleh Bay · no road",
+      "water_type": "Empty-island coves · snorkel",
+      "has_beachfront": false,
+      "is_cliff": false,
+      "is_urban": false
+    },
+    "invest": {
+      "land_appr_pct": 3,
+      "driver": "Empty-island park logic",
+      "years_to_2x": 24
+    }
+  },
+  "sili_maci": {
+    "region": "sumbawa",
+    "tier": "E",
+    "eyebrow": "◆ SWELL FRONTIER · TARANO",
+    "name": "Sili & Maci",
+    "vibe": "\"Twin bays that drink the southern swell.\"",
+    "story": "Past Empang the island's southeastern arm runs out at Tolo Oi — a transmigration-era farm village on the Dompu line, where coffee, candlenut and cocoa gardens climb the hills. Its two south-facing bays, Sili and Maci, are the regency's last quiet corner of Indian Ocean coast. Surfers know the far one: Maci's right-hander peels over a coral-rock ledge on the higher tides and gathers whatever swell is running — the standby wave for Lakey crews across the border when the Peak goes small. A pair of surf houses across the bay, farmland behind, and little else.",
+    "stats": [
+      [
+        "The wave",
+        "Right-hander · coral ledge · high tide"
+      ],
+      [
+        "Plan B for",
+        "Lakey, when the Peak goes small"
+      ],
+      [
+        "Stay",
+        "Surf houses across the bay · $30–80"
+      ],
+      [
+        "Village",
+        "Tolo Oi · coffee & candlenut farms"
+      ]
+    ],
+    "tags": [
+      "Surf",
+      "Frontier",
+      "Twin bays",
+      "South coast"
+    ],
+    "marker": {
+      "xy": [
+        413,
+        284.3
+      ],
+      "anchor": "middle",
+      "label": "SILI & MACI",
+      "lx": 413,
+      "ly": 293.3
+    },
+    "pricing": {
+      "coast": "beach",
+      "factor": 1.05,
+      "notes": "Screening 2026-08: Sili & Maci SE swell frontier — twin bays past Empang on Dompu line. Early surf product; transmigration farm hills behind. Access and power thin; land early vs Lakey. Patient surf-camp thesis; village process title. Not Maluk depth of comps.",
+      "land_near_usd": [
+        110,
+        670
+      ]
+    },
+    "land": {
+      "notes": "Screening 2026-08: Sili & Maci SE swell frontier — twin bays past Empang on Dompu line. Early surf product; transmigration farm hills behind. Access and power thin; land early vs Lakey. Patient surf-camp thesis; village process title. Not Maluk depth of comps.",
+      "tenure": "Early market · leasehold dominant · verify hak status carefully",
+      "zoning_note": "Early surf coast · setback · thin infrastructure",
+      "access": "SE arm past Empang · long from west ferry",
+      "water_type": "Twin-bay swell / surf",
+      "has_beachfront": true,
+      "is_cliff": false,
+      "is_urban": false
+    },
+    "invest": {
+      "land_appr_pct": 6,
+      "driver": "SE swell frontier",
+      "years_to_2x": 12
+    }
+  },
+  "empang": {
+    "region": "sumbawa",
+    "tier": "D",
+    "eyebrow": "◆ MARKET TOWN · EAST",
+    "name": "Empang",
+    "vibe": "\"Corn, cattle, and the road east.\"",
+    "story": "The last big market town of Sumbawa Regency before the road climbs into Dompu, surrounded by corn fields and grazing land that feed the island's export economy. It is the practical base for Saleh Bay's south shore and the jump-off toward Pulau Rakit. Trade town pricing, farm-gate land.",
+    "stats": [
+      [
+        "Typical Buyer",
+        "Agri-commodity, roadside commerce"
+      ],
+      [
+        "Role",
+        "Highway market town"
+      ],
+      [
+        "Land Price",
+        "$150 – $600 / are"
+      ],
+      [
+        "Occupancy",
+        "Passing trade"
+      ]
+    ],
+    "tags": [
+      "Corn country",
+      "Cattle",
+      "Highway town",
+      "Saleh Bay south"
+    ],
+    "marker": {
+      "xy": [
+        344.8,
+        291.2
+      ],
+      "anchor": "middle",
+      "label": "EMPANG",
+      "lx": 344.8,
+      "ly": 300.5
+    },
+    "pricing": {
+      "coast": "none",
+      "factor": 1,
+      "notes": "Screening 2026-08: Empang inland/agri belt — farmland conversion math only. No tourism premium and no beach product. Underwrite as agri or skip; foreign structures rarely pencil without a local agri thesis."
+    },
+    "land": {
+      "notes": "Screening 2026-08: Empang inland/agri belt — farmland conversion math only. No tourism premium and no beach product. Underwrite as agri or skip; foreign structures rarely pencil without a local agri thesis.",
+      "tenure": "Early market · leasehold dominant · verify hak status carefully",
+      "zoning_note": "Agricultural interior · conversion only with process",
+      "access": "Inland agri roads · central Sumbawa",
+      "water_type": "Farmland · no beach",
+      "plot_are_typical": [
+        8,
+        30
+      ],
+      "buildable_pct": [
+        30,
+        55
+      ],
+      "has_beachfront": false,
+      "is_cliff": false,
+      "is_urban": false
+    },
+    "invest": {
+      "land_appr_pct": 4,
+      "driver": "Agri interior only",
+      "years_to_2x": 18
+    }
+  },
+  "dompu_town": {
+    "region": "dompu",
+    "tier": "C",
+    "eyebrow": "◆ TOWN · DOMPU",
+    "name": "Dompu",
+    "vibe": "\"The corn capital between two coasts.\"",
+    "story": "Seat of the regency that turned itself into Indonesia's corn story, Dompu is a busy, unpretentious crossroads: Lakey's surf traffic refuels here going south, Tambora's trekkers stock up going north. Once its own sultanate, the town keeps its history lightly and its warehouses full.",
+    "stats": [
+      [
+        "Typical Buyer",
+        "Commercial, transit guesthouses"
+      ],
+      [
+        "Role",
+        "Crossroads of Lakey & Tambora"
+      ],
+      [
+        "Land Price",
+        "$300 – $1,200 / are"
+      ],
+      [
+        "Occupancy",
+        "Transit-led"
+      ]
+    ],
+    "tags": [
+      "Corn boom",
+      "Crossroads",
+      "Old sultanate",
+      "Services"
+    ],
+    "marker": {
+      "xy": [
+        422.4,
+        231.3
+      ],
+      "anchor": "start",
+      "label": "DOMPU",
+      "lx": 434.4,
+      "ly": 233.3
+    },
+    "pricing": {
+      "coast": "near",
+      "factor": 1,
+      "notes": "Screening 2026-08: Dompu central regency town — local residential/commercial. Staging hub for Hu’u/Lakey more than a lifestyle market itself. Town-lot freehold/lease mix; do not apply Lakey beachfront comps. Useful staff housing and supply base for south surf ops.",
+      "land_near_usd": [
+        900,
+        3600
+      ]
+    },
+    "land": {
+      "notes": "Screening 2026-08: Dompu central regency town — local residential/commercial. Staging hub for Hu’u/Lakey more than a lifestyle market itself. Town-lot freehold/lease mix; do not apply Lakey beachfront comps. Useful staff housing and supply base for south surf ops.",
+      "tenure": "Early market · leasehold dominant · verify hak status carefully",
+      "zoning_note": "Regency town urban · not tourism beach zoning",
+      "access": "Central highway · gateway toward Hu’u/Lakey",
+      "water_type": "Inland town · no beach",
+      "plot_are_typical": [
+        3,
+        10
+      ],
+      "buildable_pct": [
+        50,
+        70
+      ],
+      "has_beachfront": false,
+      "is_cliff": false,
+      "is_urban": true
+    },
+    "invest": {
+      "land_appr_pct": 5,
+      "driver": "Central staging town",
+      "years_to_2x": 14.4
+    }
+  },
+  "lakey": {
+    "region": "dompu",
+    "tier": "B",
+    "eyebrow": "◆ SURF POINT · HU'U",
+    "name": "Lakey Peak",
+    "vibe": "\"An A-frame with a fan base.\"",
+    "story": "Off the village of Hu'u, <em>Lakey Peak</em> throws a split-peak A-frame over live reef with Lakey Pipe, Periscopes and Nungas paddling distance away — wave density few coasts anywhere can match, working most of the year. Surf camps have matured into hotels, the strip has grown a second row, and every few years a master-plan rumour re-prices the paddies. The east's one true surf economy.",
+    "stats": [
+      [
+        "Typical Buyer",
+        "Surf resorts, STR villas"
+      ],
+      [
+        "Waves",
+        "Peak, Pipe, Periscopes, Nungas"
+      ],
+      [
+        "Villa Price",
+        "$100k – $280k"
+      ],
+      [
+        "Occupancy",
+        "60 – 70% in season"
+      ]
+    ],
+    "tags": [
+      "Lakey Peak",
+      "A-frame",
+      "Surf strip",
+      "Year-round"
+    ],
+    "marker": {
+      "xy": [
+        433.6,
+        298.3
+      ],
+      "anchor": "middle",
+      "label": "LAKEY PEAK",
+      "lx": 433.6,
+      "ly": 308
+    },
+    "pricing": {
+      "coast": "beach",
+      "factor": 1,
+      "notes": "Screening 2026-08 (recal): Hu’u / Lakey Peak cluster. Resort-scale raw beachfront often cited ~USD 25–30/m² (~2.5–3k/are) for large parcels; village front row higher and tightly held; second-row paddy conversions are where deals print. Near-coast band ~1.2–4k/are. Long road from airport constrains flip speed.",
+      "land_near_usd": [
+        1200,
+        4000
+      ],
+      "land_recal": "2026-08"
+    },
+    "land": {
+      "notes": "Screening 2026-08 (recal): Hu’u / Lakey Peak cluster. Resort-scale raw beachfront often cited ~USD 25–30/m² (~2.5–3k/are) for large parcels; village front row higher and tightly held; second-row paddy conversions are where deals print. Near-coast band ~1.2–4k/are. Long road from airport constrains flip speed.",
+      "tenure": "Leasehold common · freehold via PT PMA · village agreements common",
+      "zoning_note": "Surf village tourism zone · paddy conversion permits matter",
+      "access": "Central south · long road from Bima / Sumbawa Besar",
+      "water_type": "Lakey Peak · Periscopes · Nungas",
+      "plot_are_typical": [
+        5,
+        15
+      ],
+      "buildable_pct": [
+        40,
+        60
+      ],
+      "has_beachfront": true,
+      "is_cliff": false,
+      "is_urban": false
+    },
+    "invest": {
+      "land_appr_pct": 9,
+      "driver": "Lakey surf cluster",
+      "years_to_2x": 8
+    },
+    "verified": "2026-08"
+  },
+  "kilo": {
+    "region": "dompu",
+    "tier": "D",
+    "eyebrow": "◆ QUIET COAST · NORTH-EAST DOMPU",
+    "name": "Kilo",
+    "vibe": "\"Cashew hills, empty water.\"",
+    "story": "Dompu's forgotten north-east shoulder: fishing hamlets, cashew orchards on dry hills, and a coastline the guidebooks never reached. The new coastal road makes it a scenic shortcut toward Sanggar and the Tambora east flank. Land here is bought by people who like being early and alone.",
+    "stats": [
+      [
+        "Typical Buyer",
+        "Very early land positions"
+      ],
+      [
+        "Known for",
+        "Cashews, quiet reefs"
+      ],
+      [
+        "Land Price",
+        "$100 – $500 / are"
+      ],
+      [
+        "Occupancy",
+        "No market yet"
+      ]
+    ],
+    "tags": [
+      "Cashew",
+      "Fishing hamlets",
+      "Coastal road",
+      "Solitude"
+    ],
+    "marker": {
+      "xy": [
+        436.9,
+        181.3
+      ],
+      "anchor": "start",
+      "label": "KILO",
+      "lx": 448.9,
+      "ly": 183.3
+    },
+    "pricing": {
+      "coast": "beach",
+      "factor": 0.9,
+      "notes": "Coastal fringe near Dompu corridor — thin comps, early pricing. Confirm access and title before any premium.",
+      "land_near_usd": [
+        320,
+        1500
+      ]
+    },
+    "land": {
+      "notes": "Screening 2026-08: Kilo coastal fringe near Dompu corridor — thin comps, early pricing. Confirm sealed access and title before any premium to agri base. Not Lakey; not industrial. Selective early coast only.",
+      "tenure": "Early market · leasehold dominant · verify hak status carefully",
+      "zoning_note": "Early coastal · title and access first",
+      "access": "Dompu-corridor coastal fringe roads",
+      "water_type": "Coastal fringe · thin tourism",
+      "plot_are_typical": [
+        5,
+        15
+      ],
+      "buildable_pct": [
+        40,
+        60
+      ],
+      "has_beachfront": true,
+      "is_cliff": false,
+      "is_urban": false
+    },
+    "invest": {
+      "land_appr_pct": 5,
+      "driver": "Dompu-corridor coast early",
+      "years_to_2x": 14.4
+    }
+  },
+  "calabai": {
+    "region": "dompu",
+    "tier": "C",
+    "eyebrow": "◆ PORT · TAMBORA NORTH-WEST",
+    "name": "Calabai",
+    "vibe": "\"The timber port under the volcano.\"",
+    "story": "A port town on Tambora's north-west shore where sawmills, jetties and fishing fleets face Moyo across the water — sunsets here are unreasonable. It is the maritime doorway to Satonda and the northern route onto the mountain. A working town with a front-row seat, waiting for the peninsula's slow turn to tourism.",
+    "stats": [
+      [
+        "Typical Buyer",
+        "Trade, boats, early guesthouses"
+      ],
+      [
+        "Role",
+        "Gateway to Satonda & Tambora N."
+      ],
+      [
+        "Land Price",
+        "$250 – $1,000 / are"
+      ],
+      [
+        "Occupancy",
+        "Local + expedition trade"
+      ]
+    ],
+    "tags": [
+      "Port",
+      "Sunset coast",
+      "Satonda boats",
+      "Timber"
+    ],
+    "marker": {
+      "xy": [
+        276,
+        157.2
+      ],
+      "anchor": "end",
+      "label": "CALABAI",
+      "lx": 270,
+      "ly": 159.2
+    },
+    "pricing": {
+      "coast": "near",
+      "factor": 1,
+      "notes": "Screening 2026-08: Calabai inland village pricing — no tourism stack. Agricultural conversion only. Near Tambora approach lore for some itineraries, but land market remains village/agri. Skip unless you have a local agri or cultural project.",
+      "land_near_usd": [
+        900,
+        3600
+      ]
+    },
+    "land": {
+      "notes": "Screening 2026-08: Calabai inland village pricing — no tourism stack. Agricultural conversion only. Near Tambora approach lore for some itineraries, but land market remains village/agri. Skip unless you have a local agri or cultural project.",
+      "tenure": "Early market · leasehold dominant · verify hak status carefully",
+      "zoning_note": "Agri village · no tourism premium",
+      "access": "Inland village roads · Tambora approach logic long",
+      "water_type": "Inland village · no beach",
+      "plot_are_typical": [
+        8,
+        30
+      ],
+      "buildable_pct": [
+        30,
+        55
+      ],
+      "has_beachfront": false,
+      "is_cliff": false,
+      "is_urban": false
+    },
+    "invest": {
+      "land_appr_pct": 4,
+      "driver": "Inland agri village",
+      "years_to_2x": 18
+    }
+  },
+  "pancasila": {
+    "region": "dompu",
+    "tier": "E",
+    "eyebrow": "◆ TRAILHEAD · TAMBORA NP",
+    "name": "Pancasila",
+    "vibe": "\"Five peoples, one field, the mountain behind.\"",
+    "story": "The transmigrant village at the end of the Calabai road — Balinese, Sasak, Javanese and Bimanese families settled the Tambora coffee estates, and in the mid-1980s the governor named their mix after the national creed. At six hundred metres on the volcano's northwest foot this is the classic trailhead: register at the national-park post beside the village field, hire a porter, take an ojek to the forest line, then climb two or three days through coffee gardens and nettle forest to the 2,851-metre rim. Homestays and highland coffee fill the evenings either side.",
+    "stats": [
+      [
+        "Elevation",
+        "± 600 m · last village before the forest"
+      ],
+      [
+        "Trailhead",
+        "2–3 days to the rim · Pos 1–5"
+      ],
+      [
+        "Basecamp",
+        "TN Tambora post · guides & porters"
+      ],
+      [
+        "Known for",
+        "Tambora coffee, transmigrant roots"
+      ]
+    ],
+    "tags": [
+      "Trailhead",
+      "Coffee",
+      "Homestays",
+      "Tambora NP"
+    ],
+    "marker": {
+      "xy": [
+        298.8,
+        168
+      ],
+      "anchor": "middle",
+      "label": "PANCASILA",
+      "lx": 298.8,
+      "ly": 177
+    },
+    "pricing": {
+      "coast": "none",
+      "factor": 0.85,
+      "notes": "Screening 2026-08: Pancasila trailhead for Tambora NP — coffee-estate transmigrant village (Balinese, Sasak, Javanese, Bimanese). Homestay and trek staging, not beach. Land agri/village at park edge; conservation overlays near the mountain. Useful ops base for Tambora, not a yield strip."
+    },
+    "land": {
+      "notes": "Screening 2026-08: Pancasila trailhead for Tambora NP — coffee-estate transmigrant village (Balinese, Sasak, Javanese, Bimanese). Homestay and trek staging, not beach. Land agri/village at park edge; conservation overlays near the mountain. Useful ops base for Tambora, not a yield strip.",
+      "tenure": "Early market · leasehold dominant · verify hak status carefully",
+      "zoning_note": "NP trailhead · coffee agri · park-edge diligence",
+      "access": "End of Calabai road · Tambora approach",
+      "water_type": "Highland trailhead · no beach",
+      "has_beachfront": false,
+      "is_cliff": false,
+      "is_urban": false
+    },
+    "invest": {
+      "land_appr_pct": 5,
+      "driver": "Tambora trailhead staging",
+      "years_to_2x": 14.4
+    }
+  },
+  "doro_ncanga": {
+    "region": "dompu",
+    "tier": "E",
+    "eyebrow": "◆ SAVANNA · TAMBORA FOOT",
+    "name": "Doro Ncanga",
+    "vibe": "\"Sumbawa's little Africa.\"",
+    "story": "Where Tambora's lava aprons flatten into golden grassland along the Saleh Bay road, thousands of cattle, buffalo and horses graze free under a volcano — the scene is closer to a savanna postcard than anything else in Indonesia. Jeeps stage here for the fast route up the mountain. Grazing commons, not a land market; bring a camera, not a notary.",
+    "stats": [
+      [
+        "Access",
+        "Coast road, 1.5 h from Dompu"
+      ],
+      [
+        "Known for",
+        "Free-range herds, volcano views"
+      ],
+      [
+        "Trek",
+        "Jeep to ±1,700 m, summit in a day"
+      ],
+      [
+        "Status",
+        "Grazing commons in the park's lap"
+      ]
+    ],
+    "tags": [
+      "Savanna",
+      "Herds",
+      "Jeep track",
+      "Photogenic"
+    ],
+    "marker": {
+      "xy": [
+        308.6,
+        203.4
+      ],
+      "anchor": "middle",
+      "label": "DORO NCANGA",
+      "lx": 308.6,
+      "ly": 212.4
+    },
+    "pricing": {
+      "coast": "near",
+      "factor": 0.9,
+      "notes": "Screening 2026-08: Doro Ncanga savanna at Tambora’s foot — free-range cattle/buffalo/horses on golden grassland along Saleh Bay road. Photogenic jeep-track product; land is large-parcel agri/grazing early. Thin formal residential market. Buy space and views, not STR density.",
+      "land_near_usd": [
+        97,
+        580
+      ]
+    },
+    "land": {
+      "notes": "Screening 2026-08: Doro Ncanga savanna at Tambora’s foot — free-range cattle/buffalo/horses on golden grassland along Saleh Bay road. Photogenic jeep-track product; land is large-parcel agri/grazing early. Thin formal residential market. Buy space and views, not STR density.",
+      "tenure": "Early market · leasehold dominant · verify hak status carefully",
+      "zoning_note": "Savanna grazing · large parcels · early formal market",
+      "access": "Saleh Bay road · jeep tracks under Tambora",
+      "water_type": "Savanna grassland · bay distance varies",
+      "has_beachfront": false,
+      "is_cliff": false,
+      "is_urban": false
+    },
+    "invest": {
+      "land_appr_pct": 4,
+      "driver": "Savanna photo / grazing",
+      "years_to_2x": 18
+    }
+  },
+  "tambora": {
+    "region": "bima",
+    "tier": "E",
+    "eyebrow": "◆ VOLCANO · NATIONAL PARK",
+    "name": "Gunung Tambora",
+    "vibe": "\"The mountain that cancelled a summer.\"",
+    "story": "In April 1815 Tambora produced the largest eruption in recorded history — it tore nearly a kilometre and a half off its own height, dimmed the sun worldwide, and gave Europe the <em>Year Without a Summer</em>. What remains is a seven-kilometre caldera you reach by two or three days' forest trek from Pancasila, or a long jeep-and-scramble day from Doro Ncanga. National park since the bicentennial; the crater rim at dawn is the island's great set piece.",
+    "stats": [
+      [
+        "Summit",
+        "2,851 m · caldera 7 km wide"
+      ],
+      [
+        "Eruption",
+        "1815 · VEI-7, largest recorded"
+      ],
+      [
+        "Trek",
+        "2–3 days (Pancasila) / 1 day (jeep)"
+      ],
+      [
+        "Status",
+        "Taman Nasional — permits apply"
+      ]
+    ],
+    "tags": [
+      "VEI-7",
+      "Caldera",
+      "National park",
+      "History"
+    ],
+    "marker": {
+      "xy": [
+        335,
+        186
+      ],
+      "anchor": "middle",
+      "label": "TAMBORA",
+      "lx": 335,
+      "ly": 194
+    },
+    "pricing": {
+      "coast": "none",
+      "factor": 0.4,
+      "notes": "Screening 2026-08: Gunung Tambora national park — VEI-7 caldera, not a private land market. Band is notional for atlas completeness only. Buildable interest sits at trailheads (Pancasila, Calabai approaches), not on the mountain. Park rules dominate; skip as freehold thesis."
+    },
+    "land": {
+      "notes": "Screening 2026-08: Gunung Tambora national park — VEI-7 caldera, not a private land market. Band is notional for atlas completeness only. Buildable interest sits at trailheads (Pancasila, Calabai approaches), not on the mountain. Park rules dominate; skip as freehold thesis.",
+      "tenure": "Park / marine-park / non-tradeable status likely · screening band only — not an offer market",
+      "zoning_note": "National park · no private villa grid on the volcano",
+      "access": "Park approaches via Calabai / Pancasila",
+      "water_type": "Caldera / park · no beach product",
+      "has_beachfront": false,
+      "is_cliff": false,
+      "is_urban": false
+    },
+    "invest": {
+      "land_appr_pct": 2,
+      "driver": "National park only",
+      "years_to_2x": 36
+    }
+  },
+  "satonda": {
+    "region": "dompu",
+    "tier": "E",
+    "eyebrow": "◆ ISLAND · CRATER LAKE",
+    "name": "Pulau Satonda",
+    "vibe": "\"A sea trapped inside a volcano.\"",
+    "story": "A perfect volcanic ring off the Tambora coast holding a salt lake the ocean filled long ago — local telling credits the 1815 tsunami, scientists argue for something older, and both camps hang wishing-stones from the trees above the shore. The lake's microbial reefs draw researchers; the twenty-minute crossing from Nangamiro draws everyone else. Snorkel the outer reef, walk the rim, leave only the stone you tied.",
+    "stats": [
+      [
+        "Access",
+        "20 min boat from Nangamiro"
+      ],
+      [
+        "Known for",
+        "Saline crater lake, wishing tree"
+      ],
+      [
+        "Science",
+        "Living microbialites in the lake"
+      ],
+      [
+        "Status",
+        "Recreation park — no development"
+      ]
+    ],
+    "tags": [
+      "Crater lake",
+      "Snorkelling",
+      "Geology",
+      "Day trip"
+    ],
+    "marker": {
+      "xy": [
+        284.4,
+        133.9
+      ],
+      "anchor": "middle",
+      "label": "SATONDA",
+      "lx": 284.4,
+      "ly": 127.4
+    },
+    "pricing": {
+      "coast": "near",
+      "factor": 0.55,
+      "notes": "Screening 2026-08: Pulau Satonda — volcanic ring with salt crater lake off Tambora coast. Day-trip geology and snorkel; private land market effectively absent. Notional frontier band only. Boat day-trips from Tambora coast villages.",
+      "land_near_usd": [
+        59,
+        340
+      ]
+    },
+    "island_cell": true,
+    "land": {
+      "notes": "Screening 2026-08: Pulau Satonda — volcanic ring with salt crater lake off Tambora coast. Day-trip geology and snorkel; private land market effectively absent. Notional frontier band only. Boat day-trips from Tambora coast villages.",
+      "tenure": "Park / marine-park / non-tradeable status likely · screening band only — not an offer market",
+      "zoning_note": "Day-trip geology islet · conservation character",
+      "access": "Boat from Tambora coast",
+      "water_type": "Crater lake + reef fringe",
+      "has_beachfront": false,
+      "is_cliff": false,
+      "is_urban": false
+    },
+    "invest": {
+      "land_appr_pct": 3,
+      "driver": "Crater-lake day-trip",
+      "years_to_2x": 24
+    }
+  },
+  "kolo": {
+    "region": "kota_bima",
+    "tier": "D",
+    "eyebrow": "◆ BAY · NORTH OF THE CITY",
+    "name": "Kolo",
+    "vibe": "\"The city's secret snorkel.\"",
+    "story": "Half an hour up the eastern shore of Bima Bay, the road ends at Kolo: a fishing village with clear-water reefs, a small white beach, and weekend picnickers from town. It is Kota Bima's default escape hatch and the obvious place for the city's first proper beach stays once someone commits.",
+    "stats": [
+      [
+        "Typical Buyer",
+        "Weekend cottages, first beach stays"
+      ],
+      [
+        "Access",
+        "± 30 min from the city"
+      ],
+      [
+        "Land Price",
+        "$200 – $900 / are"
+      ],
+      [
+        "Occupancy",
+        "Weekend-led"
+      ]
+    ],
+    "tags": [
+      "Snorkelling",
+      "City escape",
+      "Fishing village",
+      "Bay mouth"
+    ],
+    "marker": {
+      "xy": [
+        514.5,
+        196.7
+      ],
+      "anchor": "end",
+      "label": "KOLO",
+      "lx": 508.5,
+      "ly": 194.7
+    },
+    "pricing": {
+      "coast": "beach",
+      "factor": 1,
+      "notes": "Screening 2026-08: Kolo east coastal pocket — early and thin. Long thesis is ferry/Flores spillover and east-coast tourism growth; current yield is weak. Access and water diligence dominate. Not a substitute for west surf coast comps.",
+      "land_near_usd": [
+        360,
+        1600
+      ]
+    },
+    "land": {
+      "notes": "Screening 2026-08: Kolo east coastal pocket — early and thin. Long thesis is ferry/Flores spillover and east-coast tourism growth; current yield is weak. Access and water diligence dominate. Not a substitute for west surf coast comps.",
+      "tenure": "Early market · leasehold dominant · verify hak status carefully",
+      "zoning_note": "Early east coast · thin formal market",
+      "access": "East coast roads toward Bima/Sape logic",
+      "water_type": "East coastal pocket",
+      "plot_are_typical": [
+        5,
+        15
+      ],
+      "buildable_pct": [
+        40,
+        60
+      ],
+      "has_beachfront": true,
+      "is_cliff": false,
+      "is_urban": false
+    },
+    "invest": {
+      "land_appr_pct": 5,
+      "driver": "East coast early / Flores thesis",
+      "years_to_2x": 14.4
+    }
+  },
+  "kalaki": {
+    "region": "bima",
+    "tier": "D",
+    "eyebrow": "◆ FAMILY BEACH · BIMA BAY",
+    "name": "Kalaki",
+    "vibe": "\"The regency's Sunday shore.\"",
+    "story": "Round the bay's southeast corner, where the airport road runs along the water, Kabupaten Bima keeps its family beach: a shaded taman wisata of gazebos and replica Bima houses, the water so calm and shallow-shelving that half the regency wades in on Sundays. Desa Panda is a listed tourism village with two passions that share one shore — beach and horse: at morning low tide, racehorses come down to train on the wet flats. Entry is free, warungs pour till five, and the sunset drops across the fish pens into the Donggo hills. Ten minutes from the city, five from the plane.",
+    "stats": [
+      [
+        "Entry",
+        "Free · parking Rp 2–5k"
+      ],
+      [
+        "From the city",
+        "±10 min · airport ±5"
+      ],
+      [
+        "Low tide",
+        "Racehorse training on the sand"
+      ],
+      [
+        "Village",
+        "Desa wisata Panda · verified"
+      ]
+    ],
+    "tags": [
+      "Family beach",
+      "Calm bay water",
+      "Sunset",
+      "Pacuan kuda"
+    ],
+    "marker": {
+      "xy": [
+        510.3,
+        230.7
+      ],
+      "anchor": "end",
+      "label": "KALAKI",
+      "lx": 507.3,
+      "ly": 233.2
+    },
+    "pricing": {
+      "coast": "beach",
+      "factor": 1.05,
+      "notes": "Screening 2026-08: Kalaki family beach on Bima bay SE — shaded taman wisata, gazebos, calm water, airport-road adjacency. Local weekend product, not foreign STR density. Land early residential/tourism fringe; public beach character limits pure private waterfront. Useful lifestyle for Bima ops staff.",
+      "land_near_usd": [
+        380,
+        1700
+      ]
+    },
+    "land": {
+      "notes": "Screening 2026-08: Kalaki family beach on Bima bay SE — shaded taman wisata, gazebos, calm water, airport-road adjacency. Local weekend product, not foreign STR density. Land early residential/tourism fringe; public beach character limits pure private waterfront. Useful lifestyle for Bima ops staff.",
+      "tenure": "Early market · leasehold dominant · verify hak status carefully",
+      "zoning_note": "Family beach / public taman · setback · local tourism",
+      "access": "Airport road along Bima bay",
+      "water_type": "Calm family bay beach",
+      "has_beachfront": true,
+      "is_cliff": false,
+      "is_urban": false
+    },
+    "invest": {
+      "land_appr_pct": 5,
+      "driver": "Bima family beach fringe",
+      "years_to_2x": 14.4
+    }
+  },
+  "sanggar": {
+    "region": "bima",
+    "tier": "E",
+    "eyebrow": "◆ OLD KINGDOM · TELUK SANGGAR",
+    "name": "Sanggar",
+    "vibe": "\"The kingdom the volcano couldn't finish.\"",
+    "story": "When Tambora blew apart in April 1815, the raja of Sanggar watched three columns of fire rise and join above the summit — his account, taken down by Lieutenant Owen Phillips on Raffles' rice-relief mission, became the classic first-hand record of the eruption. The winds carried the ash west, so of the peninsula's three little kingdoms only Sanggar endured: its court moved from buried Boro to Kore on the bay, and ruled until 1926. Opposite Kore's Al Munawar mosque the last raja's grandson keeps the regalia — drums, spears, royal genealogies — in a house-museum, while a few elders still speak Kore, the language the volcano nearly took.",
+    "stats": [
+      [
+        "Eyewitness",
+        "Raja's 1815 account · via Lt. Phillips"
+      ],
+      [
+        "Court",
+        "Boro → Kore after 1815 · ruled to 1926"
+      ],
+      [
+        "Museum",
+        "Royal regalia opposite Al Munawar"
+      ],
+      [
+        "Known for",
+        "Kore language, kingdom relics"
+      ]
+    ],
+    "tags": [
+      "History",
+      "Tambora 1815",
+      "Museum",
+      "Frontier"
+    ],
+    "marker": {
+      "xy": [
+        403.2,
+        205.8
+      ],
+      "anchor": "end",
+      "label": "SANGGAR",
+      "lx": 391.2,
+      "ly": 207.8
+    },
+    "pricing": {
+      "coast": "near",
+      "factor": 0.95,
+      "notes": "Screening 2026-08: Sanggar old kingdom under Tambora — 1815 eyewitness history, museum lore, frontier bay. Land early village/coastal; tourism is history + nature, not dense STR. Access long from both west ferry and Bima. Patient frontier capital only.",
+      "land_near_usd": [
+        100,
+        590
+      ]
+    },
+    "land": {
+      "notes": "Screening 2026-08: Sanggar old kingdom under Tambora — 1815 eyewitness history, museum lore, frontier bay. Land early village/coastal; tourism is history + nature, not dense STR. Access long from both west ferry and Bima. Patient frontier capital only.",
+      "tenure": "Early market · leasehold dominant · verify hak status carefully",
+      "zoning_note": "Frontier bay · history tourism · thin infrastructure",
+      "access": "Tambora north/west approaches · long from capitals",
+      "water_type": "Teluk Sanggar bay",
+      "has_beachfront": false,
+      "is_cliff": false,
+      "is_urban": false
+    },
+    "invest": {
+      "land_appr_pct": 5,
+      "driver": "Tambora-history frontier bay",
+      "years_to_2x": 14.4
+    }
+  },
+  "kota_bima": {
+    "region": "kota_bima",
+    "tier": "B",
+    "eyebrow": "◆ CITY · BIMA BAY",
+    "name": "Kota Bima",
+    "vibe": "\"The sultanate that became a port city.\"",
+    "story": "The east's capital in everything but paperwork: Pelni ships at the port, gold shops in the grid, and the 1927 <em>Asi Mbojo</em> palace keeping the Bima sultanate's memory on the waterfront square. Evenings belong to the Amahami and Lawata promenades. Every Komodo-bound overlander and every eastern trade route pays a toll of one night here — the guesthouse math writes itself.",
+    "stats": [
+      [
+        "Typical Buyer",
+        "City commerce, transit hotels"
+      ],
+      [
+        "Landmark",
+        "Asi Mbojo palace, bay promenade"
+      ],
+      [
+        "Villa Price",
+        "$50k – $160k (townhouses)"
+      ],
+      [
+        "Occupancy",
+        "50 – 60%, transit-led"
+      ]
+    ],
+    "tags": [
+      "Port city",
+      "Sultanate",
+      "Promenade",
+      "Transit hub"
+    ],
+    "marker": {
+      "xy": [
+        516,
+        217.8
+      ],
+      "anchor": "end",
+      "label": "KOTA BIMA",
+      "lx": 510,
+      "ly": 215
+    },
+    "pricing": {
+      "coast": "urban",
+      "factor": 1,
+      "notes": "East capital on the bay — scarce waterfront, ordinary provincial grid inland. Ferry/road hub toward Flores. Services and local commerce thesis, thin foreign villa market.",
+      "land_near_usd": [
+        2200,
+        8100
+      ]
+    },
+    "land": {
+      "notes": "Screening 2026-08: Kota Bima east capital on the bay — scarce waterfront, ordinary provincial grid inland. Ferry/road hub for east Sumbawa and Flores access. Urban residential/commercial pricing; bay-front pockets thin and sticky. Different product from Maluk/Lakey surf coasts.",
+      "tenure": "Town freehold local · foreigners via PT PMA or lease",
+      "zoning_note": "Urban capital · bay setback on waterfront lots",
+      "access": "East capital · airport/road/ferry hub logic",
+      "water_type": "Bay capital · limited true beach product",
+      "plot_are_typical": [
+        3,
+        10
+      ],
+      "buildable_pct": [
+        50,
+        70
+      ],
+      "has_beachfront": false,
+      "is_cliff": false,
+      "is_urban": true
+    },
+    "invest": {
+      "land_appr_pct": 6,
+      "driver": "East capital bay",
+      "years_to_2x": 12
+    }
+  },
+  "lawata_amahami": {
+    "region": "kota_bima",
+    "tier": "D",
+    "eyebrow": "◆ ESPLANADE · BIMA BAY",
+    "name": "Lawata & Amahami",
+    "vibe": "\"The city's sunset door.\"",
+    "story": "Kota Bima ends its days on the bay road at its southern gate. <em>Lawata</em> — from <em>lawang ita</em>, \"your door,\" the greeting the Ncuhi elders gave the wandering Sang Bima — has been the city's playground since 1961, a knuckle of headland holding a Japanese wartime cave and a Dutch-era bridge. North along the seawall, the Amahami esplanade — reclaimed through the 2010s and still argued over — fills each evening with food stalls and Sunday-morning crowds, the floating mosque built to the <em>nggusu waru</em>, the eight virtues asked of a Mbojo leader, standing in silhouette against the Donggo highlands across the water.",
+    "stats": [
+      [
+        "Since",
+        "1961 · the city's playground"
+      ],
+      [
+        "The name",
+        "Lawang ita · \"your door\""
+      ],
+      [
+        "Landmarks",
+        "Floating mosque (2018) · Goa Jepang"
+      ],
+      [
+        "Sunset ritual",
+        "Food stalls along the Amahami seawall"
+      ]
+    ],
+    "tags": [
+      "Sunset esplanade",
+      "City legend",
+      "Floating mosque",
+      "Street food"
+    ],
+    "marker": {
+      "xy": [
+        512.3,
+        220.6
+      ],
+      "anchor": "start",
+      "label": "LAWATA",
+      "lx": 515,
+      "ly": 223.6
+    },
+    "pricing": {
+      "coast": "near",
+      "factor": 1.1,
+      "notes": "Screening 2026-08: Lawata & Amahami — Bima bay esplanade and southern city gate. Sunset road, street food, urban-fringe residential/commercial. Tracks Kota Bima services more than beach resort math. Local freehold deeper than villages; foreigners still via PT/lease for clean ops.",
+      "land_near_usd": [
+        400,
+        1800
+      ]
+    },
+    "land": {
+      "notes": "Screening 2026-08: Lawata & Amahami — Bima bay esplanade and southern city gate. Sunset road, street food, urban-fringe residential/commercial. Tracks Kota Bima services more than beach resort math. Local freehold deeper than villages; foreigners still via PT/lease for clean ops.",
+      "tenure": "Town freehold local deeper · foreigners via PT PMA or lease",
+      "zoning_note": "Urban bay esplanade · residential/commercial fringe",
+      "access": "Bima bay road · city services",
+      "water_type": "Bay esplanade · sunset",
+      "has_beachfront": false,
+      "is_cliff": false,
+      "is_urban": false
+    },
+    "invest": {
+      "land_appr_pct": 5,
+      "driver": "Bima bay urban fringe",
+      "years_to_2x": 14.4
+    }
+  },
+  "donggo": {
+    "region": "bima",
+    "tier": "D",
+    "eyebrow": "◆ OLD HIGHLANDS · BIMA BAY",
+    "name": "Donggo",
+    "vibe": "\"The oldest Bima, above the newest.\"",
+    "story": "Mountain villages on the western rim of Bima Bay where the Dou Donggo — by tradition the island's oldest Mbojo communities — kept pre-Islamic customs and steep-roofed <em>uma leme</em> houses long after the coast converted. Coffee, candlenut, and a bay view that explains every kingdom that ever fought over it.",
+    "stats": [
+      [
+        "Access",
+        "1 h switchbacks from Sila"
+      ],
+      [
+        "Known for",
+        "Dou Donggo culture, bay views"
+      ],
+      [
+        "Crops",
+        "Coffee, candlenut, corn"
+      ],
+      [
+        "Status",
+        "Community adat land"
+      ]
+    ],
+    "tags": [
+      "Indigenous culture",
+      "Highlands",
+      "Coffee",
+      "Viewpoints"
+    ],
+    "marker": {
+      "xy": [
+        483.7,
+        207.3
+      ],
+      "anchor": "end",
+      "label": "DONGGO",
+      "lx": 477.7,
+      "ly": 205
+    },
+    "pricing": {
+      "coast": "none",
+      "factor": 0.9,
+      "notes": "Screening 2026-08: Donggo highland/interior — agri and village land only. Cooler elevation pockets exist; not a coastal product and no STR density. Underwrite as agri/cultural highland or skip for tourism capital."
+    },
+    "land": {
+      "notes": "Screening 2026-08: Donggo highland/interior — agri and village land only. Cooler elevation pockets exist; not a coastal product and no STR density. Underwrite as agri/cultural highland or skip for tourism capital.",
+      "tenure": "Early market · leasehold dominant · verify hak status carefully",
+      "zoning_note": "Interior agri · no tourism beach zoning",
+      "access": "Highland / interior roads · thin services",
+      "water_type": "Highland · no beach",
+      "plot_are_typical": [
+        8,
+        30
+      ],
+      "buildable_pct": [
+        30,
+        55
+      ],
+      "has_beachfront": false,
+      "is_cliff": false,
+      "is_urban": false
+    },
+    "invest": {
+      "land_appr_pct": 4,
+      "driver": "Highland agri only",
+      "years_to_2x": 18
+    }
+  },
+  "wera": {
+    "region": "bima",
+    "tier": "D",
+    "eyebrow": "◆ BOAT-BUILDING COAST · NORTH-EAST",
+    "name": "Wera",
+    "vibe": "\"Ships born on the sand.\"",
+    "story": "On the beaches of Wera, Bugis-descended shipwrights still raise wooden cargo hulls by eye and adze, ribs standing on the sand like whale skeletons while smoking <em>Sangeang Api</em> supervises from across the strait. It is one of eastern Indonesia's great working-craft scenes, unticketed and unstaged. A fifteen-minute fishing-boat hop off Desa Pai lies <em>Pulau Ular</em>: a bare rock of 800-odd square metres, two frangipani trees, and a resident crowd of banded sea kraits — venomous, strangely placid, and by local telling the cursed crew of a Flores warship, the trees its masts.",
+    "stats": [
+      [
+        "Access",
+        "1.5 h north-east of the city"
+      ],
+      [
+        "Known for",
+        "Traditional shipwrights"
+      ],
+      [
+        "Backdrop",
+        "Sangeang Api across the strait"
+      ],
+      [
+        "Status",
+        "Working villages"
+      ]
+    ],
+    "tags": [
+      "Boat-building",
+      "Bugis craft",
+      "Black sand",
+      "Volcano views"
+    ],
+    "marker": {
+      "xy": [
+        556.3,
+        190.8
+      ],
+      "anchor": "middle",
+      "label": "WERA",
+      "lx": 556.3,
+      "ly": 184.8
+    },
+    "pricing": {
+      "coast": "beach",
+      "factor": 0.9,
+      "notes": "Screening 2026-08: Wera east coast early strip — thin formal market. Access road and water dominate price more than brochure ocean photos. Long-dated east-coast optionality; near-term liquidity poor. Relationship village land.",
+      "land_near_usd": [
+        320,
+        1500
+      ]
+    },
+    "land": {
+      "notes": "Screening 2026-08: Wera east coast early strip — thin formal market. Access road and water dominate price more than brochure ocean photos. Long-dated east-coast optionality; near-term liquidity poor. Relationship village land.",
+      "tenure": "Early market · leasehold dominant · verify hak status carefully",
+      "zoning_note": "Early east tourism · setback · water diligence",
+      "access": "East coast early roads — variable condition",
+      "water_type": "East coast early strip",
+      "plot_are_typical": [
+        5,
+        15
+      ],
+      "buildable_pct": [
+        40,
+        60
+      ],
+      "has_beachfront": true,
+      "is_cliff": false,
+      "is_urban": false
+    },
+    "invest": {
+      "land_appr_pct": 5,
+      "driver": "East early strip",
+      "years_to_2x": 14.4
+    }
+  },
+  "sangeang": {
+    "region": "bima",
+    "tier": "E",
+    "eyebrow": "◆ VOLCANO ISLAND · FLORES SEA",
+    "name": "Sangeang Api",
+    "vibe": "\"The island nobody sleeps on.\"",
+    "story": "A 1,949-metre active cone rising straight from the Flores Sea — its 2014 ash cloud grounded flights as far as Darwin. The islanders were resettled to Wera generations of eruptions ago, yet they commute back by boat to garden its absurdly fertile slopes by day. Divers know the black-sand critter sites offshore; everyone else just stares at it.",
+    "stats": [
+      [
+        "Summit",
+        "1,949 m · frequently active"
+      ],
+      [
+        "Access",
+        "Boat from Wera (conditions allow)"
+      ],
+      [
+        "Known for",
+        "Day-farmers, muck diving"
+      ],
+      [
+        "Status",
+        "No permanent settlement"
+      ]
+    ],
+    "tags": [
+      "Active volcano",
+      "Muck diving",
+      "Day farmers",
+      "Spectacle"
+    ],
+    "marker": {
+      "xy": [
+        592,
+        158
+      ],
+      "anchor": "middle",
+      "label": "SANGEANG",
+      "lx": 592,
+      "ly": 168
+    },
+    "pricing": {
+      "coast": "near",
+      "factor": 0.5,
+      "notes": "Screening 2026-08: Sangeang Api — active 1,949 m cone; islanders resettled after eruptions. Muck-diving and spectacle day-trips; private freehold market effectively none. Notional band only. Ash-risk and park/resettlement rules dominate. Skip as villa thesis.",
+      "land_near_usd": [
+        54,
+        320
+      ]
+    },
+    "island_cell": true,
+    "land": {
+      "notes": "Screening 2026-08: Sangeang Api — active 1,949 m cone; islanders resettled after eruptions. Muck-diving and spectacle day-trips; private freehold market effectively none. Notional band only. Ash-risk and park/resettlement rules dominate. Skip as villa thesis.",
+      "tenure": "Park / marine-park / non-tradeable status likely · screening band only — not an offer market",
+      "zoning_note": "Active volcano island · resettlement / hazard · not villa zoning",
+      "access": "Boat day-trips from Wera / east coast",
+      "water_type": "Volcano island / muck dive",
+      "has_beachfront": false,
+      "is_cliff": false,
+      "is_urban": false
+    },
+    "invest": {
+      "land_appr_pct": 2,
+      "driver": "Volcano day-trip only",
+      "years_to_2x": 36
+    }
+  },
+  "wawo": {
+    "region": "bima",
+    "tier": "D",
+    "eyebrow": "◆ HIGHLANDS · BIMA",
+    "name": "Wawo",
+    "vibe": "\"Granaries with roofs like prayers.\"",
+    "story": "The cool pass country on the Bima–Sape road, where Maria village keeps its <em>Uma Lengge</em> — cone-roofed rice granaries raised on posts, still ritually filled after harvest. Highland gardens, mist before eight, and the best break in the drive east. Cultural tourism is the only market, and it belongs to the village.",
+    "stats": [
+      [
+        "Access",
+        "30 min east of the city, on-road"
+      ],
+      [
+        "Known for",
+        "Uma Lengge granaries, Maria village"
+      ],
+      [
+        "Altitude",
+        "± 400 – 700 m"
+      ],
+      [
+        "Status",
+        "Adat land, village-run visits"
+      ]
+    ],
+    "tags": [
+      "Uma Lengge",
+      "Highland pass",
+      "Ritual harvest",
+      "Roadside culture"
+    ],
+    "marker": {
+      "xy": [
+        543.9,
+        232.4
+      ],
+      "anchor": "start",
+      "label": "WAWO",
+      "lx": 555.9,
+      "ly": 234.4
+    },
+    "pricing": {
+      "coast": "none",
+      "factor": 1,
+      "notes": "Screening 2026-08: Wawo interior agri pricing — no tourism premium. Farmland and village conversion only. Freehold/lease local; foreigners rarely target this belt without an agri thesis. Screen as pure agri or exclude from tourism maps."
+    },
+    "land": {
+      "notes": "Screening 2026-08: Wawo interior agri pricing — no tourism premium. Farmland and village conversion only. Freehold/lease local; foreigners rarely target this belt without an agri thesis. Screen as pure agri or exclude from tourism maps.",
+      "tenure": "Early market · leasehold dominant · verify hak status carefully",
+      "zoning_note": "Agricultural interior · no tourism overlay",
+      "access": "Interior agri roads east-central",
+      "water_type": "Farmland · no beach",
+      "plot_are_typical": [
+        8,
+        30
+      ],
+      "buildable_pct": [
+        30,
+        55
+      ],
+      "has_beachfront": false,
+      "is_cliff": false,
+      "is_urban": false
+    },
+    "invest": {
+      "land_appr_pct": 4,
+      "driver": "Interior agri only",
+      "years_to_2x": 18
+    }
+  },
+  "sape": {
+    "region": "bima",
+    "tier": "C",
+    "eyebrow": "◆ FERRY PORT · KOMODO GATE",
+    "name": "Sape",
+    "vibe": "\"The last town before the dragons.\"",
+    "story": "The eastern ferry port where Sumbawa hands you over to Komodo and Flores. Horse carts still outnumber taxis, the harbour smells of drying fish and diesel, and at low tide the sea splits to let you walk to <em>Pantai Lariti</em>'s sandbar; Bajo Pulo's stilt village sits just offshore. Every crossing feeds its warungs — the port town business model, unchanged and unbothered.",
+    "stats": [
+      [
+        "Typical Buyer",
+        "Port commerce, crossing trade"
+      ],
+      [
+        "Ferry",
+        "Daily Labuan Bajo · 2×/wk Waikelo"
+      ],
+      [
+        "Known for",
+        "Lariti sandbar, Bajo Pulo"
+      ],
+      [
+        "Occupancy",
+        "Crossing-led, nightly churn"
+      ]
+    ],
+    "tags": [
+      "Ferry east",
+      "Sandbar",
+      "Bajo village",
+      "Horse carts"
+    ],
+    "marker": {
+      "xy": [
+        577.8,
+        242.6
+      ],
+      "anchor": "start",
+      "label": "SAPE",
+      "lx": 589.8,
+      "ly": 244.6
+    },
+    "pricing": {
+      "coast": "near",
+      "factor": 1,
+      "notes": "Screening 2026-08: Sape east ferry gateway toward Komodo/Flores. Transit-town land — commercial, staging, and overnight logistics more than resort beachfront. Port-adjacent lots can trade above inland agri; pure villa STR is the wrong product. Ferry schedule risk is real.",
+      "land_near_usd": [
+        900,
+        3600
+      ]
+    },
+    "land": {
+      "notes": "Screening 2026-08: Sape east ferry gateway toward Komodo/Flores. Transit-town land — commercial, staging, and overnight logistics more than resort beachfront. Port-adjacent lots can trade above inland agri; pure villa STR is the wrong product. Ferry schedule risk is real.",
+      "tenure": "Local freehold / lease mix",
+      "zoning_note": "Ferry / transit commercial · not resort beach zoning",
+      "access": "East ferry port · road from Bima",
+      "water_type": "Ferry harbour / east channel",
+      "plot_are_typical": [
+        8,
+        30
+      ],
+      "buildable_pct": [
+        30,
+        55
+      ],
+      "has_beachfront": false,
+      "is_cliff": false,
+      "is_urban": false
+    },
+    "invest": {
+      "land_appr_pct": 6,
+      "driver": "East ferry staging",
+      "years_to_2x": 12
+    }
+  },
+  "wane": {
+    "region": "bima",
+    "tier": "E",
+    "eyebrow": "◆ INDIAN OCEAN SOUTH · MONTA",
+    "name": "Wane",
+    "vibe": "\"Half a million locals, ten foreigners.\"",
+    "story": "Eight potholed kilometres below Tolotangga, through trees and alang-alang grass, the track drops to a clean run of white sand open to the Indian Ocean. Wane is where south Bima goes on a Sunday: warungs grilling lobster and crab, gazebos the villagers built and run on a profit share, surfers hauling their own boards — nothing rents here — and fishing boats ferrying the lucky out to dolphins. A decade ago this was begal country; the kampung traded robbery and rogue tollposts for a ticket booth, and by mid-2025 its steward counted half a million local day-trippers — and exactly ten foreigners.",
+    "stats": [
+      [
+        "Entry",
+        "Rp 10k/motorbike · Rp 20k/car"
+      ],
+      [
+        "Dolphins",
+        "±30 min out by fishing boat"
+      ],
+      [
+        "Neighbour coves",
+        "Soro · Sarae Mee · Woro · ±15 min"
+      ],
+      [
+        "Stay",
+        "None yet — day-trip from Bima"
+      ]
+    ],
+    "tags": [
+      "South coast",
+      "Surf",
+      "Dolphins",
+      "Local weekender"
+    ],
+    "marker": {
+      "xy": [
+        500.3,
+        301
+      ],
+      "anchor": "middle",
+      "label": "WANE",
+      "lx": 500.3,
+      "ly": 310
+    },
+    "pricing": {
+      "coast": "beach",
+      "factor": 1,
+      "notes": "Screening 2026-08: Wane south Bima — potholed track to white Indian Ocean sand. Local weekender and dolphin lore; early surf access. Land early coastal/village; infrastructure thin. Not Lakey depth; patient south-coast lifestyle only. Confirm road and water before build.",
+      "land_near_usd": [
+        110,
+        630
+      ]
+    },
+    "land": {
+      "notes": "Screening 2026-08: Wane south Bima — potholed track to white Indian Ocean sand. Local weekender and dolphin lore; early surf access. Land early coastal/village; infrastructure thin. Not Lakey depth; patient south-coast lifestyle only. Confirm road and water before build.",
+      "tenure": "Early market · leasehold dominant · verify hak status carefully",
+      "zoning_note": "South coast early · setback · thin access",
+      "access": "Rough track below Tolotangga · local weekender",
+      "water_type": "Indian Ocean white sand · surf / dolphins",
+      "has_beachfront": true,
+      "is_cliff": false,
+      "is_urban": false
+    },
+    "invest": {
+      "land_appr_pct": 5,
+      "driver": "South Bima early beach",
+      "years_to_2x": 14.4
+    }
+  }
+}

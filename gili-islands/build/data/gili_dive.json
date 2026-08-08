@@ -1,0 +1,830 @@
+{
+  "version": 0.6,
+  "generator": "Overpass API 0.7.62.11 87bfad18",
+  "osm3s": {
+    "timestamp_osm_base": "2026-07-11T01:40:39Z",
+    "copyright": "The data included in this document is from www.openstreetmap.org. The data is made available under ODbL."
+  },
+  "elements": [
+
+{
+  "type": "node",
+  "id": 1293785525,
+  "lat": -8.3446315,
+  "lon": 116.0294519,
+  "tags": {
+    "seamark:light:character": "Fl",
+    "seamark:light:colour": "white",
+    "seamark:light:group": "2",
+    "seamark:light:height": "43",
+    "seamark:light:period": "10",
+    "seamark:light:range": "19",
+    "seamark:light:reference": "K 1295",
+    "seamark:light:sequence": "1+(2)+1+(6)",
+    "seamark:name": "Trewangan",
+    "seamark:radar_transponder:category": "racon",
+    "seamark:radar_transponder:group": "T",
+    "seamark:type": "light_major",
+    "source": "US NGA Pub. 112. 2009-11-12."
+  }
+},
+{
+  "type": "node",
+  "id": 1293785526,
+  "lat": -8.3447718,
+  "lon": 116.0517668,
+  "tags": {
+    "fixme": "please double-check if its there.",
+    "seamark:beacon_special_purpose:colour": "yellow",
+    "seamark:light:character": "Fl",
+    "seamark:light:colour": "yellow",
+    "seamark:light:height": "11",
+    "seamark:light:period": "3",
+    "seamark:light:range": "6",
+    "seamark:light:reference": "K 1294.9",
+    "seamark:name": "Pulau Meno.",
+    "seamark:topmark:colour": "yellow",
+    "seamark:topmark:shape": "x-shape",
+    "seamark:type": "beacon_special_purpose",
+    "source": "US NGA Pub. 112. 2009-11-12."
+  }
+},
+{
+  "type": "node",
+  "id": 2380049552,
+  "lat": -8.3565541,
+  "lon": 116.0419207,
+  "tags": {
+    "accommodation": "yes",
+    "amenity": "dive_centre",
+    "name": "Buddha Dive",
+    "sport": "scuba_diving"
+  }
+},
+{
+  "type": "node",
+  "id": 2380049819,
+  "lat": -8.3539010,
+  "lon": 116.0432250,
+  "tags": {
+    "amenity": "dive_centre",
+    "name": "Diversia",
+    "sport": "scuba_diving"
+  }
+},
+{
+  "type": "node",
+  "id": 2380049832,
+  "lat": -8.3556456,
+  "lon": 116.0423765,
+  "tags": {
+    "accommodation": "yes",
+    "amenity": "dive_centre",
+    "bar": "yes",
+    "name": "Dream Divers",
+    "sport": "scuba_diving"
+  }
+},
+{
+  "type": "node",
+  "id": 2380050044,
+  "lat": -8.3499681,
+  "lon": 116.0436071,
+  "tags": {
+    "accommodation": "yes",
+    "amenity": "dive_centre",
+    "name": "Gili Divers",
+    "restaurant": "yes",
+    "sport": "scuba_diving"
+  }
+},
+{
+  "type": "node",
+  "id": 2380050107,
+  "lat": -8.3481208,
+  "lon": 116.0426830,
+  "tags": {
+    "accommodation": "yes",
+    "amenity": "dive_centre",
+    "description": "Brothers Bungalows and Restaurant is attached",
+    "name": "Gili Scuba Diving",
+    "sport": "scuba_diving"
+  }
+},
+{
+  "type": "node",
+  "id": 2380050249,
+  "lat": -8.3392471,
+  "lon": 116.0396139,
+  "tags": {
+    "accommodation": "yes",
+    "amenity": "dive_centre",
+    "description": "Pondo Windy is the attached accomodation facility",
+    "name": "IQ Divers",
+    "sport": "scuba_diving"
+  }
+},
+{
+  "type": "node",
+  "id": 2380050253,
+  "lat": -8.3452962,
+  "lon": 116.0418864,
+  "tags": {
+    "accommodation": "no",
+    "amenity": "dive_centre",
+    "description": "IQ Divers Gili Trawangan, Accomodation in Coral 2 Bungalows",
+    "name": "IQ Divers",
+    "sport": "scuba_diving"
+  }
+},
+{
+  "type": "node",
+  "id": 2380050379,
+  "lat": -8.3393817,
+  "lon": 116.0370424,
+  "tags": {
+    "accommodation": "yes",
+    "amenity": "dive_centre",
+    "description": "PADI courses, fun dives snorkeling, accommodation",
+    "email": "lutwaladive@gmail.com",
+    "name": "Lutwala Dive",
+    "phone": "+62818-0544-0818",
+    "sport": "scuba_diving",
+    "website": "http://www.lutwala.com/"
+  }
+},
+{
+  "type": "node",
+  "id": 2380050388,
+  "lat": -8.3471433,
+  "lon": 116.0423383,
+  "tags": {
+    "accommodation": "yes",
+    "amenity": "dive_centre",
+    "name": "Mango Dive",
+    "restaurant": "no",
+    "sport": "scuba_diving"
+  }
+},
+{
+  "type": "node",
+  "id": 2380050395,
+  "lat": -8.3534304,
+  "lon": 116.0433750,
+  "tags": {
+    "accommodation": "yes",
+    "amenity": "dive_centre",
+    "description": "Scuba Diving Center and Resort Accommodation",
+    "name": "Manta Dive Gili Trawangan",
+    "restaurant": "yes",
+    "sport": "scuba_diving",
+    "website": "https://manta-dive.com/"
+  }
+},
+{
+  "type": "node",
+  "id": 2391555887,
+  "lat": -8.3646396,
+  "lon": 116.0797061,
+  "tags": {
+    "man_made": "beacon",
+    "name": "Beacon Gili Air",
+    "seamark:beacon_special_purpose:colour": "yellow",
+    "seamark:light:character": "Fl",
+    "seamark:light:colour": "yellow",
+    "seamark:light:height": "11",
+    "seamark:light:period": "4",
+    "seamark:light:range": "6",
+    "seamark:light:reference": "K 1294.8",
+    "seamark:name": "Pulau Aer.",
+    "seamark:topmark:colour": "yellow",
+    "seamark:topmark:shape": "x-shape",
+    "seamark:type": "beacon_special_purpose",
+    "source": "US NGA Pub. 112. 2009-11-12."
+  }
+},
+{
+  "type": "node",
+  "id": 2395669745,
+  "lat": -8.3528396,
+  "lon": 116.0738278,
+  "tags": {
+    "name": "Air Wall",
+    "note": "source is Diveschool Notice Board - Location might have to be checked with a GPS",
+    "sport": "scuba_diving"
+  }
+},
+{
+  "type": "node",
+  "id": 2395669747,
+  "lat": -8.3568341,
+  "lon": 116.0512706,
+  "tags": {
+    "name": "Bounty",
+    "note": "source is Diveschool Notice Board - Location might have to be checked with a GPS",
+    "sport": "scuba_diving"
+  }
+},
+{
+  "type": "node",
+  "id": 2395669748,
+  "lat": -8.3367441,
+  "lon": 116.0462579,
+  "tags": {
+    "name": "Deep Turbo",
+    "note": "source is Diveschool Notice Board - Location might have to be checked with a GPS",
+    "sport": "scuba_diving"
+  }
+},
+{
+  "type": "node",
+  "id": 2395669749,
+  "lat": -8.3474561,
+  "lon": 116.0886552,
+  "tags": {
+    "name": "Frog Fish Point",
+    "note": "source is Diveschool Notice Board - Location might have to be checked with a GPS",
+    "sport": "scuba_diving"
+  }
+},
+{
+  "type": "node",
+  "id": 2395669750,
+  "lat": -8.3362350,
+  "lon": 116.0383080,
+  "tags": {
+    "name": "Halik",
+    "note": "source is Diveschool Notice Board - Location might have to be checked with a GPS",
+    "scuba_diving:type": "snorkeling",
+    "sport": "scuba_diving",
+    "tourism": "attraction"
+  }
+},
+{
+  "type": "node",
+  "id": 2395669751,
+  "lat": -8.3376840,
+  "lon": 116.0255805,
+  "tags": {
+    "name": "Jack Point",
+    "note": "source is Diveschool Notice Board - Location might have to be checked with a GPS",
+    "sport": "scuba_diving"
+  }
+},
+{
+  "type": "node",
+  "id": 2395669752,
+  "lat": -8.3296167,
+  "lon": 116.0701857,
+  "tags": {
+    "name": "Malang",
+    "note": "source is Diveschool Notice Board - Location might have to be checked with a GPS",
+    "sport": "scuba_diving"
+  }
+},
+{
+  "type": "node",
+  "id": 2395669753,
+  "lat": -8.3633350,
+  "lon": 116.0265987,
+  "tags": {
+    "name": "Manta Point",
+    "note": "source is Diveschool Notice Board - Location might have to be checked with a GPS",
+    "sport": "scuba_diving"
+  }
+},
+{
+  "type": "node",
+  "id": 2395669754,
+  "lat": -8.3588705,
+  "lon": 116.0625884,
+  "tags": {
+    "name": "Meno Corner",
+    "note": "source is Diveschool Notice Board - Location might have to be checked with a GPS",
+    "sport": "scuba_diving"
+  }
+},
+{
+  "type": "node",
+  "id": 2395669755,
+  "lat": -8.3517823,
+  "lon": 116.0500957,
+  "tags": {
+    "name": "Meno Slope",
+    "note": "source is Diveschool Notice Board - Location might have to be checked with a GPS",
+    "sport": "scuba_diving"
+  }
+},
+{
+  "type": "node",
+  "id": 2395669756,
+  "lat": -8.3452031,
+  "lon": 116.0498999,
+  "tags": {
+    "name": "Meno Wall",
+    "note": "source is Diveschool Notice Board - Location might have to be checked with a GPS",
+    "sport": "scuba_diving"
+  }
+},
+{
+  "type": "node",
+  "id": 2395669757,
+  "lat": -8.3510773,
+  "lon": 116.0657213,
+  "tags": {
+    "name": "Mirkos Reef",
+    "note": "source is Diveschool Notice Board - Location might have to be checked with a GPS",
+    "sport": "scuba_diving"
+  }
+},
+{
+  "type": "node",
+  "id": 2395669758,
+  "lat": -8.3395246,
+  "lon": 116.0440257,
+  "tags": {
+    "name": "Shallow Turbo",
+    "note": "source is Diveschool Notice Board - Location might have to be checked with a GPS",
+    "scuba_diving:type": "snorkeling",
+    "sport": "scuba_diving",
+    "tourism": "attraction"
+  }
+},
+{
+  "type": "node",
+  "id": 2395669759,
+  "lat": -8.3425401,
+  "lon": 116.0236615,
+  "tags": {
+    "name": "Shark Point",
+    "note": "source is Diveschool Notice Board - Location might have to be checked with a GPS",
+    "sport": "scuba_diving"
+  }
+},
+{
+  "type": "node",
+  "id": 2395669760,
+  "lat": -8.3347077,
+  "lon": 116.0656430,
+  "tags": {
+    "name": "Simons Reef",
+    "note": "source is Diveschool Notice Board - Location might have to be checked with a GPS",
+    "sport": "scuba_diving"
+  }
+},
+{
+  "type": "node",
+  "id": 2395670512,
+  "lat": -8.3344744,
+  "lon": 116.0982787,
+  "tags": {
+    "name": "Segaluh",
+    "note": "source is Diveschool Notice Board - Location might have to be checked with a GPS",
+    "sport": "scuba_diving"
+  }
+},
+{
+  "type": "node",
+  "id": 2400060177,
+  "lat": -8.3536363,
+  "lon": 116.0614862,
+  "tags": {
+    "amenity": "dive_centre",
+    "name": "Blue Marlin Dive Gili Meno",
+    "operator": "Blue Marlin Dive",
+    "sport": "scuba_diving"
+  }
+},
+{
+  "type": "node",
+  "id": 2400060189,
+  "lat": -8.3568450,
+  "lon": 116.0610750,
+  "tags": {
+    "amenity": "dive_centre",
+    "name": "Gili Meno Divers",
+    "sport": "scuba_diving"
+  }
+},
+{
+  "type": "node",
+  "id": 2400061876,
+  "lat": -8.3465756,
+  "lon": 116.0436158,
+  "tags": {
+    "location": "underwater",
+    "name": "Trawangan Wall",
+    "note": "source is Diveschool Notice Board - Location might have to be checked with a GPS",
+    "scuba_diving:type": "snorkeling",
+    "sport": "scuba_diving",
+    "tourism": "attraction"
+  }
+},
+{
+  "type": "node",
+  "id": 2982192466,
+  "lat": -8.3490270,
+  "lon": 116.0431716,
+  "tags": {
+    "name": "Big Bubble Dive",
+    "shop": "scuba_diving",
+    "sport": "scuba_diving",
+    "website": "https://www.bigbubblediving.com/"
+  }
+},
+{
+  "type": "node",
+  "id": 2991853840,
+  "lat": -8.3557311,
+  "lon": 116.0423230,
+  "tags": {
+    "amenity": "dive_centre",
+    "name": "Dive Central Gili",
+    "note": "Opened in 2014",
+    "sport": "scuba_diving",
+    "website": "https://www.divecentralgili.com/"
+  }
+},
+{
+  "type": "node",
+  "id": 4201455791,
+  "lat": -8.3401179,
+  "lon": 116.0419493,
+  "tags": {
+    "location": "underwater",
+    "name": "Turtle Snorkeling Spot",
+    "opening_hours": "24/7",
+    "scuba_diving:type": "snorkeling",
+    "sport": "scuba_diving",
+    "tourism": "attraction",
+    "website": "www.dare2travel.nl"
+  }
+},
+{
+  "type": "node",
+  "id": 4270913147,
+  "lat": -8.3475991,
+  "lon": 116.0283794,
+  "tags": {
+    "name": "Lombok Dive",
+    "sport": "scuba_diving"
+  }
+},
+{
+  "type": "node",
+  "id": 4338862794,
+  "lat": -8.3544481,
+  "lon": 116.0430679,
+  "tags": {
+    "name": "Diversia - diving italiano",
+    "tourism": "attraction"
+  }
+},
+{
+  "type": "node",
+  "id": 4582484893,
+  "lat": -8.3489306,
+  "lon": 116.0861179,
+  "tags": {
+    "name": "Han's reef - dive site",
+    "natural": "reef",
+    "tourism": "attraction"
+  }
+},
+{
+  "type": "node",
+  "id": 4712899630,
+  "lat": -8.3589977,
+  "lon": 116.0422567,
+  "tags": {
+    "description": "36 pyramids placed shaped Manta Ray",
+    "name": "Vila Ombak Lantern Biorock",
+    "natural": "reef"
+  }
+},
+{
+  "type": "node",
+  "id": 4813305041,
+  "lat": -8.3582873,
+  "lon": 116.0423197,
+  "tags": {
+    "name": "Scally Wags Biorock",
+    "natural": "reef"
+  }
+},
+{
+  "type": "node",
+  "id": 4813305042,
+  "lat": -8.3461172,
+  "lon": 116.0433854,
+  "tags": {
+    "location": "underwater",
+    "name": "Vila Almarick Biorock",
+    "scuba_diving:type": "snorkeling",
+    "sport": "scuba_diving",
+    "tourism": "attraction"
+  }
+},
+{
+  "type": "node",
+  "id": 4813305043,
+  "lat": -8.3479656,
+  "lon": 116.0438526,
+  "tags": {
+    "location": "underwater",
+    "name": "Bale Sampan Biorock",
+    "scuba_diving:type": "snorkeling",
+    "sport": "scuba_diving",
+    "tourism": "attraction"
+  }
+},
+{
+  "type": "node",
+  "id": 4813305044,
+  "lat": -8.3481527,
+  "lon": 116.0439347,
+  "tags": {
+    "location": "underwater",
+    "name": "Samba Vilas Biorock",
+    "scuba_diving:type": "snorkeling",
+    "sport": "scuba_diving",
+    "tourism": "attraction"
+  }
+},
+{
+  "type": "node",
+  "id": 4813305045,
+  "lat": -8.3490364,
+  "lon": 116.0442834,
+  "tags": {
+    "location": "underwater",
+    "name": "Trawangan Dive Biorock",
+    "scuba_diving:type": "snorkeling",
+    "sport": "scuba_diving",
+    "tourism": "attraction"
+  }
+},
+{
+  "type": "node",
+  "id": 4813305046,
+  "lat": -8.3495698,
+  "lon": 116.0444604,
+  "tags": {
+    "location": "underwater",
+    "name": "Gili Divers Biorock",
+    "scuba_diving:type": "snorkeling",
+    "sport": "scuba_diving",
+    "tourism": "attraction"
+  }
+},
+{
+  "type": "node",
+  "id": 4830320790,
+  "lat": -8.3590482,
+  "lon": 116.0421922,
+  "tags": {
+    "name": "Sama Sama Vespa Biorock",
+    "natural": "reef"
+  }
+},
+{
+  "type": "node",
+  "id": 4830320791,
+  "lat": -8.3590057,
+  "lon": 116.0422995,
+  "tags": {
+    "name": "Vila Ombak Tunnel Biorock",
+    "natural": "reef"
+  }
+},
+{
+  "type": "node",
+  "id": 4830320792,
+  "lat": -8.3576552,
+  "lon": 116.0423609,
+  "tags": {
+    "name": "The Beach House Biorock",
+    "natural": "reef"
+  }
+},
+{
+  "type": "node",
+  "id": 4830320793,
+  "lat": -8.3573408,
+  "lon": 116.0424918,
+  "tags": {
+    "name": "Tir Na Nog / Manta Dive Biorock Shallow",
+    "natural": "reef"
+  }
+},
+{
+  "type": "node",
+  "id": 4830320794,
+  "lat": -8.3566805,
+  "lon": 116.0429083,
+  "tags": {
+    "name": "Big Bubble Biorock",
+    "natural": "reef"
+  }
+},
+{
+  "type": "node",
+  "id": 4830320795,
+  "lat": -8.3559778,
+  "lon": 116.0430738,
+  "tags": {
+    "name": "Dive Central Biorock Shallow",
+    "natural": "reef"
+  }
+},
+{
+  "type": "node",
+  "id": 4830320796,
+  "lat": -8.3556265,
+  "lon": 116.0431966,
+  "tags": {
+    "name": "Blue Marlin Dive Biorock Shallow",
+    "natural": "reef"
+  }
+},
+{
+  "type": "node",
+  "id": 4830320797,
+  "lat": -8.3556423,
+  "lon": 116.0433328,
+  "tags": {
+    "name": "Blue Marlin Dive Biorock Deep",
+    "natural": "reef"
+  }
+},
+{
+  "type": "node",
+  "id": 4830320798,
+  "lat": -8.3559514,
+  "lon": 116.0432046,
+  "tags": {
+    "name": "Dive central Biorock Deep",
+    "natural": "reef"
+  }
+},
+{
+  "type": "node",
+  "id": 4830320799,
+  "lat": -8.3566673,
+  "lon": 116.0430150,
+  "tags": {
+    "name": "Big Bubble Biorock Deep",
+    "natural": "reef"
+  }
+},
+{
+  "type": "node",
+  "id": 4830320800,
+  "lat": -8.3573461,
+  "lon": 116.0425532,
+  "tags": {
+    "name": "Tir Na Nog / Manta Dive Biorock Deep",
+    "natural": "reef"
+  }
+},
+{
+  "type": "node",
+  "id": 4840930624,
+  "lat": -8.3550647,
+  "lon": 116.0514834,
+  "tags": {
+    "name": "Reef",
+    "name:de": "Riff",
+    "tourism": "attraction"
+  }
+},
+{
+  "type": "node",
+  "id": 4934705522,
+  "lat": -8.3424560,
+  "lon": 116.0605845,
+  "tags": {
+    "name": "Turtle Heaven Dive Spot",
+    "tourism": "attraction"
+  }
+},
+{
+  "type": "node",
+  "id": 5063526621,
+  "lat": -8.3648303,
+  "lon": 116.0776737,
+  "tags": {
+    "name": "bongas reef- snorkling area",
+    "tourism": "attraction"
+  }
+},
+{
+  "type": "node",
+  "id": 5140847111,
+  "lat": -8.3539106,
+  "lon": 116.0421767,
+  "tags": {
+    "amenity": "dive_centre",
+    "name": "Compass Divers",
+    "sport": "scuba_diving"
+  }
+},
+{
+  "type": "node",
+  "id": 5315497721,
+  "lat": -8.3462772,
+  "lon": 116.0429691,
+  "tags": {
+    "location": "underwater",
+    "name": "Turtle snorkeling spot",
+    "scuba_diving:type": "snorkeling",
+    "sport": "scuba_diving",
+    "tourism": "attraction"
+  }
+},
+{
+  "type": "node",
+  "id": 6721931885,
+  "lat": -8.3547935,
+  "lon": 116.0872219,
+  "tags": {
+    "name": "Turtle Point",
+    "tourism": "attraction"
+  }
+},
+{
+  "type": "node",
+  "id": 6750980990,
+  "lat": -8.3381256,
+  "lon": 116.0377340,
+  "tags": {
+    "location": "underwater",
+    "name": "Snorkeling",
+    "scuba_diving:type": "snorkeling",
+    "sport": "scuba_diving",
+    "tourism": "attraction"
+  }
+},
+{
+  "type": "node",
+  "id": 6750981689,
+  "lat": -8.3427036,
+  "lon": 116.0437832,
+  "tags": {
+    "location": "underwater",
+    "name": "Turtle Point",
+    "name:en": "Turtle point",
+    "scuba_diving:type": "snorkeling",
+    "sport": "scuba_diving",
+    "tourism": "attraction"
+  }
+},
+{
+  "type": "node",
+  "id": 6853638385,
+  "lat": -8.3381965,
+  "lon": 116.0375736,
+  "tags": {
+    "name": "little shark",
+    "name:fr": "petit requin",
+    "scuba_diving:type": "snorkeling",
+    "sport": "scuba_diving",
+    "tourism": "attraction"
+  }
+},
+{
+  "type": "node",
+  "id": 6959322516,
+  "lat": -8.3525000,
+  "lon": 116.0614334,
+  "tags": {
+    "amenity": "dive_centre",
+    "check_date": "2025-09-22",
+    "email": "info@menodiveclub.com",
+    "internet_access": "wlan",
+    "internet_access:fee": "customers",
+    "league": "PADI",
+    "name": "Meno Dive Club",
+    "payment:cash": "yes",
+    "payment:credit_cards": "yes",
+    "payment:debit_cards": "yes",
+    "phone": "+62 878-6407-4156",
+    "scuba_diving:courses": "yes",
+    "sport": "scuba_diving"
+  }
+},
+{
+  "type": "node",
+  "id": 9769685074,
+  "lat": -8.3487203,
+  "lon": 116.0430010,
+  "tags": {
+    "amenity": "dive_centre",
+    "name": "Gili Sanctum",
+    "shop": "scuba_diving",
+    "sport": "scuba_diving"
+  }
+}
+
+  ]
+}

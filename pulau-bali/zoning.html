@@ -1,0 +1,489 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>PULAU — Plat II · Land Zoning (demonstration)</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23f4ecdc'/%3E%3Cpath d='M7 18c3-8 13-11 18-4 2 4-1 8-8 9-5 1-9-1-10-5z' fill='none' stroke='%23765d37' stroke-width='2'/%3E%3C/svg%3E"/>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Antonio:wght@300;400;500;600&family=Fraunces:ital,opsz,wght@0,9..144,200;0,9..144,300;0,9..144,400;0,9..144,500;1,9..144,300;1,9..144,400&family=JetBrains+Mono:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --paper: #f4ecdc; --paper-deep: #ebe1cb; --paper-soft: #faf4e4; --paper-warm: #f0e6d0;
+  --line: #d5c6a5; --line-2: #b8a478;
+  --ink: #2a2420; --ink-dim: #6b5f4f; --ink-faint: #a89578;
+  --jungle: #2a5d4e; --teak: #b8612e; --teak-deep: #965025; --sky: #5d92b1;
+  --serif: 'Fraunces', Georgia, serif; --mono: 'JetBrains Mono', monospace; --display: 'Antonio', sans-serif;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { background: var(--paper); color: var(--ink); font-family: var(--serif); overflow: hidden; height: 100%; }
+body::before {
+  content: ''; position: fixed; inset: 0; pointer-events: none; z-index: 0; opacity: 0.35;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.16 0 0 0 0 0.14 0 0 0 0 0.12 0 0 0 0.04 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+body::after {
+  content: ''; position: fixed; inset: 0; pointer-events: none; z-index: 0;
+  background: radial-gradient(ellipse at center, transparent 42%, rgba(68,54,38,0.07) 82%, rgba(68,54,38,0.13) 100%);
+}
+
+/* ---------- frame ---------- */
+.masthead { position: fixed; top: 26px; left: 36px; z-index: 10; max-width: 300px; }
+.masthead__mark { font-family: var(--mono); font-size: 9px; letter-spacing: 0.35em; color: var(--teak); margin-bottom: 8px; }
+.masthead__name { font-style: italic; font-weight: 200; font-size: 31px; line-height: 1.05; }
+.masthead__name b { font-weight: 500; }
+.masthead__sub { font-style: italic; font-size: 12.5px; color: var(--ink-dim); margin-top: 5px; line-height: 1.45; }
+.backlink {
+  display: inline-block; margin-top: 10px; font-family: var(--mono); font-size: 9px; letter-spacing: 0.22em;
+  text-transform: uppercase; color: var(--teak); text-decoration: none; border-bottom: 1px solid rgba(184,97,46,0.35); padding-bottom: 2px;
+}
+.backlink:hover { border-color: var(--teak); }
+.colophon { position: fixed; top: 28px; right: 38px; z-index: 10; text-align: right; font-family: var(--mono); font-size: 8.5px; letter-spacing: 0.3em; color: var(--ink-faint); line-height: 2; text-transform: uppercase; }
+
+.demo-ribbon {
+  position: fixed; top: 26px; left: 50%; transform: translateX(-50%); z-index: 11;
+  background: rgba(184, 97, 46, 0.09); border: 1px solid rgba(184, 97, 46, 0.4); border-radius: 999px;
+  padding: 7px 18px; font-family: var(--mono); font-size: 8.5px; letter-spacing: 0.22em; text-transform: uppercase; color: var(--teak-deep);
+  backdrop-filter: blur(8px); white-space: nowrap;
+}
+.demo-ribbon b { color: var(--ink); }
+
+.plate { position: fixed; inset: 78px 18px 16px; border: 1px solid rgba(184,164,120,0.5); outline: 1px solid rgba(184,164,120,0.26); outline-offset: 3px; border-radius: 2px; pointer-events: none; z-index: 4; }
+.plate__caption { position: absolute; bottom: 0; left: 50%; transform: translate(-50%, 50%); background: var(--paper); padding: 1px 12px; font-family: var(--mono); font-size: 7.5px; letter-spacing: 0.34em; color: var(--ink-faint); white-space: nowrap; }
+
+/* ---------- stage ---------- */
+.stage { position: fixed; inset: 0; padding: 92px 30px 34px; z-index: 2; }
+svg.sheet { width: 100%; height: 100%; display: block; cursor: grab; user-select: none; touch-action: none; }
+svg.sheet.panning { cursor: grabbing; }
+
+/* zones — muted cadastral palette */
+.parcel { stroke: rgba(58, 48, 38, 0.5); stroke-width: 0.55; vector-effect: non-scaling-stroke; transition: filter 0.15s ease; cursor: pointer; }
+.z-K   { fill: rgba(184, 97, 46, 0.28); }
+.z-TR  { fill: rgba(150, 80, 37, 0.40); }
+.z-PM  { fill: rgba(201, 183, 137, 0.42); }
+.z-P   { fill: rgba(122, 145, 96, 0.26); }
+.z-HL  { fill: url(#hatchHL); }
+.z-SP  { fill: url(#hatchSP); }
+.z-RTH { fill: url(#dotsRTH); }
+.parcel:hover { filter: brightness(1.12) saturate(1.15); stroke: var(--ink); stroke-width: 1.3; }
+.parcel.sel { stroke: var(--teak-deep); stroke-width: 2; filter: brightness(1.1); }
+.sea { fill: rgba(107, 155, 184, 0.16); }
+.coast { fill: none; stroke: #7a6a48; stroke-width: 1.5; vector-effect: non-scaling-stroke; stroke-linecap: round; }
+.coast-glow { fill: none; stroke: rgba(93, 146, 177, 0.4); stroke-width: 5; vector-effect: non-scaling-stroke; stroke-linecap: round; }
+.road { fill: none; stroke: #a75029; stroke-width: 1.1; stroke-dasharray: 7 5; vector-effect: non-scaling-stroke; }
+.road-casing { fill: none; stroke: rgba(250, 244, 228, 0.85); stroke-width: 2.6; vector-effect: non-scaling-stroke; }
+.grid line { stroke: var(--ink-dim); stroke-width: 0.4; vector-effect: non-scaling-stroke; stroke-dasharray: 2 6; opacity: 0.13; }
+.grid text { font-family: var(--mono); font-size: 30px; fill: var(--ink-faint); opacity: 0.6; letter-spacing: 0.1em; }
+
+/* progressive labels */
+.zone-labels text { font-family: var(--display); font-weight: 500; fill: rgba(42, 36, 32, 0.55); text-anchor: middle; paint-order: stroke; stroke: rgba(250, 244, 228, 0.65); stroke-width: 3; pointer-events: none; }
+.parcel-labels text { font-family: var(--mono); fill: rgba(42, 36, 32, 0.75); text-anchor: middle; paint-order: stroke; stroke: rgba(250, 244, 228, 0.8); stroke-width: 2.4; pointer-events: none; }
+.parcel-labels .are { fill: var(--ink-faint); }
+svg[data-zl="far"] .parcel-labels, svg[data-zl="far"] .zone-labels { display: none; }
+svg[data-zl="mid"] .parcel-labels { display: none; }
+svg[data-zl="near"] .zone-labels { display: none; }
+.parcel-labels .are { font-size: 0.78em; }
+
+/* ---------- legend ---------- */
+.legend {
+  position: fixed; left: 34px; bottom: 46px; z-index: 10; width: 240px;
+  background: rgba(250, 244, 228, 0.9); border: 1px solid var(--line-2); border-radius: 10px;
+  padding: 13px 15px 11px; backdrop-filter: blur(12px); box-shadow: 0 18px 40px rgba(42, 36, 32, 0.14);
+}
+.legend__title { font-family: var(--mono); font-size: 8px; letter-spacing: 0.3em; text-transform: uppercase; color: var(--teak); margin-bottom: 8px; }
+.lrow { display: flex; align-items: center; gap: 8px; padding: 3px 2px; border-radius: 5px; cursor: pointer; transition: background 0.15s ease; }
+.lrow:hover { background: rgba(184, 97, 46, 0.07); }
+.lrow input { accent-color: var(--teak); width: 11px; height: 11px; }
+.lrow svg { width: 16px; height: 12px; border: 0.5px solid rgba(58,48,38,0.4); border-radius: 2px; flex: none; }
+.lrow .code { font-family: var(--mono); font-size: 9px; font-weight: 500; width: 26px; color: var(--ink); }
+.lrow .nm { font-family: var(--serif); font-style: italic; font-size: 11px; color: var(--ink-dim); flex: 1; }
+.lrow .ct { font-family: var(--mono); font-size: 8px; color: var(--ink-faint); }
+.legend__note { font-family: var(--serif); font-style: italic; font-size: 10px; color: var(--ink-faint); border-top: 1px solid var(--line); margin-top: 8px; padding-top: 7px; line-height: 1.45; }
+
+/* ---------- dossier ---------- */
+.dossier {
+  position: fixed; right: 34px; top: 108px; z-index: 12; width: 300px;
+  background: var(--paper-soft); border: 1px solid var(--line-2); border-radius: 12px;
+  padding: 18px 20px 16px; box-shadow: 0 30px 70px rgba(42, 36, 32, 0.3);
+  opacity: 0; transform: translateX(14px); pointer-events: none; transition: all 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.dossier.on { opacity: 1; transform: none; pointer-events: auto; }
+.dossier__close { position: absolute; top: 10px; right: 12px; border: none; background: none; cursor: pointer; font-family: var(--mono); font-size: 9px; letter-spacing: 0.15em; color: var(--teak); }
+.dossier__id { font-family: var(--mono); font-size: 9px; letter-spacing: 0.25em; color: var(--ink-faint); }
+.dossier__zone { display: flex; align-items: center; gap: 9px; margin: 7px 0 2px; }
+.dossier__sw { width: 14px; height: 14px; border-radius: 3px; border: 0.5px solid rgba(58,48,38,0.45); }
+.dossier__name { font-family: var(--serif); font-weight: 500; font-size: 19px; }
+.dossier__local { font-style: italic; font-size: 11.5px; color: var(--ink-dim); margin-bottom: 10px; }
+.dossier__verdict { border-radius: 8px; padding: 9px 12px; font-size: 12.5px; line-height: 1.45; margin-bottom: 10px; }
+.dossier__verdict.v-yes { background: rgba(42, 93, 78, 0.1); border: 1px solid rgba(42, 93, 78, 0.35); }
+.dossier__verdict.v-no { background: rgba(150, 80, 37, 0.09); border: 1px solid rgba(150, 80, 37, 0.4); }
+.dossier__verdict.v-cond { background: rgba(201, 183, 137, 0.18); border: 1px solid rgba(184, 164, 120, 0.6); }
+.dstats { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 6px; margin-bottom: 10px; }
+.dstat { background: rgba(240, 230, 208, 0.6); border: 1px solid var(--line); border-radius: 7px; padding: 7px 6px 6px; text-align: center; }
+.dstat b { display: block; font-family: var(--mono); font-size: 12px; font-weight: 500; color: var(--ink); }
+.dstat span { font-family: var(--mono); font-size: 6.6px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--ink-faint); }
+.dossier__note { font-size: 12px; line-height: 1.55; color: var(--ink-dim); margin-bottom: 9px; }
+.dossier__pit { font-size: 11.5px; line-height: 1.5; color: var(--teak-deep); border-top: 1px dashed var(--line-2); padding-top: 8px; }
+.dossier__pit b { font-family: var(--mono); font-size: 7.5px; letter-spacing: 0.2em; text-transform: uppercase; display: block; margin-bottom: 3px; }
+
+/* ---------- status bar & controls ---------- */
+.status {
+  position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%); z-index: 10;
+  display: flex; align-items: center; gap: 18px;
+  background: rgba(250, 244, 228, 0.9); border: 1px solid var(--line-2); border-radius: 999px;
+  padding: 7px 18px; backdrop-filter: blur(10px); box-shadow: 0 10px 26px rgba(42, 36, 32, 0.12);
+  font-family: var(--mono); font-size: 9px; letter-spacing: 0.12em; color: var(--ink-dim); white-space: nowrap;
+}
+.status .zl { color: var(--teak); }
+.scalebar { display: inline-flex; flex-direction: column; gap: 2px; }
+.scalebar .bar { height: 3px; background: var(--ink-dim); border-radius: 2px; position: relative; }
+.scalebar .bar::before, .scalebar .bar::after { content: ''; position: absolute; top: -2px; bottom: -2px; width: 1px; background: var(--ink-dim); }
+.scalebar .bar::after { right: 0; }
+.scalebar .lab { font-size: 7.5px; text-align: center; color: var(--ink-faint); }
+.zoomctl { position: fixed; right: 34px; bottom: 46px; z-index: 10; display: flex; flex-direction: column; gap: 6px; }
+.zbtn {
+  width: 34px; height: 34px; border-radius: 9px; border: 1px solid var(--line-2);
+  background: rgba(250, 244, 228, 0.92); cursor: pointer; font-family: var(--mono); font-size: 14px; color: var(--ink-dim);
+  transition: all 0.15s ease; box-shadow: 0 8px 18px rgba(42, 36, 32, 0.1);
+}
+.zbtn:hover { color: var(--teak); border-color: var(--teak); transform: translateY(-1px); }
+.zbtn:active { transform: scale(0.92); }
+.hoverchip {
+  position: fixed; z-index: 20; pointer-events: none;
+  background: rgba(250, 244, 228, 0.95); border: 1px solid var(--line-2); border-radius: 7px;
+  padding: 6px 10px; font-family: var(--mono); font-size: 9px; letter-spacing: 0.08em; color: var(--ink-dim);
+  box-shadow: 0 10px 24px rgba(42, 36, 32, 0.18); opacity: 0; transform: translateY(4px); transition: opacity 0.12s, transform 0.12s;
+  white-space: nowrap;
+}
+.hoverchip.on { opacity: 1; transform: none; }
+.hoverchip b { color: var(--ink); font-size: 10px; }
+
+.north { position: fixed; right: 44px; top: 104px; z-index: 9; width: 34px; opacity: 0.8; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .masthead, .legend, .status, .zoomctl, .colophon, .demo-ribbon, .north { animation: riseIn 0.9s cubic-bezier(0.22,1,0.36,1) both; }
+  .legend { animation-delay: 0.25s; } .status { animation-delay: 0.4s; } .zoomctl { animation-delay: 0.45s; }
+  .colophon { animation-delay: 0.2s; } .demo-ribbon { animation-delay: 0.55s; } .north { animation-delay: 0.5s; }
+  svg.sheet { animation: sheetIn 1.2s cubic-bezier(0.22,1,0.36,1) 0.1s both; }
+  @keyframes riseIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+  @keyframes sheetIn { from { opacity: 0; transform: scale(0.988); } to { opacity: 1; } }
+}
+@media (max-width: 900px) {
+  .legend { width: 200px; left: 14px; bottom: 40px; } .dossier { right: 12px; width: 270px; }
+  .masthead { left: 20px; } .colophon { display: none; } .demo-ribbon { top: unset; bottom: 90px; font-size: 7px; }
+  .stage { padding: 80px 12px 30px; }
+}
+</style>
+</head>
+<body>
+
+<div class="masthead">
+  <div class="masthead__mark">◆ A FIELD GUIDE · PLAT II</div>
+  <div class="masthead__name">Pulau — <b>Zoning</b></div>
+  <div class="masthead__sub">The Bukit cliff strip, parcel by parcel.<br/>Wheel to dive — borders stay hairline.</div>
+  <a class="backlink" href="index.html">← Plat I · The Island</a>
+</div>
+<div class="colophon">Kuta Selatan<br/>1 : cadastral<br/>· · ·<br/>MMXXVI</div>
+<div class="demo-ribbon"><b>Demonstration geometry</b> · drawn to prove the style · not legal zoning · official: RDTR Kab. Badung 2023</div>
+<div class="plate"><span class="plate__caption">PL. II · PULAU BALI · POLA RUANG · DEMONSTRATION</span></div>
+
+<main class="stage"><svg class="sheet" id="sheet" xmlns="http://www.w3.org/2000/svg" data-zl="far"></svg></main>
+
+<svg class="north" viewBox="0 0 40 52"><path d="M20 4 L26 34 L20 28 L14 34 Z" fill="none" stroke="#6b5f4f" stroke-width="1.4"/><path d="M20 4 L26 34 L20 28 Z" fill="#6b5f4f" opacity="0.55"/><text x="20" y="48" text-anchor="middle" font-family="JetBrains Mono" font-size="11" fill="#6b5f4f">N</text></svg>
+
+<div class="legend" id="legend">
+  <div class="legend__title">Pola Ruang — Zones</div>
+  <div id="legendRows"></div>
+  <div class="legend__note">Hover a row to isolate the zone; untick to hide. Zoom past ×12 for parcel numbers &amp; areas.</div>
+</div>
+
+<aside class="dossier" id="dossier"></aside>
+<div class="hoverchip" id="hoverchip"></div>
+
+<div class="status">
+  <span id="cursorPos">—</span>
+  <span class="zl" id="zoomReadout">×1.0</span>
+  <span class="scalebar"><span class="bar" id="scaleBar" style="width:120px"></span><span class="lab" id="scaleLab">500 m</span></span>
+  <span style="opacity:.6">screening only</span>
+</div>
+
+<div class="zoomctl">
+  <button class="zbtn" id="zin">+</button>
+  <button class="zbtn" id="zout">−</button>
+  <button class="zbtn" id="zreset" style="font-size:10px">⌂</button>
+</div>
+
+<script>
+const DATA = {"meta":{"lat0":-8.8095,"lon0":115.1005,"title":"BUKIT PENINSULA \u2014 BINGIN\u2013ULUWATU CLIFF STRIP"},"sea":[[-1887.3,586.5],[-1837.5,556.3],[-1786.5,528.8],[-1734.1,503.9],[-1680.5,481.2],[-1626.2,459.9],[-1571.9,438.7],[-1518.3,416.2],[-1465.9,391.1],[-1415.4,362.5],[-1367.0,329.9],[-1320.6,293.2],[-1276.0,253.1],[-1232.6,210.8],[-1189.5,167.7],[-1145.9,125.7],[-1100.9,86.4],[-1053.8,51.3],[-1004.0,21.3],[-951.3,-3.2],[-896.0,-22.3],[-838.3,-37.1],[-779.2,-48.9],[-719.4,-59.6],[-660.2,-71.2],[-602.3,-85.6],[-546.7,-104.3],[-493.9,-128.4],[-444.1,-158.3],[-397.1,-193.9],[-352.7,-234.3],[-310.1,-278.3],[-268.5,-324.2],[-227.1,-370.5],[-185.1,-415.5],[-141.8,-458.2],[-97.0,-497.8],[-50.5,-534.3],[-2.7,-568.1],[46.0,-600.1],[95.1,-631.6],[143.8,-663.8],[191.4,-697.9],[237.6,-734.9],[282.1,-775.1],[325.0,-818.5],[366.8,-864.2],[407.9,-910.9],[449.4,-957.1],[492.1,-1000.8],[537.0,-1040.4],[584.8,-1074.3],[636.0,-1101.4],[691.0,-1121.4],[749.5,-1134.5],[811.0,-1141.7],[874.8,-1144.4],[940.0,-1144.5],[1005.5,-1144.1],[1070.3,-1144.9],[1133.6,-1148.7],[1194.8,-1156.7],[1253.5,-1169.3],[1309.9,-1186.5],[1364.3,-1207.5],[1602.4,-745.3],[1548.0,-724.2],[1491.6,-707.0],[1432.9,-694.4],[1371.7,-686.5],[1308.5,-682.7],[1243.7,-681.8],[1178.2,-682.3],[1113.0,-682.2],[1049.1,-679.4],[987.6,-672.2],[929.1,-659.1],[874.2,-639.1],[822.9,-612.0],[775.1,-578.1],[730.2,-538.6],[687.5,-494.8],[646.1,-448.6],[604.9,-401.9],[563.2,-356.2],[520.3,-312.9],[475.8,-272.6],[429.6,-235.6],[381.9,-201.5],[333.2,-169.3],[284.2,-137.9],[235.4,-105.9],[187.6,-72.1],[141.2,-35.6],[96.3,4.1],[53.1,46.8],[11.0,91.8],[-30.4,138.1],[-72.0,184.0],[-114.6,228.0],[-159.0,268.4],[-205.9,304.0],[-255.7,333.9],[-308.6,358.0],[-364.2,376.7],[-422.0,391.0],[-481.3,402.6],[-541.0,413.4],[-600.2,425.2],[-657.8,440.0],[-713.2,459.1],[-765.9,483.5],[-815.7,513.5],[-862.8,548.7],[-907.8,588.0],[-951.4,630.0],[-994.5,673.0],[-1037.9,715.4],[-1082.5,755.5],[-1128.9,792.1],[-1177.3,824.8],[-1227.8,853.4],[-1280.1,878.5],[-1333.8,901.0],[-1388.1,922.2],[-1442.4,943.5],[-1495.9,966.1],[-1548.4,991.0],[-1599.4,1018.6],[-1649.1,1048.7]],"coast":[[-1649.1,1048.7],[-1599.4,1018.6],[-1548.4,991.0],[-1495.9,966.1],[-1442.4,943.5],[-1388.1,922.2],[-1333.8,901.0],[-1280.1,878.5],[-1227.8,853.4],[-1177.3,824.8],[-1128.9,792.1],[-1082.5,755.5],[-1037.9,715.4],[-994.5,673.0],[-951.4,630.0],[-907.8,588.0],[-862.8,548.7],[-815.7,513.5],[-765.9,483.5],[-713.2,459.1],[-657.8,440.0],[-600.2,425.2],[-541.0,413.4],[-481.3,402.6],[-422.0,391.0],[-364.2,376.7],[-308.6,358.0],[-255.7,333.9],[-205.9,304.0],[-159.0,268.4],[-114.6,228.0],[-72.0,184.0],[-30.4,138.1],[11.0,91.8],[53.1,46.8],[96.3,4.1],[141.2,-35.6],[187.6,-72.1],[235.4,-105.9],[284.2,-137.9],[333.2,-169.3],[381.9,-201.5],[429.6,-235.6],[475.8,-272.6],[520.3,-312.9],[563.2,-356.2],[604.9,-401.9],[646.1,-448.6],[687.5,-494.8],[730.2,-538.6],[775.1,-578.1],[822.9,-612.0],[874.2,-639.1],[929.1,-659.1],[987.6,-672.2],[1049.1,-679.4],[1113.0,-682.2],[1178.2,-682.3],[1243.7,-681.8],[1308.5,-682.7],[1371.7,-686.5],[1432.9,-694.4],[1491.6,-707.0],[1548.0,-724.2],[1602.4,-745.3]],"roads":[[[-1475.1,1386.5],[-1425.4,1356.4],[-1374.3,1328.9],[-1321.9,1304.0],[-1268.3,1281.3],[-1214.1,1260.0],[-1159.8,1238.8],[-1106.1,1216.3],[-1053.8,1191.2],[-1003.3,1162.6],[-954.8,1130.0],[-908.5,1093.3],[-863.9,1053.2],[-820.5,1010.9],[-777.4,967.8],[-733.8,925.8],[-688.8,886.5],[-641.6,851.3],[-591.8,821.4],[-539.2,796.9],[-483.8,777.8],[-426.1,763.0],[-367.0,751.2],[-307.3,740.4],[-248.0,728.8],[-190.2,714.5],[-134.6,695.8],[-81.7,671.7],[-31.9,641.8],[15.0,606.2],[59.5,565.8],[102.0,521.8],[143.6,475.9],[185.1,429.6],[227.1,384.6],[270.4,341.9],[315.2,302.3],[361.6,265.8],[409.5,231.9],[458.2,199.9],[507.3,168.5],[555.9,136.3],[603.6,102.2],[649.8,65.2],[694.3,24.9],[737.2,-18.4],[778.9,-64.1],[820.1,-110.8],[861.5,-157.0],[904.3,-200.7],[949.1,-240.3],[996.9,-274.2],[1048.2,-301.3],[1103.1,-321.3],[1161.6,-334.4],[1223.2,-341.6],[1287.0,-344.3],[1352.2,-344.5],[1417.7,-344.0],[1482.5,-344.8],[1545.8,-348.7],[1606.9,-356.6],[1665.7,-369.2],[1722.1,-386.4],[1776.5,-407.5]],[[-1319.4,1688.8],[-1269.7,1658.7],[-1218.6,1631.1],[-1166.2,1606.2],[-1112.6,1583.6],[-1058.4,1562.2],[-1004.1,1541.0],[-950.4,1518.5],[-898.1,1493.5],[-847.5,1464.9],[-799.1,1432.2],[-752.8,1395.5],[-708.2,1355.4],[-664.7,1313.1],[-621.7,1270.1],[-578.1,1228.0],[-533.1,1188.7],[-485.9,1153.6],[-436.1,1123.6],[-383.5,1099.2],[-328.1,1080.0],[-270.4,1065.3],[-211.3,1053.4],[-151.6,1042.7],[-92.3,1031.1],[-34.5,1016.7],[21.1,998.0],[74.0,974.0],[123.8,944.0],[170.7,908.4],[215.2,868.0],[257.8,824.1],[299.3,778.1],[340.8,731.9],[382.8,686.8],[426.1,644.1],[470.9,604.5],[517.3,568.0],[565.2,534.2],[613.9,502.2],[663.0,470.7],[711.6,438.6],[759.3,404.4],[805.5,367.4],[850.0,327.2],[892.9,283.9],[934.6,238.2],[975.8,191.4],[1017.3,145.3],[1060.0,101.5],[1104.8,61.9],[1152.6,28.1],[1203.9,0.9],[1258.8,-19.1],[1317.3,-32.2],[1378.9,-39.4],[1442.7,-42.1],[1507.9,-42.2],[1573.4,-41.7],[1638.2,-42.6],[1701.5,-46.4],[1762.6,-54.4],[1821.4,-67.0],[1877.8,-84.1],[1932.2,-105.2]]],"crossroads":[[[-977.9,730.5],[-508.5,1641.7]],[[-5.2,187.0],[464.2,1098.2]],[[826.7,-549.0],[1296.1,362.2]]],"parcels":[{"id":"K-001","z":"K","a":114.4,"pts":[[-1605.6,1133.2],[-1568.4,1110.4],[-1530.5,1088.9],[-1470.3,1205.7],[-1508.2,1227.2],[-1545.5,1250.0]]},{"id":"K-002","z":"K","a":161.9,"pts":[[-1530.5,1088.9],[-1473.9,1060.4],[-1415.7,1034.8],[-1357.2,1148.3],[-1415.4,1173.9],[-1472.0,1202.4]]},{"id":"K-003","z":"K","a":138.9,"pts":[[-1415.7,1034.8],[-1356.5,1011.3],[-1297.2,988.2],[-1247.0,1085.6],[-1306.3,1108.7],[-1365.5,1132.3]]},{"id":"K-004","z":"K","a":153.4,"pts":[[-1297.2,988.2],[-1241.9,965.2],[-1187.9,939.7],[-1129.1,1054.0],[-1183.0,1079.5],[-1238.3,1102.4]]},{"id":"K-005","z":"K","a":131.4,"pts":[[-1187.9,939.7],[-1134.2,909.5],[-1082.8,874.7],[-1034.0,969.5],[-1085.4,1004.3],[-1139.1,1034.5]]},{"id":"K-006","z":"K","a":121.6,"pts":[[-1082.8,874.7],[-1037.9,839.0],[-994.6,800.1],[-945.2,896.1],[-988.5,935.0],[-1033.4,970.8]]},{"id":"TR-001","z":"TR","a":76.6,"pts":[[-994.6,800.1],[-969.9,776.2],[-945.4,751.9],[-892.1,855.4],[-916.6,879.7],[-941.3,903.6]]},{"id":"TR-002","z":"TR","a":79.2,"pts":[[-945.4,751.9],[-923.1,729.6],[-900.7,707.4],[-840.4,824.4],[-862.8,846.7],[-885.1,869.0]]},{"id":"K-007","z":"K","a":111.8,"pts":[[-900.7,707.4],[-866.9,674.8],[-832.2,643.9],[-775.3,754.4],[-810.0,785.3],[-843.8,817.8]]},{"id":"K-008","z":"K","a":77.4,"pts":[[-832.2,643.9],[-808.8,624.7],[-784.7,606.7],[-724.9,722.8],[-749.0,740.8],[-772.4,759.9]]},{"id":"PM-001","z":"PM","a":69.3,"pts":[[-784.7,606.7],[-759.1,589.4],[-732.7,573.6],[-680.9,674.0],[-707.4,689.8],[-733.0,707.0]]},{"id":"K-009","z":"K","a":151.0,"pts":[[-732.7,573.6],[-680.8,548.2],[-626.2,528.1],[-566.3,644.3],[-620.9,664.4],[-672.8,689.8]]},{"id":"K-010","z":"K","a":86.2,"pts":[[-626.2,528.1],[-587.3,517.0],[-547.5,507.7],[-497.7,604.4],[-537.5,613.7],[-576.4,624.7]]},{"id":"K-011","z":"K","a":138.0,"pts":[[-547.5,507.7],[-493.5,497.1],[-439.1,487.3],[-379.3,603.4],[-433.7,613.2],[-487.7,623.7]]},{"id":"K-012","z":"K","a":118.5,"pts":[[-439.1,487.3],[-391.3,478.2],[-344.2,467.5],[-286.2,580.2],[-333.2,590.9],[-381.1,600.1]]},{"id":"PM-002","z":"PM","a":112.5,"pts":[[-344.2,467.5],[-301.4,455.3],[-260.0,440.4],[-200.9,555.0],[-242.4,569.9],[-285.2,582.1]]},{"id":"K-013","z":"K","a":108.2,"pts":[[-260.0,440.4],[-220.1,422.4],[-181.8,401.0],[-125.2,510.9],[-163.5,532.2],[-203.4,550.3]]},{"id":"K-014","z":"K","a":134.1,"pts":[[-181.8,401.0],[-130.9,365.4],[-83.0,323.9],[-33.1,420.8],[-81.0,462.2],[-131.9,497.8]]},{"id":"PM-003","z":"PM","a":102.8,"pts":[[-83.0,323.9],[-50.5,291.7],[-18.8,257.9],[35.1,362.7],[3.4,396.4],[-29.1,428.6]]},{"id":"TR-003","z":"TR","a":83.7,"pts":[[-18.8,257.9],[7.3,229.1],[33.2,200.0],[85.9,302.3],[59.9,331.4],[33.9,360.2]]},{"id":"K-015","z":"K","a":130.9,"pts":[[33.2,200.0],[74.3,154.8],[116.2,111.3],[168.6,213.0],[126.7,256.5],[85.6,301.7]]},{"id":"K-016","z":"K","a":136.5,"pts":[[116.2,111.3],[158.3,71.6],[202.0,34.8],[258.1,143.7],[214.5,180.6],[172.3,220.3]]},{"id":"K-017","z":"K","a":105.5,"pts":[[202.0,34.8],[241.1,5.0],[281.1,-22.9],[331.1,74.0],[291.0,102.0],[251.9,131.7]]},{"id":"K-018","z":"K","a":95.9,"pts":[[281.1,-22.9],[311.6,-43.0],[342.2,-62.8],[402.7,54.7],[372.1,74.4],[341.6,94.5]]},{"id":"K-019","z":"K","a":151.5,"pts":[[342.2,-62.8],[391.9,-94.7],[440.9,-127.8],[499.9,-13.1],[450.9,20.0],[401.3,51.9]]},{"id":"K-020","z":"K","a":112.8,"pts":[[440.9,-127.8],[476.2,-153.6],[510.7,-181.0],[570.5,-65.0],[535.9,-37.6],[500.6,-11.8]]},{"id":"K-021","z":"K","a":123.5,"pts":[[510.7,-181.0],[549.9,-215.3],[587.7,-252.1],[643.7,-143.4],[605.9,-106.6],[566.7,-72.3]]},{"id":"K-022","z":"K","a":131.5,"pts":[[587.7,-252.1],[624.6,-291.0],[660.8,-331.4],[720.2,-216.0],[684.1,-175.6],[647.2,-136.7]]},{"id":"K-023","z":"K","a":152.5,"pts":[[660.8,-331.4],[701.1,-377.3],[742.1,-422.1],[803.4,-303.1],[762.5,-258.2],[722.1,-212.3]]},{"id":"K-024","z":"K","a":109.4,"pts":[[742.1,-422.1],[777.1,-457.3],[813.5,-489.6],[866.6,-386.5],[830.2,-354.2],[795.2,-319.1]]},{"id":"TR-004","z":"TR","a":136.4,"pts":[[813.5,-489.6],[855.7,-520.7],[900.5,-546.6],[960.9,-429.3],[916.1,-403.4],[874.0,-372.3]]},{"id":"K-025","z":"K","a":144.1,"pts":[[900.5,-546.6],[955.1,-569.2],[1013.3,-584.6],[1069.4,-475.8],[1011.1,-460.4],[956.5,-437.8]]},{"id":"K-026","z":"K","a":110.8,"pts":[[1013.3,-584.6],[1057.4,-591.6],[1103.0,-595.7],[1162.8,-479.5],[1117.3,-475.4],[1073.2,-468.4]]},{"id":"K-027","z":"K","a":111.6,"pts":[[1103.0,-595.7],[1148.9,-597.6],[1195.6,-598.0],[1256.9,-479.0],[1210.2,-478.6],[1164.3,-476.8]]},{"id":"K-028","z":"K","a":88.3,"pts":[[1195.6,-598.0],[1242.1,-597.6],[1288.6,-597.3],[1337.7,-502.0],[1291.3,-502.3],[1244.8,-502.6]]},{"id":"K-029","z":"K","a":116.7,"pts":[[1288.6,-597.3],[1339.1,-597.8],[1388.7,-600.0],[1448.0,-484.9],[1398.3,-482.8],[1347.9,-482.3]]},{"id":"K-030","z":"K","a":129.5,"pts":[[1388.7,-600.0],[1451.7,-606.2],[1512.3,-617.0],[1562.6,-519.2],[1502.1,-508.4],[1439.1,-502.1]]},{"id":"K-031","z":"K","a":87.7,"pts":[[1512.3,-617.0],[1549.8,-626.6],[1586.4,-638.0],[1639.5,-534.7],[1603.0,-523.3],[1565.4,-513.8]]},{"id":"K-032","z":"K","a":68.0,"pts":[[1586.4,-638.0],[1616.4,-648.9],[1645.9,-660.8],[1695.1,-565.5],[1665.5,-553.5],[1635.5,-542.6]]},{"id":"PM-004","z":"PM","a":198.5,"pts":[[-1551.7,1237.9],[-1500.8,1207.1],[-1448.5,1179.0],[-1371.9,1327.6],[-1424.2,1355.7],[-1475.1,1386.5]]},{"id":"K-033","z":"K","a":246.5,"pts":[[-1452.0,1172.2],[-1388.1,1142.4],[-1322.6,1115.6],[-1242.5,1271.1],[-1308.0,1297.9],[-1371.9,1327.6]]},{"id":"PM-005","z":"PM","a":196.5,"pts":[[-1318.2,1124.1],[-1262.5,1102.5],[-1207.1,1080.2],[-1131.4,1227.2],[-1186.8,1249.4],[-1242.5,1271.1]]},{"id":"K-034","z":"K","a":183.9,"pts":[[-1211.2,1072.4],[-1162.8,1051.0],[-1115.7,1027.0],[-1036.0,1181.7],[-1083.1,1205.7],[-1131.4,1227.2]]},{"id":"K-035","z":"K","a":165.7,"pts":[[-1108.8,1040.3],[-1064.0,1013.6],[-1020.9,983.5],[-948.0,1124.9],[-991.2,1155.0],[-1036.0,1181.7]]},{"id":"K-036","z":"K","a":184.0,"pts":[[-1020.5,984.2],[-974.3,946.9],[-929.8,906.3],[-857.4,1047.0],[-901.8,1087.6],[-948.0,1124.9]]},{"id":"K-037","z":"K","a":229.4,"pts":[[-933.6,898.9],[-882.3,848.3],[-831.0,797.5],[-754.7,945.6],[-806.0,996.4],[-857.4,1047.0]]},{"id":"PM-006","z":"PM","a":182.9,"pts":[[-830.9,797.7],[-789.1,758.9],[-745.6,723.3],[-669.4,871.2],[-712.9,906.9],[-754.7,945.6]]},{"id":"PM-007","z":"PM","a":190.5,"pts":[[-746.8,720.9],[-700.1,688.7],[-650.7,661.6],[-573.2,811.9],[-622.6,839.0],[-669.4,871.2]]},{"id":"K-038","z":"K","a":223.3,"pts":[[-649.4,664.1],[-587.0,638.5],[-521.3,619.6],[-445.1,767.4],[-510.9,786.4],[-573.2,811.9]]},{"id":"PM-008","z":"PM","a":241.0,"pts":[[-519.7,622.6],[-444.6,606.9],[-368.4,593.2],[-293.8,738.0],[-370.0,751.7],[-445.1,767.4]]},{"id":"K-039","z":"K","a":133.8,"pts":[[-365.8,598.2],[-322.4,589.6],[-279.7,579.5],[-207.7,719.3],[-250.4,729.3],[-293.8,738.0]]},{"id":"K-040","z":"K","a":221.3,"pts":[[-285.2,568.7],[-221.9,549.0],[-162.0,522.6],[-84.4,673.1],[-144.3,699.5],[-207.7,719.3]]},{"id":"K-041","z":"K","a":238.7,"pts":[[-157.7,530.9],[-93.9,491.7],[-34.8,443.5],[38.4,585.7],[-20.7,633.9],[-84.4,673.1]]},{"id":"K-042","z":"K","a":142.1,"pts":[[-39.6,434.3],[-8.2,404.1],[22.3,372.3],[100.3,523.7],[69.8,555.5],[38.4,585.7]]},{"id":"PM-009","z":"PM","a":197.1,"pts":[[20.9,369.6],[61.7,324.6],[102.2,279.2],[181.7,433.4],[141.1,478.7],[100.3,523.7]]},{"id":"K-043","z":"K","a":223.2,"pts":[[103.2,281.2],[150.4,230.5],[199.2,182.9],[277.6,335.1],[228.9,382.7],[181.7,433.4]]},{"id":"K-044","z":"K","a":201.3,"pts":[[205.6,195.3],[255.4,152.3],[307.2,113.1],[379.2,252.9],[327.5,292.2],[277.6,335.1]]},{"id":"PM-010","z":"PM","a":252.9,"pts":[[299.5,98.1],[360.0,57.0],[421.3,17.6],[501.1,172.5],[439.7,211.9],[379.2,252.9]]},{"id":"PM-011","z":"PM","a":153.9,"pts":[[429.1,32.9],[470.4,5.9],[511.0,-22.3],[582.9,117.4],[542.3,145.5],[501.1,172.5]]},{"id":"K-045","z":"K","a":221.5,"pts":[[510.5,-23.3],[566.9,-66.7],[620.9,-114.8],[693.3,25.9],[639.3,73.9],[582.9,117.4]]},{"id":"K-046","z":"K","a":160.7,"pts":[[617.9,-120.6],[654.0,-156.8],[689.3,-194.8],[764.8,-48.3],[729.5,-10.3],[693.3,25.9]]},{"id":"PM-012","z":"PM","a":148.7,"pts":[[685.1,-202.9],[715.6,-237.2],[745.9,-271.7],[825.5,-117.0],[795.2,-82.5],[764.8,-48.3]]},{"id":"K-047","z":"K","a":194.7,"pts":[[751.2,-261.4],[794.1,-308.9],[838.6,-353.4],[913.0,-209.0],[868.5,-164.5],[825.5,-117.0]]},{"id":"RTH-001","z":"RTH","a":203.6,"pts":[[834.7,-361.0],[881.3,-400.5],[931.2,-433.7],[1009.5,-281.7],[959.6,-248.5],[913.0,-209.0]]},{"id":"K-048","z":"K","a":222.1,"pts":[[935.0,-426.3],[996.8,-455.4],[1063.7,-474.6],[1138.2,-330.0],[1071.3,-310.8],[1009.5,-281.7]]},{"id":"PM-013","z":"PM","a":244.4,"pts":[[1059.3,-483.1],[1133.6,-493.8],[1211.6,-497.5],[1290.4,-344.4],[1212.5,-340.8],[1138.2,-330.0]]},{"id":"K-049","z":"K","a":255.8,"pts":[[1212.3,-496.0],[1296.8,-495.9],[1381.1,-495.9],[1459.2,-344.3],[1374.9,-344.3],[1290.4,-344.4]]},{"id":"PM-014","z":"PM","a":233.7,"pts":[[1387.3,-484.0],[1468.8,-488.0],[1547.0,-498.5],[1619.0,-358.8],[1540.8,-348.2],[1459.2,-344.3]]},{"id":"K-050","z":"K","a":256.0,"pts":[[1546.8,-499.1],[1627.6,-519.3],[1704.2,-547.7],[1776.5,-407.5],[1699.9,-379.0],[1619.0,-358.8]]},{"id":"PM-015","z":"PM","a":681.2,"pts":[[-1475.1,1386.5],[-1388.4,1336.1],[-1297.7,1293.4],[-1142.0,1595.7],[-1232.7,1638.4],[-1319.4,1688.8]]},{"id":"PM-016","z":"PM","a":797.2,"pts":[[-1297.7,1293.4],[-1188.2,1250.0],[-1079.9,1204.2],[-924.2,1506.5],[-1032.5,1552.2],[-1142.0,1595.7]]},{"id":"PM-017","z":"PM","a":568.3,"pts":[[-1079.9,1204.2],[-1006.4,1164.5],[-937.1,1116.5],[-781.4,1418.8],[-850.6,1466.8],[-924.2,1506.5]]},{"id":"RTH-002","z":"RTH","a":657.5,"pts":[[-937.1,1116.5],[-861.9,1051.3],[-789.8,980.2],[-634.1,1282.4],[-706.2,1353.6],[-781.4,1418.8]]},{"id":"P-001","z":"P","a":481.9,"pts":[[-789.8,980.2],[-736.7,928.5],[-681.6,880.7],[-525.9,1182.9],[-581.0,1230.7],[-634.1,1282.4]]},{"id":"PM-018","z":"PM","a":424.2,"pts":[[-681.6,880.7],[-630.4,843.9],[-576.0,813.2],[-420.3,1115.5],[-474.6,1146.1],[-525.9,1182.9]]},{"id":"PM-019","z":"PM","a":740.5,"pts":[[-576.0,813.2],[-473.3,774.8],[-363.3,750.5],[-207.6,1052.8],[-317.6,1077.0],[-420.3,1115.5]]},{"id":"PM-020","z":"PM","a":709.5,"pts":[[-363.3,750.5],[-256.2,730.6],[-153.2,702.7],[2.5,1005.0],[-100.5,1032.8],[-207.6,1052.8]]},{"id":"P-002","z":"P","a":524.3,"pts":[[-153.2,702.7],[-82.3,672.0],[-16.7,631.0],[139.0,933.3],[73.4,974.3],[2.5,1005.0]]},{"id":"PM-021","z":"PM","a":776.6,"pts":[[-16.7,631.0],[71.8,553.5],[154.2,464.0],[309.9,766.3],[227.5,855.7],[139.0,933.3]]},{"id":"PM-022","z":"PM","a":417.2,"pts":[[154.2,464.0],[198.1,415.3],[242.9,368.4],[398.7,670.7],[353.8,717.6],[309.9,766.3]]},{"id":"PM-023","z":"PM","a":711.9,"pts":[[242.9,368.4],[323.2,295.6],[408.5,232.6],[564.2,534.9],[478.9,597.9],[398.7,670.7]]},{"id":"PM-024","z":"PM","a":501.2,"pts":[[408.5,232.6],[470.5,192.0],[532.7,151.9],[688.4,454.1],[626.2,494.3],[564.2,534.9]]},{"id":"PM-025","z":"PM","a":762.9,"pts":[[532.7,151.9],[624.8,85.7],[711.2,8.4],[866.9,310.7],[780.5,388.0],[688.4,454.1]]},{"id":"P-003","z":"P","a":529.3,"pts":[[711.2,8.4],[767.8,-51.6],[823.1,-114.3],[978.8,188.0],[923.5,250.6],[866.9,310.7]]},{"id":"PM-026","z":"PM","a":418.0,"pts":[[823.1,-114.3],[867.2,-163.0],[912.7,-208.8],[1068.4,93.5],[1022.9,139.2],[978.8,188.0]]},{"id":"RTH-003","z":"RTH","a":502.7,"pts":[[912.7,-208.8],[971.1,-256.9],[1034.6,-295.0],[1190.3,7.3],[1126.8,45.3],[1068.4,93.5]]},{"id":"PM-027","z":"PM","a":591.0,"pts":[[1034.6,-295.0],[1116.8,-325.1],[1206.8,-340.2],[1362.5,-38.0],[1272.6,-22.8],[1190.3,7.3]]},{"id":"PM-028","z":"PM","a":425.0,"pts":[[1206.8,-340.2],[1275.1,-344.1],[1345.2,-344.5],[1500.9,-42.3],[1430.8,-41.8],[1362.5,-38.0]]},{"id":"PM-029","z":"PM","a":780.3,"pts":[[1345.2,-344.5],[1474.3,-344.6],[1597.9,-355.1],[1753.6,-52.9],[1630.0,-42.3],[1500.9,-42.3]]},{"id":"P-004","z":"P","a":621.4,"pts":[[1597.9,-355.1],[1689.9,-376.0],[1776.5,-407.5],[1932.2,-105.2],[1845.6,-73.7],[1753.6,-52.9]]},{"id":"HL-001","z":"HL","a":868.2,"pts":[[-1319.4,1688.8],[-1214.5,1629.0],[-1104.1,1580.1],[-939.2,1900.2],[-1049.7,1949.1],[-1154.5,2008.8]]},{"id":"HL-002","z":"HL","a":1055.7,"pts":[[-1104.1,1580.1],[-1012.5,1544.4],[-922.5,1505.7],[-837.0,1458.2],[-672.1,1778.3],[-757.7,1825.7],[-847.7,1864.4],[-939.2,1900.2]]},{"id":"HL-003","z":"HL","a":1059.0,"pts":[[-837.0,1458.2],[-757.1,1399.2],[-682.2,1330.4],[-609.3,1257.9],[-444.4,1577.9],[-517.4,1650.4],[-592.2,1719.2],[-672.1,1778.3]]},{"id":"P-005","z":"P","a":1192.4,"pts":[[-609.3,1257.9],[-546.2,1199.6],[-479.1,1149.0],[-406.5,1109.0],[-328.3,1080.1],[-163.4,1400.1],[-241.7,1429.1],[-314.2,1469.0],[-381.3,1519.6],[-444.4,1577.9]]},{"id":"P-006","z":"P","a":841.3,"pts":[[-328.3,1080.1],[-210.6,1053.3],[-90.8,1030.8],[74.1,1350.8],[-45.7,1373.3],[-163.4,1400.1]]},{"id":"P-007","z":"P","a":708.1,"pts":[[-90.8,1030.8],[5.9,1003.7],[95.1,962.2],[260.0,1282.2],[170.8,1323.8],[74.1,1350.8]]},{"id":"P-008","z":"P","a":936.0,"pts":[[95.1,962.2],[166.7,911.8],[232.6,850.6],[295.2,782.8],[460.0,1102.8],[397.5,1170.6],[331.5,1231.9],[260.0,1282.2]]},{"id":"P-009","z":"P","a":1144.9,"pts":[[295.2,782.8],[371.2,698.9],[450.7,621.8],[535.5,554.8],[700.3,874.8],[615.6,941.8],[536.1,1019.0],[460.0,1102.8]]},{"id":"P-010","z":"P","a":909.4,"pts":[[535.5,554.8],[605.8,507.4],[676.9,461.7],[746.9,413.6],[911.8,733.7],[841.8,781.7],[770.6,827.5],[700.3,874.8]]},{"id":"P-011","z":"P","a":899.0,"pts":[[746.9,413.6],[813.3,360.7],[876.3,301.2],[936.4,236.2],[1101.3,556.2],[1041.1,621.2],[978.2,680.7],[911.8,733.7]]},{"id":"P-012","z":"P","a":1067.9,"pts":[[936.4,236.2],[1006.7,156.7],[1079.9,83.0],[1160.4,23.3],[1325.3,343.4],[1244.8,403.0],[1171.6,476.8],[1101.3,556.2]]},{"id":"P-013","z":"P","a":749.6,"pts":[[1160.4,23.3],[1256.1,-18.3],[1363.0,-38.0],[1527.9,282.0],[1421.0,301.8],[1325.3,343.4]]},{"id":"P-014","z":"P","a":1065.5,"pts":[[1363.0,-38.0],[1471.8,-42.3],[1583.1,-41.7],[1692.1,-45.6],[1856.9,274.4],[1747.9,278.3],[1636.6,277.7],[1527.9,282.0]]},{"id":"P-015","z":"P","a":866.7,"pts":[[1692.1,-45.6],[1817.0,-65.9],[1932.2,-105.2],[2097.0,214.8],[1981.9,254.2],[1856.9,274.4]]},{"id":"SP-001","z":"SP","a":303.9,"pts":[[-1648.2,1050.5],[-1577.8,1008.8],[-1504.7,972.3],[-1429.3,940.4],[-1352.8,910.6],[-1310.2,993.3],[-1386.7,1023.1],[-1462.2,1055.0],[-1535.2,1091.5],[-1605.6,1133.2]]},{"id":"SP-002","z":"SP","a":261.4,"pts":[[-1352.8,910.6],[-1266.1,874.3],[-1183.2,830.7],[-1105.6,776.9],[-1063.0,859.6],[-1140.6,913.4],[-1223.5,957.0],[-1310.2,993.3]]},{"id":"SP-003","z":"SP","a":280.3,"pts":[[-1105.6,776.9],[-1027.8,708.4],[-953.0,634.3],[-876.8,562.8],[-834.2,645.5],[-910.4,716.9],[-985.2,791.1],[-1063.0,859.6]]},{"id":"SP-004","z":"SP","a":365.2,"pts":[[-876.8,562.8],[-796.8,503.7],[-709.1,459.6],[-613.7,430.3],[-513.5,410.4],[-471.0,493.0],[-571.1,513.0],[-666.5,542.3],[-754.2,586.3],[-834.2,645.5]]},{"id":"SP-005","z":"SP","a":272.7,"pts":[[-513.5,410.4],[-413.5,391.1],[-317.8,363.6],[-229.5,321.4],[-187.0,404.1],[-275.2,446.3],[-370.9,473.8],[-471.0,493.0]]},{"id":"SP-006","z":"SP","a":323.6,"pts":[[-229.5,321.4],[-158.1,270.2],[-92.2,208.1],[-29.4,139.8],[32.9,70.8],[75.5,153.5],[13.1,222.5],[-49.6,290.8],[-115.5,352.8],[-187.0,404.1]]},{"id":"SP-007","z":"SP","a":298.0,"pts":[[32.9,70.8],[112.4,-8.1],[197.2,-76.7],[286.3,-136.9],[328.9,-54.2],[239.8,6.0],[155.0,74.6],[75.5,153.5]]},{"id":"SP-008","z":"SP","a":242.7,"pts":[[286.3,-136.9],[359.8,-184.3],[431.6,-234.7],[500.3,-291.6],[542.8,-208.9],[474.2,-152.1],[402.4,-101.6],[328.9,-54.2]]},{"id":"SP-009","z":"SP","a":332.7,"pts":[[500.3,-291.6],[567.0,-357.5],[630.9,-428.6],[694.9,-499.9],[762.0,-564.8],[804.6,-482.1],[737.4,-417.2],[673.5,-345.9],[609.5,-274.8],[542.8,-208.9]]},{"id":"SP-010","z":"SP","a":346.7,"pts":[[762.0,-564.8],[838.9,-619.1],[924.9,-655.8],[1019.9,-674.8],[1121.8,-680.5],[1164.4,-597.8],[1062.5,-592.2],[967.5,-573.1],[881.5,-536.5],[804.6,-482.1]]},{"id":"SP-011","z":"SP","a":271.6,"pts":[[1121.8,-680.5],[1231.6,-680.1],[1339.9,-682.3],[1443.2,-694.3],[1485.8,-611.7],[1382.5,-599.6],[1274.2,-597.4],[1164.4,-597.8]]},{"id":"SP-012","z":"SP","a":153.3,"pts":[[1443.2,-694.3],[1525.5,-714.7],[1603.4,-743.5],[1645.9,-660.8],[1568.1,-632.0],[1485.8,-611.7]]}]};
+
+const ZMETA = {
+  K:   { name: 'Tourism', local: 'Kawasan Pariwisata', color: 'rgba(184,97,46,0.55)', verdict: 'yes',
+         vt: '<strong>Yes.</strong> Villas, guesthouses & hospitality are the intended use.',
+         kdb: '40%', klb: '1.2', gsb: '≥ 4 m',
+         note: 'The workhorse zone of the cliff strip — accommodation, restaurants and beach clubs live here.',
+         pit: 'K is necessary, not sufficient: you still need PBG/SLF permits, and cliff-edge plots often overlap the coastal sempadan.' },
+  PM:  { name: 'Residential', local: 'Permukiman', color: 'rgba(201,183,137,0.9)', verdict: 'yes',
+         vt: '<strong>Yes — residential.</strong> Homes & long-stay villas; commercial use needs a permit path.',
+         kdb: '50%', klb: '1.0', gsb: '≥ 3 m',
+         note: 'Village fabric. Quieter money: long lets and owner-occupiers rather than nightly trade.',
+         pit: 'Running nightly rentals in PM without the right licence is the classic enforcement target.' },
+  TR:  { name: 'Trade & services', local: 'Perdagangan & Jasa', color: 'rgba(150,80,37,0.75)', verdict: 'yes',
+         vt: '<strong>Yes — commercial.</strong> Shops, offices, mixed-use along the crossings.',
+         kdb: '60%', klb: '1.8', gsb: '≥ 3 m',
+         note: 'Corner energy: warungs to minimarts. Highest density allowances on the sheet.',
+         pit: 'Parking and access requirements bite on small frontages.' },
+  P:   { name: 'Agriculture', local: 'Pertanian', color: 'rgba(122,145,96,0.6)', verdict: 'no',
+         vt: '<strong>No.</strong> Farmland. Re-zoning is slow, political, and usually fails.',
+         kdb: '—', klb: '—', gsb: '—',
+         note: 'The green ledger of the peninsula. Cheap per are for a reason.',
+         pit: 'Never pay building-land prices on a promise of “upcoming rezoning”. Price it as farmland forever.' },
+  HL:  { name: 'Protected forest', local: 'Hutan Lindung', color: 'rgba(47,110,79,0.6)', verdict: 'no',
+         vt: '<strong>Absolutely not.</strong> Protected. No private development, ever.',
+         kdb: '—', klb: '—', gsb: '—',
+         note: 'The monkeys hold senior title here.',
+         pit: 'Any seller waving “access” to HL land is selling you a court date.' },
+  SP:  { name: 'Coastal setback', local: 'Sempadan Pantai', color: 'rgba(93,146,177,0.6)', verdict: 'no',
+         vt: '<strong>No structures.</strong> The 100 m coastal ribbon is public domain.',
+         kdb: '—', klb: '—', gsb: '—',
+         note: 'The most litigated metres in Bali — see Bingin, July 2025.',
+         pit: 'Cliff-front plots often quietly include sempadan; survey the true buildable line before paying cliff prices.' },
+  RTH: { name: 'Green open space', local: 'Ruang Terbuka Hijau', color: 'rgba(42,93,78,0.5)', verdict: 'no',
+         vt: '<strong>No.</strong> Reserved green space inside the settlement fabric.',
+         kdb: '—', klb: '—', gsb: '—',
+         note: 'The breathing room the 2025 moratorium was fighting for.',
+         pit: 'RTH sometimes hides inside marketed “complexes” — check the block plan.' },
+};
+
+/* ---------- build svg ---------- */
+const NS = 'http://www.w3.org/2000/svg';
+const svg = document.getElementById('sheet');
+const P = p => p[0].toFixed(1) + ',' + (-p[1]).toFixed(1);
+const path = pts => 'M ' + pts.map(P).join(' L ') + ' Z';
+const line = pts => 'M ' + pts.map(P).join(' L ');
+
+let minX = 1e9, maxX = -1e9, minY = 1e9, maxY = -1e9;
+DATA.parcels.forEach(pc => pc.pts.forEach(([x, y]) => {
+  minX = Math.min(minX, x); maxX = Math.max(maxX, x);
+  minY = Math.min(minY, -y); maxY = Math.max(maxY, -y);
+}));
+const M = 220;
+const WORLD = { x: minX - M, y: minY - M - 240, w: (maxX - minX) + 2 * M, h: (maxY - minY) + 2 * M + 240 };
+
+svg.innerHTML = `
+<defs>
+  <pattern id="hatchHL" patternUnits="userSpaceOnUse" width="26" height="26" patternTransform="rotate(45)">
+    <rect width="26" height="26" fill="rgba(47,110,79,0.14)"/><line x1="0" y1="0" x2="0" y2="26" stroke="rgba(47,110,79,0.55)" stroke-width="2.4"/>
+  </pattern>
+  <pattern id="hatchSP" patternUnits="userSpaceOnUse" width="30" height="14">
+    <rect width="30" height="14" fill="rgba(93,146,177,0.12)"/><line x1="0" y1="7" x2="18" y2="7" stroke="rgba(93,146,177,0.6)" stroke-width="2" stroke-linecap="round"/>
+  </pattern>
+  <pattern id="dotsRTH" patternUnits="userSpaceOnUse" width="20" height="20">
+    <rect width="20" height="20" fill="rgba(42,93,78,0.1)"/><circle cx="6" cy="6" r="1.7" fill="rgba(42,93,78,0.5)"/><circle cx="16" cy="15" r="1.7" fill="rgba(42,93,78,0.45)"/>
+  </pattern>
+</defs>
+<path class="sea" d="${path(DATA.sea)}"/>
+<g class="grid" id="grid"></g>
+<g id="parcels"></g>
+<path class="coast-glow" d="${line(DATA.coast)}"/>
+<path class="coast" d="${line(DATA.coast)}"/>
+<g id="roads"></g>
+<g class="zone-labels" id="zoneLabels"></g>
+<g class="parcel-labels" id="parcelLabels"></g>`;
+
+const gP = document.getElementById('parcels');
+const gZ = document.getElementById('zoneLabels');
+const gL = document.getElementById('parcelLabels');
+const gR = document.getElementById('roads');
+DATA.roads.forEach(r => {
+  gR.insertAdjacentHTML('beforeend', `<path class="road-casing" d="${line(r)}"/><path class="road" d="${line(r)}"/>`);
+});
+DATA.crossroads.forEach(r => {
+  gR.insertAdjacentHTML('beforeend', `<path class="road-casing" d="${line(r)}"/><path class="road" d="${line(r)}"/>`);
+});
+
+const centroid = pts => {
+  let x = 0, y = 0; pts.forEach(p => { x += p[0]; y += p[1]; });
+  return [x / pts.length, -y / pts.length];
+};
+DATA.parcels.forEach(pc => {
+  const el = document.createElementNS(NS, 'path');
+  el.setAttribute('d', path(pc.pts));
+  el.setAttribute('class', 'parcel z-' + pc.z);
+  el.dataset.id = pc.id;
+  gP.appendChild(el);
+  const [cx, cy] = centroid(pc.pts);
+  if (pc.a > 14) gZ.insertAdjacentHTML('beforeend', `<text x="${cx.toFixed(0)}" y="${cy.toFixed(0)}" dominant-baseline="middle">${pc.z}</text>`);
+  gL.insertAdjacentHTML('beforeend',
+    `<text x="${cx.toFixed(0)}" y="${cy.toFixed(0)}"><tspan x="${cx.toFixed(0)}">${pc.id}</tspan><tspan class="are" x="${cx.toFixed(0)}" dy="1.15em">${pc.a} are</tspan></text>`);
+});
+
+// survey grid every 500 m
+const grid = document.getElementById('grid');
+for (let gx = Math.ceil(WORLD.x / 500) * 500; gx < WORLD.x + WORLD.w; gx += 500) {
+  grid.insertAdjacentHTML('beforeend', `<line x1="${gx}" y1="${WORLD.y}" x2="${gx}" y2="${WORLD.y + WORLD.h}"/><text x="${gx + 8}" y="${WORLD.y + 40}">${(gx/1000).toFixed(1)} km E</text>`);
+}
+for (let gy = Math.ceil(WORLD.y / 500) * 500; gy < WORLD.y + WORLD.h; gy += 500) {
+  grid.insertAdjacentHTML('beforeend', `<line x1="${WORLD.x}" y1="${gy}" x2="${WORLD.x + WORLD.w}" y2="${gy}"/><text x="${WORLD.x + 14}" y="${gy - 8}">${(-gy/1000).toFixed(1)} km N</text>`);
+}
+
+/* ---------- legend ---------- */
+const ORDER = ['K', 'PM', 'TR', 'P', 'RTH', 'HL', 'SP'];
+const counts = {};
+DATA.parcels.forEach(pc => counts[pc.z] = (counts[pc.z] || 0) + 1);
+const FILLS = { K: 'rgba(184,97,46,0.28)', TR: 'rgba(150,80,37,0.4)', PM: 'rgba(201,183,137,0.42)', P: 'rgba(122,145,96,0.26)', HL: 'url(#hatchHL)', SP: 'url(#hatchSP)', RTH: 'url(#dotsRTH)' };
+const lr = document.getElementById('legendRows');
+ORDER.forEach(z => {
+  const m = ZMETA[z];
+  const row = document.createElement('label');
+  row.className = 'lrow';
+  row.innerHTML = `<input type="checkbox" checked data-z="${z}"/>
+    <svg viewBox="0 0 16 12"><rect width="16" height="12" fill="${FILLS[z]}"/></svg>
+    <span class="code">${z}</span><span class="nm">${m.name}</span><span class="ct">${counts[z] || 0}</span>`;
+  row.addEventListener('mouseenter', () => gP.querySelectorAll('.parcel').forEach(p => p.style.opacity = p.classList.contains('z-' + z) ? 1 : 0.18));
+  row.addEventListener('mouseleave', () => gP.querySelectorAll('.parcel').forEach(p => p.style.opacity = ''));
+  row.querySelector('input').addEventListener('change', e => {
+    gP.querySelectorAll('.z-' + z).forEach(p => p.style.display = e.target.checked ? '' : 'none');
+  });
+  lr.appendChild(row);
+});
+
+/* ---------- pan & zoom ---------- */
+const ZMAX = 60, ZMIN = 1;
+let view = { ...WORLD };
+let animTok = 0;
+
+function apply() {
+  svg.setAttribute('viewBox', `${view.x} ${view.y} ${view.w} ${view.h}`);
+  const z = WORLD.w / view.w;
+  document.getElementById('zoomReadout').textContent = '×' + (z < 10 ? z.toFixed(1) : z.toFixed(0));
+  svg.dataset.zl = z < 3.2 ? 'far' : z < 12 ? 'mid' : 'near';
+  // scale bar
+  const rect = svg.getBoundingClientRect();
+  const scale = Math.min(rect.width / view.w, rect.height / view.h);
+  const mPerPx = 1 / scale;
+  const target = 130 * mPerPx;
+  const nice = [5000, 2000, 1000, 500, 250, 100, 50, 25, 10, 5].find(n => n <= target) || 5;
+  document.getElementById('scaleBar').style.width = (nice / mPerPx) + 'px';
+  document.getElementById('scaleLab').textContent = nice >= 1000 ? (nice / 1000) + ' km' : nice + ' m';
+  // labels hold a constant screen size — engraved, never shouting
+  gZ.style.fontSize = (24 * mPerPx) + 'px';
+  gZ.style.strokeWidth = (3 * mPerPx) + 'px';
+  gL.style.fontSize = (11.5 * mPerPx) + 'px';
+  gL.style.strokeWidth = (2.6 * mPerPx) + 'px';
+}
+function clampView() {
+  view.w = Math.min(WORLD.w, Math.max(WORLD.w / ZMAX, view.w));
+  view.h = view.w * (WORLD.h / WORLD.w);
+  view.x = Math.max(WORLD.x - view.w * 0.15, Math.min(WORLD.x + WORLD.w - view.w * 0.85, view.x));
+  view.y = Math.max(WORLD.y - view.h * 0.15, Math.min(WORLD.y + WORLD.h - view.h * 0.85, view.y));
+}
+function animateTo(t) {
+  const tok = ++animTok, s = { ...view }, t0 = performance.now(), MS = 700;
+  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (reduced) { Object.assign(view, t); apply(); return; }
+  (function step(now) {
+    if (tok !== animTok) return;
+    const k = Math.min(1, (now - t0) / MS);
+    const e = k < 0.5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2;
+    ['x', 'y', 'w', 'h'].forEach(d => view[d] = s[d] + (t[d] - s[d]) * e);
+    apply();
+    if (k < 1) requestAnimationFrame(step);
+  })(t0);
+}
+function s2w(cx, cy) {
+  const r = svg.getBoundingClientRect();
+  const scale = Math.min(r.width / view.w, r.height / view.h);
+  const ox = (r.width - view.w * scale) / 2, oy = (r.height - view.h * scale) / 2;
+  return { x: view.x + (cx - r.left - ox) / scale, y: view.y + (cy - r.top - oy) / scale };
+}
+function zoomBy(f, focal, animated) {
+  const z = WORLD.w / view.w, nz = Math.max(ZMIN, Math.min(ZMAX, z * f));
+  if (nz === z) return;
+  const nw = WORLD.w / nz, nh = WORLD.h / nz, r = nw / view.w;
+  const t = { x: focal.x - (focal.x - view.x) * r, y: focal.y - (focal.y - view.y) * r, w: nw, h: nh };
+  const keep = view; view = { ...t }; clampView(); const c = { ...view }; view = keep;
+  animated ? animateTo(c) : (Object.assign(view, c), apply());
+}
+svg.addEventListener('wheel', e => { e.preventDefault(); zoomBy(e.deltaY < 0 ? 1.16 : 1 / 1.16, s2w(e.clientX, e.clientY), false); }, { passive: false });
+svg.addEventListener('dblclick', e => zoomBy(2.3, s2w(e.clientX, e.clientY), true));
+document.getElementById('zin').addEventListener('click', () => zoomBy(1.5, { x: view.x + view.w / 2, y: view.y + view.h / 2 }, true));
+document.getElementById('zout').addEventListener('click', () => zoomBy(1 / 1.5, { x: view.x + view.w / 2, y: view.y + view.h / 2 }, true));
+document.getElementById('zreset').addEventListener('click', () => animateTo({ ...WORLD }));
+
+let drag = null, moved = false;
+svg.addEventListener('pointerdown', e => {
+  drag = { sx: e.clientX, sy: e.clientY, v: { ...view } }; moved = false;
+  svg.setPointerCapture(e.pointerId);
+});
+svg.addEventListener('pointermove', e => {
+  const w = s2w(e.clientX, e.clientY);
+  const lat = DATA.meta.lat0 + (-w.y) / 111320, lon = DATA.meta.lon0 + w.x / (111320 * Math.cos(DATA.meta.lat0 * Math.PI / 180));
+  document.getElementById('cursorPos').textContent = Math.abs(lat).toFixed(5) + '° S · ' + lon.toFixed(5) + '° E';
+  if (!drag) return;
+  const dx = e.clientX - drag.sx, dy = e.clientY - drag.sy;
+  if (Math.abs(dx) + Math.abs(dy) > 3) { moved = true; svg.classList.add('panning'); }
+  const r = svg.getBoundingClientRect();
+  const scale = Math.min(r.width / view.w, r.height / view.h);
+  view.x = drag.v.x - dx / scale; view.y = drag.v.y - dy / scale;
+  clampView(); apply();
+});
+['pointerup', 'pointercancel'].forEach(ev => svg.addEventListener(ev, e => {
+  drag = null; svg.classList.remove('panning');
+  try { svg.releasePointerCapture(e.pointerId); } catch (_) {}
+}));
+
+/* ---------- hover chip + dossier ---------- */
+const chip = document.getElementById('hoverchip');
+const byId = {}; DATA.parcels.forEach(pc => byId[pc.id] = pc);
+gP.addEventListener('pointermove', e => {
+  const t = e.target.closest('.parcel');
+  if (!t || moved) { chip.classList.remove('on'); return; }
+  const pc = byId[t.dataset.id], m = ZMETA[pc.z];
+  chip.innerHTML = `<b>${pc.id}</b> · ${m.name}<br>${pc.a} are · ${m.verdict === 'yes' ? 'buildable' : 'not buildable'}`;
+  chip.style.left = Math.min(e.clientX + 16, innerWidth - 190) + 'px';
+  chip.style.top = (e.clientY - 10) + 'px';
+  chip.classList.add('on');
+});
+gP.addEventListener('pointerleave', () => chip.classList.remove('on'));
+
+const dossier = document.getElementById('dossier');
+let selEl = null;
+gP.addEventListener('click', e => {
+  if (moved) return;
+  const t = e.target.closest('.parcel');
+  if (!t) return;
+  if (selEl) selEl.classList.remove('sel');
+  selEl = t; t.classList.add('sel');
+  const pc = byId[t.dataset.id], m = ZMETA[pc.z];
+  const vc = m.verdict === 'yes' ? 'v-yes' : (m.verdict === 'cond' ? 'v-cond' : 'v-no');
+  dossier.innerHTML = `
+    <button class="dossier__close" id="dclose">✕ CLOSE</button>
+    <div class="dossier__id">PARCEL ${pc.id} · DEMONSTRATION</div>
+    <div class="dossier__zone"><span class="dossier__sw" style="background:${m.color}"></span><span class="dossier__name">${m.name}</span></div>
+    <div class="dossier__local">${m.local}</div>
+    <div class="dossier__verdict ${vc}">${m.vt}</div>
+    <div class="dstats">
+      <div class="dstat"><b>${pc.a}</b><span>are</span></div>
+      <div class="dstat"><b>${m.kdb}</b><span>KDB site cover</span></div>
+      <div class="dstat"><b>${m.klb}</b><span>KLB floor ratio</span></div>
+    </div>
+    <div class="dossier__note">${m.note}</div>
+    <div class="dossier__pit"><b>◆ Common pitfall</b>${m.pit}</div>`;
+  dossier.classList.add('on');
+  document.getElementById('dclose').addEventListener('click', closeDossier);
+});
+function closeDossier() {
+  dossier.classList.remove('on');
+  if (selEl) { selEl.classList.remove('sel'); selEl = null; }
+}
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape') closeDossier();
+  if (e.key === '+' || e.key === '=') zoomBy(1.5, { x: view.x + view.w/2, y: view.y + view.h/2 }, true);
+  if (e.key === '-') zoomBy(1/1.5, { x: view.x + view.w/2, y: view.y + view.h/2 }, true);
+  if (e.key === '0') animateTo({ ...WORLD });
+});
+
+apply();
+</script>
+</body>
+</html>

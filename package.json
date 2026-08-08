@@ -1,0 +1,18 @@
+{
+  "name": "pulau-atlas",
+  "private": true,
+  "description": "Vita Nova Land — PULAU atlas root (cover + view + island sheets)",
+  "scripts": {
+    "health": "npm --prefix lombok-map-build run health",
+    "smoke": "npm --prefix lombok-map-build run smoke",
+    "smoke:bridge": "npm --prefix lombok-map-build run smoke:bridge",
+    "parity:all": "npm --prefix lombok-map-build run parity:all",
+    "wire:place": "npm --prefix lombok-map-build run wire:place",
+    "wire:bridge": "npm --prefix lombok-map-build run wire:bridge",
+    "wire:all": "npm --prefix lombok-map-build run wire:all",
+    "sync:meta": "npm --prefix lombok-map-build run sync:meta",
+    "sync:meta:dry": "npm --prefix lombok-map-build run sync:meta:dry",
+    "export:land-product": "npm --prefix lombok-map-build run export:land-product",
+    "export:land-product:dry": "npm --prefix lombok-map-build run export:land-product:dry"
+  }
+}

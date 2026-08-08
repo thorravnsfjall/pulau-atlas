@@ -1,0 +1,1356 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>PULAU — Plat II · Bali Zoning</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23f4ecdc'/%3E%3Cpath d='M7 18c3-8 13-11 18-4 2 4-1 8-8 9-5 1-9-1-10-5z' fill='none' stroke='%23765d37' stroke-width='2'/%3E%3C/svg%3E"/>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Antonio:wght@300;400;500;600&family=Fraunces:ital,opsz,wght@0,9..144,200;0,9..144,300;0,9..144,400;0,9..144,500;1,9..144,300;1,9..144,400&family=JetBrains+Mono:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --paper: #f4ecdc; --paper-deep: #ebe1cb; --paper-soft: #faf4e4; --paper-warm: #f0e6d0;
+  --line: #d5c6a5; --line-2: #b8a478;
+  --ink: #2a2420; --ink-dim: #6b5f4f; --ink-faint: #a89578;
+  --jungle: #2a5d4e; --teak: #b8612e; --teak-deep: #965025; --sky: #5d92b1;
+  --serif: 'Fraunces', Georgia, serif; --mono: 'JetBrains Mono', monospace; --display: 'Antonio', sans-serif;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { background: var(--paper); color: var(--ink); font-family: var(--serif); overflow: hidden; height: 100%; }
+body::before {
+  content: ''; position: fixed; inset: 0; pointer-events: none; z-index: 0; opacity: 0.35;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.16 0 0 0 0 0.14 0 0 0 0 0.12 0 0 0 0.04 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+body::after {
+  content: ''; position: fixed; inset: 0; pointer-events: none; z-index: 0;
+  background: radial-gradient(ellipse at center, transparent 42%, rgba(68,54,38,0.07) 82%, rgba(68,54,38,0.13) 100%);
+}
+.masthead { position: fixed; top: 26px; left: 36px; z-index: 10; max-width: 320px; }
+.masthead__mark { font-family: var(--mono); font-size: 9px; letter-spacing: 0.35em; color: var(--teak); margin-bottom: 8px; }
+.masthead__name { font-style: italic; font-weight: 200; font-size: 31px; line-height: 1.05; }
+.masthead__name b { font-weight: 500; }
+.masthead__sub { font-style: italic; font-size: 12.5px; color: var(--ink-dim); margin-top: 5px; line-height: 1.45; }
+.backlink { display: inline-block; margin-top: 10px; margin-right: 14px; font-family: var(--mono); font-size: 9px; letter-spacing: 0.22em; text-transform: uppercase; color: var(--teak); text-decoration: none; border-bottom: 1px solid rgba(184,97,46,0.35); padding-bottom: 2px; }
+.backlink:hover { border-color: var(--teak); }
+.colophon { position: fixed; top: 28px; right: 38px; z-index: 10; text-align: right; font-family: var(--mono); font-size: 8.5px; letter-spacing: 0.3em; color: var(--ink-faint); line-height: 2; text-transform: uppercase; }
+.ribbon {
+  position: fixed; top: 26px; left: 50%; transform: translateX(-50%); z-index: 11;
+  background: rgba(184, 97, 46, 0.09); border: 1px solid rgba(184, 97, 46, 0.4); border-radius: 999px;
+  padding: 7px 18px; font-family: var(--mono); font-size: 8.5px; letter-spacing: 0.22em; text-transform: uppercase; color: var(--teak-deep);
+  backdrop-filter: blur(8px); white-space: nowrap;
+}
+.ribbon b { color: var(--ink); }
+.plate { position: fixed; inset: 78px 18px 16px; border: 1px solid rgba(184,164,120,0.5); outline: 1px solid rgba(184,164,120,0.26); outline-offset: 3px; border-radius: 2px; pointer-events: none; z-index: 4; }
+.plate__caption { position: absolute; bottom: 0; left: 50%; transform: translate(-50%, 50%); background: var(--paper); padding: 1px 12px; font-family: var(--mono); font-size: 7.5px; letter-spacing: 0.34em; color: var(--ink-faint); white-space: nowrap; }
+.stage { position: fixed; inset: 0; padding: 92px 30px 34px; z-index: 2; }
+svg.sheet { width: 100%; height: 100%; display: block; cursor: grab; user-select: none; touch-action: none; }
+svg.sheet.panning { cursor: grabbing; }
+.parcel { stroke: rgba(58, 48, 38, 0.5); stroke-width: 0.55; vector-effect: non-scaling-stroke; cursor: pointer; }
+.parcel:hover { filter: brightness(1.12) saturate(1.15); stroke: var(--ink); stroke-width: 1.3; }
+.parcel.sel { stroke: var(--teak-deep); stroke-width: 2; filter: brightness(1.1); }
+.parcel.pend { fill-opacity: 0.55; stroke-dasharray: 3 2; }
+.grid line { stroke: var(--ink-dim); stroke-width: 0.4; vector-effect: non-scaling-stroke; stroke-dasharray: 2 6; opacity: 0.13; }
+.grid text { font-family: var(--mono); fill: var(--ink-faint); opacity: 0.6; letter-spacing: 0.1em; }
+.parcel-labels text { font-family: var(--mono); fill: rgba(42, 36, 32, 0.75); text-anchor: middle; paint-order: stroke; stroke: rgba(250, 244, 228, 0.8); stroke-width: 2.4; pointer-events: none; }
+.parcel-labels .are { fill: var(--ink-faint); font-size: 0.78em; }
+svg[data-zl="far"] .parcel-labels, svg[data-zl="mid"] .parcel-labels { display: none; }
+.legend {
+  position: fixed; left: 34px; bottom: 46px; z-index: 10; width: 252px;
+  background: rgba(250, 244, 228, 0.9); border: 1px solid var(--line-2); border-radius: 10px;
+  padding: 13px 15px 11px; backdrop-filter: blur(12px); box-shadow: 0 18px 40px rgba(42, 36, 32, 0.14);
+}
+.legend__title { font-family: var(--mono); font-size: 8px; letter-spacing: 0.3em; text-transform: uppercase; color: var(--teak); margin-bottom: 8px; }
+#legendRows { max-height: 34vh; overflow-y: auto; scrollbar-width: thin; }
+.lrow { display: flex; align-items: center; gap: 8px; padding: 3px 2px; border-radius: 5px; cursor: pointer; }
+.lrow:hover { background: rgba(184, 97, 46, 0.07); }
+.lrow input { accent-color: var(--teak); width: 11px; height: 11px; flex: none; }
+.lrow svg { width: 16px; height: 12px; border: 0.5px solid rgba(58,48,38,0.4); border-radius: 2px; flex: none; }
+.lrow .code { font-family: var(--mono); font-size: 9px; font-weight: 500; min-width: 30px; color: var(--ink); }
+.lrow .nm { font-family: var(--serif); font-style: italic; font-size: 11px; color: var(--ink-dim); flex: 1; line-height: 1.15; }
+.lrow .ct { font-family: var(--mono); font-size: 8px; color: var(--ink-faint); }
+.legend__note { font-family: var(--serif); font-style: italic; font-size: 10px; color: var(--ink-faint); border-top: 1px solid var(--line); margin-top: 8px; padding-top: 7px; line-height: 1.45; }
+.legend__note b { color: var(--ink-dim); font-weight: 500; }
+.dossier {
+  position: fixed; right: 34px; top: 108px; z-index: 12; width: 312px; max-height: calc(100vh - 170px); overflow-y: auto;
+  background: var(--paper-soft); border: 1px solid var(--line-2); border-radius: 12px;
+  padding: 18px 20px 16px; box-shadow: 0 30px 70px rgba(42, 36, 32, 0.3);
+  opacity: 0; transform: translateX(14px); pointer-events: none; transition: all 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+  scrollbar-width: thin;
+}
+.dossier.on { opacity: 1; transform: none; pointer-events: auto; }
+.dossier__close { position: absolute; top: 10px; right: 12px; border: none; background: none; cursor: pointer; font-family: var(--mono); font-size: 9px; letter-spacing: 0.15em; color: var(--teak); }
+.dossier__id { font-family: var(--mono); font-size: 9px; letter-spacing: 0.25em; color: var(--ink-faint); text-transform: uppercase; padding-right: 54px; }
+.dossier__zone { display: flex; align-items: center; gap: 9px; margin: 7px 0 2px; }
+.dossier__sw { width: 14px; height: 14px; border-radius: 3px; border: 0.5px solid rgba(58,48,38,0.45); flex: none; }
+.dossier__name { font-family: var(--serif); font-weight: 500; font-size: 19px; line-height: 1.1; }
+.dossier__local { font-style: italic; font-size: 11.5px; color: var(--ink-dim); margin-bottom: 10px; }
+.dossier__verdict { border-radius: 8px; padding: 9px 12px; font-size: 12.5px; line-height: 1.45; margin-bottom: 10px; }
+.dossier__verdict.v-yes { background: rgba(42, 93, 78, 0.1); border: 1px solid rgba(42, 93, 78, 0.35); }
+.dossier__verdict.v-no { background: rgba(150, 80, 37, 0.09); border: 1px solid rgba(150, 80, 37, 0.4); }
+.dossier__verdict.v-cond { background: rgba(201, 183, 137, 0.18); border: 1px solid rgba(184, 164, 120, 0.6); }
+.dstats { display: grid; grid-template-columns: 1fr 1fr 1fr 1fr; gap: 5px; margin-bottom: 10px; }
+.dstat { background: rgba(240, 230, 208, 0.6); border: 1px solid var(--line); border-radius: 7px; padding: 7px 4px 6px; text-align: center; }
+.dstat b { display: block; font-family: var(--mono); font-size: 11.5px; font-weight: 500; color: var(--ink); }
+.dstat span { font-family: var(--mono); font-size: 6.4px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--ink-faint); }
+.dossier__note { font-size: 12px; line-height: 1.55; color: var(--ink-dim); margin-bottom: 9px; }
+.dossier__pit { font-size: 11.5px; line-height: 1.5; color: var(--teak-deep); border-top: 1px dashed var(--line-2); padding-top: 8px; margin-bottom: 9px; }
+.dossier__pit b { font-family: var(--mono); font-size: 7.5px; letter-spacing: 0.2em; text-transform: uppercase; display: block; margin-bottom: 3px; }
+.dossier__prov { border-top: 1px solid var(--line); padding-top: 8px; font-family: var(--mono); font-size: 8.5px; line-height: 1.9; color: var(--ink-dim); letter-spacing: 0.04em; }
+.dossier__prov b { font-size: 7.5px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--teak); display: block; margin-bottom: 2px; }
+.dossier__prov .k { color: var(--ink-faint); }
+.dossier__flag { margin-top: 8px; font-size: 10.5px; font-style: italic; line-height: 1.5; color: var(--teak-deep); background: rgba(201,183,137,0.18); border: 1px dashed var(--line-2); border-radius: 7px; padding: 7px 10px; }
+.status {
+  position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%); z-index: 10;
+  display: flex; align-items: center; gap: 18px;
+  background: rgba(250, 244, 228, 0.9); border: 1px solid var(--line-2); border-radius: 999px;
+  padding: 7px 18px; backdrop-filter: blur(10px); box-shadow: 0 10px 26px rgba(42, 36, 32, 0.12);
+  font-family: var(--mono); font-size: 9px; letter-spacing: 0.12em; color: var(--ink-dim); white-space: nowrap;
+}
+.status .zl { color: var(--teak); }
+.status .net { color: var(--ink-faint); }
+.scalebar { display: inline-flex; flex-direction: column; gap: 2px; }
+.scalebar .bar { height: 3px; background: var(--ink-dim); border-radius: 2px; position: relative; }
+.scalebar .bar::before, .scalebar .bar::after { content: ''; position: absolute; top: -2px; bottom: -2px; width: 1px; background: var(--ink-dim); }
+.scalebar .bar::after { right: 0; }
+.scalebar .lab { font-size: 7.5px; text-align: center; color: var(--ink-faint); }
+.zoomctl { position: fixed; right: 34px; bottom: 46px; z-index: 10; display: flex; flex-direction: column; gap: 6px; }
+.zbtn { width: 34px; height: 34px; border-radius: 9px; border: 1px solid var(--line-2); background: rgba(250, 244, 228, 0.92); cursor: pointer; font-family: var(--mono); font-size: 14px; color: var(--ink-dim); transition: all 0.15s ease; box-shadow: 0 8px 18px rgba(42, 36, 32, 0.1); }
+.zbtn:hover { color: var(--teak); border-color: var(--teak); transform: translateY(-1px); }
+.zbtn:active { transform: scale(0.92); }
+.zbtn.on { color: var(--teak-deep); border-color: var(--teak); background: rgba(184, 97, 46, 0.12); }
+svg.sheet.measuring { cursor: crosshair; }
+svg.sheet.measuring .parcel { pointer-events: none; cursor: crosshair; }
+#measure .mfill { fill: rgba(184, 97, 46, 0.08); stroke: var(--teak-deep); stroke-width: 1.4; stroke-dasharray: 5 4; vector-effect: non-scaling-stroke; stroke-linejoin: round; }
+#measure circle { fill: var(--paper-soft); stroke: var(--teak-deep); }
+.measurebox {
+  position: fixed; left: 50%; bottom: 66px; transform: translateX(-50%); z-index: 11; display: none;
+  background: rgba(250, 244, 228, 0.95); border: 1px solid var(--line-2); border-radius: 9px;
+  padding: 8px 15px 7px; font-family: var(--mono); font-size: 9.5px; letter-spacing: 0.09em; color: var(--ink-dim);
+  box-shadow: 0 12px 30px rgba(42, 36, 32, 0.16); text-align: center; white-space: nowrap;
+}
+.measurebox.on { display: block; }
+.measurebox b { color: var(--teak-deep); font-size: 11px; }
+.measurebox .hint { display: block; margin-top: 4px; font-size: 7.5px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--ink-faint); }
+#basemap path { vector-effect: non-scaling-stroke; }
+.bm-labels text { font-family: var(--mono); fill: rgba(107, 95, 79, 0.7); text-anchor: middle; letter-spacing: 0.22em; text-transform: uppercase; pointer-events: none; paint-order: stroke; stroke: rgba(244, 236, 220, 0.7); stroke-width: 0.12em; }
+svg[data-zl="near"] .bm-labels { display: none; }
+.hoverchip {
+  position: fixed; z-index: 20; pointer-events: none;
+  background: rgba(250, 244, 228, 0.95); border: 1px solid var(--line-2); border-radius: 7px;
+  padding: 6px 10px; font-family: var(--mono); font-size: 9px; letter-spacing: 0.08em; color: var(--ink-dim);
+  box-shadow: 0 10px 24px rgba(42, 36, 32, 0.18); opacity: 0; transform: translateY(4px); transition: opacity 0.12s, transform 0.12s;
+  white-space: nowrap;
+}
+.hoverchip.on { opacity: 1; transform: none; }
+.hoverchip b { color: var(--ink); font-size: 10px; }
+.north { position: fixed; right: 44px; top: 104px; z-index: 9; width: 34px; opacity: 0.8; }
+.jumpnav { position: fixed; right: 96px; top: 108px; z-index: 10; display: flex; gap: 6px; }
+.jumpnav select {
+  appearance: none; font-family: var(--mono); font-size: 8.5px; letter-spacing: 0.14em; text-transform: uppercase;
+  color: var(--ink-dim); background: rgba(250, 244, 228, 0.92); border: 1px solid var(--line-2); border-radius: 8px;
+  padding: 7px 22px 7px 10px; cursor: pointer; box-shadow: 0 8px 18px rgba(42, 36, 32, 0.1);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='8' height='6'%3E%3Cpath d='M1 1l3 3 3-3' fill='none' stroke='%23965025' stroke-width='1.3'/%3E%3C/svg%3E");
+  background-repeat: no-repeat; background-position: right 8px center; max-width: 150px;
+}
+.jumpnav select:hover { border-color: var(--teak); color: var(--teak-deep); }
+.swrap { position: relative; }
+.swrap input {
+  font-family: var(--mono); font-size: 8.5px; letter-spacing: 0.14em;
+  color: var(--ink); background: rgba(250, 244, 228, 0.92); border: 1px solid var(--line-2); border-radius: 8px;
+  padding: 7px 10px; width: 132px; box-shadow: 0 8px 18px rgba(42, 36, 32, 0.1); outline: none;
+  transition: width 0.2s ease, border-color 0.2s ease;
+}
+.swrap input::placeholder { color: var(--ink-faint); text-transform: uppercase; }
+.swrap input:focus { border-color: var(--teak); width: 186px; }
+.sres {
+  position: absolute; top: calc(100% + 6px); right: 0; width: 252px; z-index: 30; display: none;
+  background: var(--paper-soft); border: 1px solid var(--line-2); border-radius: 10px;
+  box-shadow: 0 22px 50px rgba(42, 36, 32, 0.25); max-height: 46vh; overflow-y: auto; scrollbar-width: thin;
+}
+.sres.on { display: block; }
+.sres .sr { display: flex; align-items: baseline; gap: 8px; padding: 8px 12px; cursor: pointer; border-bottom: 1px solid rgba(213,198,165,0.45); }
+.sres .sr:last-child { border-bottom: none; }
+.sres .sr:hover, .sres .sr.hot { background: rgba(184, 97, 46, 0.09); }
+.sres .sr .kind { font-family: var(--mono); font-size: 6.5px; letter-spacing: 0.18em; color: var(--teak); text-transform: uppercase; min-width: 32px; flex: none; }
+.sres .sr .nm { font-family: var(--serif); font-size: 12.5px; color: var(--ink); flex: 1; line-height: 1.2; }
+.sres .sr .ctx { font-family: var(--mono); font-size: 7.5px; color: var(--ink-faint); letter-spacing: 0.08em; white-space: nowrap; max-width: 96px; overflow: hidden; text-overflow: ellipsis; }
+.sres .none { padding: 10px 12px; font-style: italic; font-size: 11px; color: var(--ink-dim); line-height: 1.5; }
+.emptycard {
+  position: fixed; left: 50%; top: 46%; transform: translate(-50%, -50%); z-index: 8; width: min(460px, 84vw);
+  background: var(--paper-soft); border: 1px solid var(--line-2); border-radius: 12px; text-align: center;
+  padding: 30px 34px 26px; box-shadow: 0 30px 70px rgba(42, 36, 32, 0.22);
+}
+.emptycard h2 { font-family: var(--mono); font-size: 10px; letter-spacing: 0.34em; text-transform: uppercase; color: var(--teak); font-weight: 500; margin-bottom: 12px; }
+.emptycard p { font-size: 13.5px; font-style: italic; color: var(--ink-dim); line-height: 1.65; margin-bottom: 10px; }
+.emptycard .cov { font-family: var(--mono); font-size: 9px; letter-spacing: 0.1em; color: var(--ink-faint); line-height: 2; }
+.emptycard .cov b { color: var(--ink-dim); font-weight: 500; }
+.emptycard .cov .covrow { display: flex; justify-content: space-between; gap: 14px; text-align: left; }
+.emptycard .cov .covrow .st { font-style: italic; }
+.emptycard .cov .covsrc { margin-top: 8px; font-size: 8px; letter-spacing: 0.08em; line-height: 1.5; color: var(--ink-faint); }
+.wmspanel {
+  position: fixed; left: 36px; top: 208px; z-index: 10; width: 252px;
+  background: rgba(250, 244, 228, 0.9); border: 1px solid var(--line-2); border-radius: 10px;
+  padding: 11px 13px 9px; backdrop-filter: blur(12px); box-shadow: 0 18px 40px rgba(42, 36, 32, 0.14);
+}
+.wmspanel__title { font-family: var(--mono); font-size: 8px; letter-spacing: 0.3em; text-transform: uppercase; color: var(--teak); margin-bottom: 7px; }
+.wmspanel__foot { font-family: var(--serif); font-style: italic; font-size: 9.5px; color: var(--ink-faint); border-top: 1px solid var(--line); margin-top: 7px; padding-top: 6px; line-height: 1.45; }
+.wrow { display: flex; align-items: center; gap: 7px; padding: 3px 2px; }
+.wrow input { accent-color: var(--teak); width: 11px; height: 11px; flex: none; cursor: pointer; }
+.wrow .wpad { width: 11px; flex: none; }
+.wrow .whost { font-family: var(--mono); font-size: 9px; color: var(--ink); flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.wrow .wtag { font-family: var(--mono); font-size: 7px; letter-spacing: 0.14em; color: var(--ink-faint); text-transform: uppercase; flex: none; }
+.wchips { display: flex; flex-wrap: wrap; gap: 4px; padding: 2px 0 4px 18px; max-height: 14vh; overflow-y: auto; scrollbar-width: thin; }
+.wchip { font-family: var(--mono); font-size: 7.5px; letter-spacing: 0.06em; color: var(--ink-dim); background: rgba(240, 230, 208, 0.6); border: 1px solid var(--line); border-radius: 999px; padding: 2px 8px; cursor: pointer; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.wchip:hover { border-color: var(--teak); color: var(--teak-deep); }
+.wchip.on { background: rgba(184, 97, 46, 0.12); border-color: var(--teak); color: var(--teak-deep); }
+.wnote { font-family: var(--serif); font-style: italic; font-size: 9.5px; color: var(--teak-deep); line-height: 1.45; padding: 1px 2px 3px 18px; }
+@media (prefers-reduced-motion: no-preference) {
+  .masthead, .legend, .status, .zoomctl, .colophon, .ribbon, .north, .jumpnav { animation: riseIn 0.9s cubic-bezier(0.22,1,0.36,1) both; }
+  .legend { animation-delay: 0.25s; } .status { animation-delay: 0.4s; } .zoomctl { animation-delay: 0.45s; }
+  .colophon { animation-delay: 0.2s; } .ribbon { animation-delay: 0.55s; } .north { animation-delay: 0.5s; } .jumpnav { animation-delay: 0.5s; }
+  svg.sheet { animation: sheetIn 1.2s cubic-bezier(0.22,1,0.36,1) 0.1s both; }
+  @keyframes riseIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+  @keyframes sheetIn { from { opacity: 0; transform: scale(0.988); } to { opacity: 1; } }
+}
+@media (max-width: 900px) {
+  .legend { width: 208px; left: 14px; bottom: 40px; } .dossier { right: 12px; width: 280px; }
+  .masthead { left: 20px; } .colophon { display: none; } .ribbon { top: unset; bottom: 90px; font-size: 7px; }
+  .stage { padding: 80px 12px 30px; } .jumpnav { right: 14px; top: 96px; flex-wrap: wrap; justify-content: flex-end; max-width: 72vw; } .north { display: none; }
+  .swrap input { width: 104px; } .swrap input:focus { width: 140px; }
+  .wmspanel { left: 14px; top: 196px; width: 208px; }
+}
+</style>
+</head>
+<body>
+
+<div class="masthead">
+  <div class="masthead__mark">◆ A FIELD GUIDE · PLAT II</div>
+  <div class="masthead__name">Pulau — <b>Zoning</b></div>
+  <div class="masthead__sub" id="mastheadSub">All-Bali pola ruang, official vectors only.<br/>Wheel to dive — borders stay hairline.</div>
+  <a class="backlink" href="index.html">← Plat I · The Island</a><a class="backlink" href="zoning.html">Demonstration sheet →</a>
+</div>
+<div class="colophon" id="colophon">Pulau Bali<br/>1 : cadastral<br/>· · ·<br/>MMXXVI</div>
+<div class="ribbon" id="ribbon"><b>Official geometry only</b> · screening, not legal advice · verify at GISTARU / OSS</div>
+<div class="plate"><span class="plate__caption">PL. II · PULAU BALI · POLA RUANG · RDTR + RTRW</span></div>
+
+<main class="stage"><svg class="sheet" id="sheet" xmlns="http://www.w3.org/2000/svg" data-zl="far"></svg></main>
+
+<svg class="north" viewBox="0 0 40 52"><path d="M20 4 L26 34 L20 28 L14 34 Z" fill="none" stroke="#6b5f4f" stroke-width="1.4"/><path d="M20 4 L26 34 L20 28 Z" fill="#6b5f4f" opacity="0.55"/><text x="20" y="48" text-anchor="middle" font-family="JetBrains Mono" font-size="11" fill="#6b5f4f">N</text></svg>
+
+<div class="jumpnav" id="jumpnav" style="display:none">
+  <div class="swrap"><input id="searchIn" type="search" placeholder="search…" title="Search kecamatan / desa (press /)" autocomplete="off" spellcheck="false"/><div class="sres" id="searchRes"></div></div>
+  <select id="jumpReg"><option value="">Regency…</option></select>
+  <select id="jumpKec"><option value="">Kecamatan…</option></select>
+</div>
+
+<div class="legend" id="legend" style="display:none">
+  <div class="legend__title">Pola Ruang — Zones</div>
+  <div id="legendRows"></div>
+  <div class="legend__note" id="legendNote"></div>
+</div>
+
+<aside class="dossier" id="dossier"></aside>
+<div class="hoverchip" id="hoverchip"></div>
+
+<div class="emptycard" id="emptycard" style="display:none">
+  <h2>Awaiting first delivery</h2>
+  <p id="emptyMsg">No zoning layers have been ingested yet. The sheet lights up regency by regency as official RDTR/RTRW vectors arrive — first up: <b>Badung</b>.</p>
+  <div class="cov" id="emptyCov"></div>
+</div>
+
+<div class="status">
+  <span id="cursorPos">—</span>
+  <span class="zl" id="zoomReadout">×1.0</span>
+  <span class="scalebar"><span class="bar" id="scaleBar" style="width:120px"></span><span class="lab" id="scaleLab">20 km</span></span>
+  <span class="net" id="netStat">…</span>
+</div>
+
+<div class="zoomctl">
+  <button class="zbtn" id="zin">+</button>
+  <button class="zbtn" id="zout">−</button>
+  <button class="zbtn" id="zreset" style="font-size:10px">⌂</button>
+  <button class="zbtn" id="zmeasure" style="font-size:11px" title="Measure area (M)">▱</button>
+</div>
+<div class="measurebox" id="measurebox"></div>
+
+<script>
+'use strict';
+/* PULAU Plat II — all-Bali zoning viewer (SVG chunk engine, Strategy B candidate).
+   Data contract: pipeline/out/kecamatan/index.json  [{file,regency,kecamatan,features,bbox:[w,s,e,n]}]
+   + chunk GeoJSONs (SCHEMA.md v1 properties), colors/names/verdicts joined live from data-in/zone_dictionary.json.
+   No data → honest empty state. Never draws geometry that didn't come from the pipeline. */
+
+const QS = new URLSearchParams(location.search);
+const DEV_DATA = QS.get('data'); // dev harness: ?data=path/to/out/kecamatan/ (test fixtures only)
+const ROOT = DEV_DATA ? (DEV_DATA.endsWith('/') ? DEV_DATA : DEV_DATA + '/') : 'pipeline/out/kecamatan/';
+const DICT_URL = 'data-in/zone_dictionary.json';
+const REGENCIES9 = ['Badung', 'Bangli', 'Buleleng', 'Denpasar', 'Gianyar', 'Jembrana', 'Karangasem', 'Klungkung', 'Tabanan'];
+
+/* Coverage honesty — regulation census per data-in/INVENTORY.md §1 (PUPRKIM Bali status page,
+   publ. 2024-07 upd. 2024-09; Gianyar count per a Feb-2026 tarubali note). Display-only metadata:
+   explains WHY a regency is empty (plan-regulation side). NEVER zoning data; verified live at harvest. */
+const REG_STATUS = {
+  Badung:     { st: '6 RDTR · full',               tip: 'All 6 WP established 2021–2023 · RTRW Perda 26/2013 (revising)' },
+  Bangli:     { st: '1 RDTR (+4 drafting) · ~23%', tip: 'Geopark Batur 2024 · RTRW Perda 1/2023' },
+  Buleleng:   { st: '2 RDTR (+5 drafting) · ~6%',  tip: 'Singaraja, Batu Ampar · RTRW Perda 9/2013 (revising)' },
+  Denpasar:   { st: '5 RDTR · full',               tip: 'All 5 WP established 2022–2023 · RTRW Perda 8/2021' },
+  Gianyar:    { st: '7 RDTR · ~full',              tip: 'Ubud, Sukawati, Tegalalang, Payangan + 3 per II-2026 note (verify) · RTRW Perda 2/2023' },
+  Jembrana:   { st: '2 RDTR (+5 drafting) · ~14%', tip: 'Negara, Melaya · RTRW Perda 1/2023' },
+  Karangasem: { st: '2 RDTR (+7 drafting) · ~9%',  tip: 'Amlapura, WP Karangasem · RTRW Perda 17/2020' },
+  Klungkung:  { st: 'no RDTR — RTRW only',         tip: 'None established (Nusa Penida RDTR stalled) · RTRW Perda 1/2024 · OSS falls back to manual PKKPR', rtrwOnly: true },
+  Tabanan:    { st: '2 RDTR (+8 drafting) · ~16%', tip: 'Kota Tabanan, Selemadeg Barat · RTRW Perda 3/2023' }
+};
+
+if (DEV_DATA) {
+  const r = document.getElementById('ribbon');
+  r.innerHTML = '<b>Dev harness</b> · non-official data path · ' + ROOT.replace(/</g, '&lt;');
+}
+
+/* ---------- projection: equirectangular meters, Bali anchor ---------- */
+const LAT0 = -8.45, LON0 = 115.15;
+const KX = 111320 * Math.cos(LAT0 * Math.PI / 180), KY = 111320;
+const fx = lon => (lon - LON0) * KX;
+const fy = lat => -(lat - LAT0) * KY;           // SVG y grows south
+const ilat = y => LAT0 - y / KY;
+const ilon = x => LON0 + x / KX;
+
+/* Bali frame (display frame only — not zoning geometry) */
+const FR = { w: 114.40, e: 115.75, s: -8.90, n: -8.00 };
+const WORLD = { x: fx(FR.w), y: fy(FR.n), w: fx(FR.e) - fx(FR.w), h: fy(FR.s) - fy(FR.n) };
+
+const NS = 'http://www.w3.org/2000/svg';
+const svg = document.getElementById('sheet');
+svg.innerHTML = '<defs id="defs"></defs><g class="grid" id="grid"></g><g id="basemap"></g><g id="wmsov"></g><g id="parcels"></g><g class="parcel-labels" id="parcelLabels"></g><g id="measure"></g>';
+const defs = document.getElementById('defs');
+const gP = document.getElementById('parcels');
+const gL = document.getElementById('parcelLabels');
+
+/* graticule every 0.1° */
+const grid = document.getElementById('grid');
+(function () {
+  let h = '';
+  for (let lon = Math.ceil(FR.w * 10) / 10; lon <= FR.e + 1e-9; lon = Math.round((lon + 0.1) * 10) / 10) {
+    const x = fx(lon);
+    h += `<line x1="${x.toFixed(0)}" y1="${WORLD.y}" x2="${x.toFixed(0)}" y2="${WORLD.y + WORLD.h}"/>`;
+    h += `<text x="${(x + 900).toFixed(0)}" y="${(WORLD.y + 3400).toFixed(0)}">${lon.toFixed(1)}° E</text>`;
+  }
+  for (let lat = Math.ceil(FR.s * 10) / 10; lat <= FR.n + 1e-9; lat = Math.round((lat + 0.1) * 10) / 10) {
+    const y = fy(lat);
+    h += `<line x1="${WORLD.x}" y1="${y.toFixed(0)}" x2="${WORLD.x + WORLD.w}" y2="${y.toFixed(0)}"/>`;
+    h += `<text x="${(WORLD.x + 1200).toFixed(0)}" y="${(y - 700).toFixed(0)}">${Math.abs(lat).toFixed(1)}° S</text>`;
+  }
+  grid.innerHTML = h;
+})();
+
+/* ---------- state ---------- */
+let DICT = null;               // zone_dictionary.json
+let INDEX = null;              // chunk index
+const CHUNKS = new Map();      // file -> {status, g, lg, feats:[{el,p,areaM2,cx,cy}], seen}
+let SEEN = 0;                  // monotonic visibility tick (chunk-eviction LRU)
+const zoneCounts = {};         // code -> feature count (loaded)
+const hiddenZones = new Set();
+let FID = 0;
+const FEAT = new Map();        // fid -> {p, areaM2, file}
+
+const netStat = document.getElementById('netStat');
+
+/* ---------- helpers ---------- */
+const esc = s => String(s == null ? '—' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+const rgbaParts = c => {
+  const m = /rgba?\(\s*(\d+)\s*,\s*(\d+)\s*,\s*(\d+)(?:\s*,\s*([\d.]+))?\s*\)/.exec(c || '');
+  return m ? { r: +m[1], g: +m[2], b: +m[3], a: m[4] == null ? 1 : +m[4] } : { r: 122, g: 145, b: 96, a: 0.4 };
+};
+const rgba = (p, a) => `rgba(${p.r},${p.g},${p.b},${a})`;
+const zsafe = code => code.replace(/[^A-Za-z0-9_-]/g, '_');
+
+/* hatch styles for protection-flavoured zones (tinted from dictionary color) */
+const HATCH = { HL: 'h45', PS: 'dash', RTH: 'dots', HP: 'h45', HK: 'h45', 'HP-1': 'h45', 'HP-2': 'h45', 'HP-3': 'h45', CB: 'dots', BA: 'dash', BJ: 'dash' };
+const patDone = new Set();
+function fillFor(code) {
+  const z = DICT.zones[code]; if (!z) return 'rgba(122,145,96,0.3)';
+  const kind = HATCH[code];
+  if (!kind) return z.color;
+  const id = 'pz-' + zsafe(code);
+  if (!patDone.has(id)) {
+    const p = rgbaParts(z.color);
+    let inner = `<rect width="100%" height="100%" fill="${rgba(p, 0.13)}"/>`;
+    let attrs = 'patternUnits="userSpaceOnUse" width="260" height="260"';
+    if (kind === 'h45') { attrs = 'patternUnits="userSpaceOnUse" width="260" height="260" patternTransform="rotate(45)"'; inner += `<line x1="0" y1="0" x2="0" y2="260" stroke="${rgba(p, 0.55)}" stroke-width="24"/>`; }
+    else if (kind === 'dash') { attrs = 'patternUnits="userSpaceOnUse" width="300" height="140"'; inner += `<line x1="0" y1="70" x2="180" y2="70" stroke="${rgba(p, 0.6)}" stroke-width="20" stroke-linecap="round"/>`; }
+    else { attrs = 'patternUnits="userSpaceOnUse" width="200" height="200"'; inner += `<circle cx="60" cy="60" r="17" fill="${rgba(p, 0.5)}"/><circle cx="160" cy="150" r="17" fill="${rgba(p, 0.45)}"/>`; }
+    defs.insertAdjacentHTML('beforeend', `<pattern id="${id}" ${attrs}>${inner}</pattern>`);
+    patDone.add(id);
+  }
+  return `url(#${id})`;
+}
+const swatchFill = code => fillFor(code);
+
+/* geometry → path (Polygon | MultiPolygon), projected meters */
+function ringD(ring) {
+  let d = 'M';
+  for (let i = 0; i < ring.length; i++) {
+    const c = ring[i];
+    d += (i ? 'L' : '') + fx(c[0]).toFixed(1) + ',' + fy(c[1]).toFixed(1);
+  }
+  return d + 'Z';
+}
+function geomToPath(geom) {
+  const polys = geom.type === 'Polygon' ? [geom.coordinates] : geom.type === 'MultiPolygon' ? geom.coordinates : [];
+  let d = '', areaM2 = 0, cx = 0, cy = 0, cn = 0;
+  for (const poly of polys) {
+    for (let r = 0; r < poly.length; r++) {
+      d += ringD(poly[r]);
+      let a2 = 0;
+      const ring = poly[r];
+      for (let i = 0, j = ring.length - 1; i < ring.length; j = i++) {
+        const xi = fx(ring[i][0]), yi = fy(ring[i][1]), xj = fx(ring[j][0]), yj = fy(ring[j][1]);
+        a2 += (xj + xi) * (yj - yi);
+        if (r === 0) { cx += xi; cy += yi; cn++; }
+      }
+      areaM2 += (r === 0 ? 1 : -1) * Math.abs(a2 / 2);
+    }
+  }
+  return { d, areaM2: Math.max(0, areaM2), cx: cn ? cx / cn : 0, cy: cn ? cy / cn : 0 };
+}
+
+/* ---------- boot: dictionary + index ---------- */
+Promise.all([
+  fetch(DICT_URL).then(r => { if (!r.ok) throw new Error('dictionary HTTP ' + r.status); return r.json(); }),
+  fetch(ROOT + 'index.json').then(r => { if (!r.ok) throw new Error('index HTTP ' + r.status); return r.json(); }).catch(e => ({ __err: e.message }))
+]).then(([dict, idx]) => {
+  DICT = dict;
+  if (idx && idx.__err) { INDEX = []; showEmpty('Index not reachable (' + esc(idx.__err) + '). If opened as a local file, serve the folder over http — or nothing has been merged yet.'); }
+  else { INDEX = idx; if (!INDEX.length) showEmpty(null); }
+  document.getElementById('netStat').textContent = 'chunks 0/' + INDEX.length;
+  buildJumpNav(); updateMasthead(); loadVisible();
+}).catch(e => {
+  showEmpty('Could not load the zone dictionary (' + esc(e.message) + '). Serve this folder over http.');
+  netStat.textContent = 'offline';
+});
+
+function showEmpty(msg) {
+  const card = document.getElementById('emptycard');
+  card.style.display = '';
+  if (msg) document.getElementById('emptyMsg').innerHTML = msg;
+  const covered = INDEX && INDEX.length ? [...new Set(INDEX.map(c => c.regency))] : [];
+  document.getElementById('emptyCov').innerHTML = REGENCIES9.map(r => {
+    const rs = REG_STATUS[r] || {};
+    const nm = covered.includes(r) ? '<b>● ' + r + '</b>' : '○ ' + r;
+    return '<div class="covrow" title="' + esc(rs.tip || '') + '"><span>' + nm + '</span><span class="st">' + esc(rs.st || '') + '</span></div>';
+  }).join('') +
+  '<div class="covsrc">RDTR column = regulation census (PUPRKIM Bali IX-2024 · Gianyar II-2026) — plan status, not data availability; verified live at harvest.</div>';
+}
+function updateMasthead() {
+  const covered = [...new Set((INDEX || []).map(c => c.regency))];
+  const kecs = (INDEX || []).length;
+  const feats = (INDEX || []).reduce((s, c) => s + (c.features || 0), 0);
+  document.getElementById('mastheadSub').innerHTML = covered.length
+    ? `${covered.length} of 9 regencies · ${kecs} kecamatan · ${feats.toLocaleString('en')} features.<br/>Official RDTR/RTRW vectors only.`
+    : 'All-Bali pola ruang, official vectors only.<br/>Coverage grows regency by regency.';
+  document.getElementById('colophon').innerHTML = (covered.length ? esc(covered.join(' · ')) : 'Pulau Bali') + '<br/>1 : cadastral<br/>· · ·<br/>MMXXVI';
+  if (covered.length) document.getElementById('emptycard').style.display = 'none';
+  const missing = REGENCIES9.filter(r => !covered.includes(r));
+  document.getElementById('legendNote').innerHTML =
+    (covered.length ? '<b>Coverage ' + covered.length + '/9.</b> ' : '') +
+    (missing.length ? 'Pending: ' + missing.map(r => (REG_STATUS[r] || {}).rtrwOnly ? r + '*' : r).join(', ') + '. ' : 'All nine regencies ingested. ') +
+    (missing.some(r => (REG_STATUS[r] || {}).rtrwOnly) ? '<i>* no published RDTR — RTRW authority only.</i> ' : '') +
+    'Dashed parcels = RTRW authority (detail plan pending). Hover a row to isolate; untick to hide.' +
+    (BM_LOADED ? ' Island outline: generalized basemap — display only, never zoning.' : '');
+}
+
+/* ---------- jump nav ---------- */
+function buildJumpNav() {
+  if (!INDEX.length) return;
+  const nav = document.getElementById('jumpnav'); nav.style.display = '';
+  const selR = document.getElementById('jumpReg'), selK = document.getElementById('jumpKec');
+  const regs = [...new Set(INDEX.map(c => c.regency))].sort();
+  regs.forEach(r => selR.insertAdjacentHTML('beforeend', `<option>${esc(r)}</option>`));
+  function fillKec() {
+    selK.innerHTML = '<option value="">Kecamatan…</option>';
+    INDEX.filter(c => !selR.value || c.regency === selR.value)
+      .forEach(c => selK.insertAdjacentHTML('beforeend', `<option value="${esc(c.file)}">${esc(c.kecamatan)}</option>`));
+  }
+  fillKec();
+  selR.addEventListener('change', () => {
+    fillKec();
+    const cs = INDEX.filter(c => c.regency === selR.value);
+    if (cs.length) flyToBBoxes(cs.map(c => c.bbox));
+  });
+  selK.addEventListener('change', () => {
+    const c = INDEX.find(x => x.file === selK.value);
+    if (c) flyToBBoxes([c.bbox]);
+  });
+}
+function flyToBBoxes(bbs) {
+  let w = 1e9, s = 1e9, e = -1e9, n = -1e9;
+  bbs.forEach(b => { w = Math.min(w, b[0]); s = Math.min(s, b[1]); e = Math.max(e, b[2]); n = Math.max(n, b[3]); });
+  const x0 = fx(w), y0 = fy(n), x1 = fx(e), y1 = fy(s);
+  const pad = Math.max((x1 - x0), (y1 - y0)) * 0.12 + 400;
+  let t = { x: x0 - pad, y: y0 - pad, w: (x1 - x0) + 2 * pad, h: (y1 - y0) + 2 * pad };
+  const ar = WORLD.h / WORLD.w;
+  if (t.h / t.w > ar) { const nw = t.h / ar; t.x -= (nw - t.w) / 2; t.w = nw; } else { const nh = t.w * ar; t.y -= (nh - t.h) / 2; t.h = nh; }
+  animateTo(clampT(t));
+}
+
+/* ---------- chunk loading (lazy by view bbox) ---------- */
+function viewLatLon() {
+  return { w: ilon(view.x), e: ilon(view.x + view.w), n: ilat(view.y), s: ilat(view.y + view.h) };
+}
+function loadVisible() {
+  if (!INDEX || !INDEX.length) return;
+  const v = viewLatLon(), mx = (v.e - v.w) * EVICT.marginFrac, my = (v.n - v.s) * EVICT.marginFrac;
+  const W = v.w - mx, E = v.e + mx, S = v.s - my, N = v.n + my;
+  SEEN++;
+  for (const c of INDEX) {
+    const b = c.bbox;
+    if (b[0] > E || b[2] < W || b[1] > N || b[3] < S) continue;
+    const have = CHUNKS.get(c.file);
+    if (have) { have.seen = SEEN; continue; }
+    fetchChunk(c);
+  }
+  evictBudget();
+}
+function fetchChunk(c) {
+  const rec = { status: 'loading', g: null, lg: null, feats: [], seen: SEEN };
+  CHUNKS.set(c.file, rec);
+  netProgress();
+  fetch(ROOT + c.file).then(r => { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
+    .then(fc => { rec.status = 'ok'; renderChunk(c, rec, fc); netProgress(); })
+    .catch(e => { rec.status = 'error'; console.warn('chunk failed', c.file, e); netProgress(); });
+}
+function netProgress() {
+  const done = [...CHUNKS.values()].filter(r => r.status === 'ok').length;
+  const bad = [...CHUNKS.values()].filter(r => r.status === 'error').length;
+  netStat.textContent = 'chunks ' + done + '/' + INDEX.length + (bad ? ' · ' + bad + ' failed' : '');
+}
+
+/* ---------- chunk budget eviction (DOM stays bounded at all-Bali scale) ---------- */
+/*EVICT-PURE-BEGIN*/
+function bboxIntersectsWSEN(b, W, S, E, N) {
+  /* b: [w,s,e,n] in lon/lat — true when the boxes overlap */
+  return !(b[0] > E || b[2] < W || b[1] > N || b[3] < S);
+}
+function chunkEvictPlan(loaded, v, opts) {
+  /* loaded: [{file, bbox:[w,s,e,n], features, seen}] (status-ok chunks only)
+     v: {w,e,s,n} view in lon/lat · opts: {marginFrac, maxChunks, maxFeats}
+     → files to evict: oldest `seen` first, then farthest from view centre, then
+       filename (determinism). Chunks intersecting the margin-expanded view are
+       protected — never listed, even if the budgets stay exceeded. Pure: no DOM,
+       no clock; `seen` is the caller's monotonic visibility tick. */
+  if (!Array.isArray(loaded) || !loaded.length) return [];
+  const o = opts || {};
+  const mf = o.marginFrac == null ? 0.25 : o.marginFrac;
+  const maxC = o.maxChunks == null ? 24 : o.maxChunks;
+  const maxF = o.maxFeats == null ? 20000 : o.maxFeats;
+  const mx = (v.e - v.w) * mf, my = (v.n - v.s) * mf;
+  const W = v.w - mx, E = v.e + mx, S = v.s - my, N = v.n + my;
+  const cx = (v.w + v.e) / 2, cy = (v.s + v.n) / 2;
+  let chunks = 0, feats = 0;
+  const cand = [];
+  for (const c of loaded) {
+    chunks++; feats += c.features || 0;
+    if (bboxIntersectsWSEN(c.bbox, W, S, E, N)) continue;
+    const dx = (c.bbox[0] + c.bbox[2]) / 2 - cx, dy = (c.bbox[1] + c.bbox[3]) / 2 - cy;
+    cand.push({ c, d2: dx * dx + dy * dy });
+  }
+  cand.sort((a, b) => ((a.c.seen || 0) - (b.c.seen || 0)) || (b.d2 - a.d2) || String(a.c.file).localeCompare(String(b.c.file)));
+  const out = [];
+  for (const x of cand) {
+    if (chunks <= maxC && feats <= maxF) break;
+    out.push(x.c.file);
+    chunks--; feats -= x.c.features || 0;
+  }
+  return out;
+}
+/*EVICT-PURE-END*/
+const EVICT = { marginFrac: 0.25, maxChunks: 24, maxFeats: 20000 };
+function evictBudget() {
+  if (!INDEX || !INDEX.length) return;
+  const loaded = [];
+  for (const [file, rec] of CHUNKS) {
+    if (rec.status !== 'ok') continue;
+    const meta = INDEX.find(c => c.file === file);
+    if (meta) loaded.push({ file, bbox: meta.bbox, features: rec.feats.length, seen: rec.seen || 0 });
+  }
+  const plan = chunkEvictPlan(loaded, viewLatLon(), EVICT);
+  for (const f of plan) evictChunk(f);
+  if (plan.length) { rebuildLegend(); netProgress(); }
+}
+function evictChunk(file) {
+  const rec = CHUNKS.get(file);
+  if (!rec || rec.status !== 'ok') return;
+  for (const f of rec.feats) {
+    const code = f.p.zone_code;
+    if (zoneCounts[code] != null && --zoneCounts[code] <= 0) delete zoneCounts[code];
+    FEAT.delete(+f.el.dataset.fid);
+  }
+  if (rec.g && rec.g.parentNode) rec.g.parentNode.removeChild(rec.g);
+  if (rec.lg && rec.lg.parentNode) rec.lg.parentNode.removeChild(rec.lg);
+  CHUNKS.delete(file);
+  if (selEl && !selEl.isConnected) closeDossier();
+}
+function renderChunk(c, rec, fc) {
+  const g = document.createElementNS(NS, 'g');
+  g.dataset.file = c.file;
+  let labels = '';
+  for (const ft of (fc.features || [])) {
+    const p = ft.properties || {};
+    if (!DICT.zones[p.zone_code]) { console.warn('zone not in dictionary (skipped):', p.zone_code); continue; }
+    const { d, areaM2, cx, cy } = geomToPath(ft.geometry || {});
+    if (!d) continue;
+    const el = document.createElementNS(NS, 'path');
+    el.setAttribute('d', d);
+    el.setAttribute('fill', fillFor(p.zone_code));
+    el.setAttribute('fill-rule', 'evenodd');
+    const cls = 'parcel z-' + zsafe(p.zone_code) + (p.authority !== 'rdtr' ? ' pend' : '');
+    el.setAttribute('class', cls);
+    const fid = ++FID;
+    el.dataset.fid = fid;
+    FEAT.set(fid, { p, areaM2, file: c.file });
+    if (hiddenZones.has(p.zone_code)) el.style.display = 'none';
+    g.appendChild(el);
+    rec.feats.push({ el, p, areaM2, cx, cy });
+    zoneCounts[p.zone_code] = (zoneCounts[p.zone_code] || 0) + 1;
+    const are = areaM2 / 100;
+    if (are >= 2) labels += `<text x="${cx.toFixed(0)}" y="${cy.toFixed(0)}"><tspan x="${cx.toFixed(0)}">${esc(p.zone_code)}</tspan><tspan class="are" x="${cx.toFixed(0)}" dy="1.15em">≈${are >= 100 ? Math.round(are) : are.toFixed(1)} are</tspan></text>`;
+  }
+  gP.appendChild(g);
+  const lg = document.createElementNS(NS, 'g');
+  lg.dataset.file = c.file;
+  lg.innerHTML = labels;
+  gL.appendChild(lg);
+  rec.g = g; rec.lg = lg;
+  rebuildLegend(); applyLOD();
+}
+
+/* ---------- legend (zones present in loaded data) ---------- */
+const VORD = { yes: 0, conditional: 1, no: 2 };
+function rebuildLegend() {
+  const codes = Object.keys(zoneCounts);
+  if (!codes.length) { document.getElementById('legend').style.display = 'none'; document.getElementById('legendRows').innerHTML = ''; return; }
+  document.getElementById('legend').style.display = '';
+  codes.sort((a, b) => (VORD[DICT.zones[a].verdict] - VORD[DICT.zones[b].verdict]) || a.localeCompare(b));
+  const lr = document.getElementById('legendRows');
+  lr.innerHTML = '';
+  codes.forEach(code => {
+    const m = DICT.zones[code];
+    const row = document.createElement('label');
+    row.className = 'lrow';
+    row.innerHTML = `<input type="checkbox" ${hiddenZones.has(code) ? '' : 'checked'} data-z="${esc(code)}"/>
+      <svg viewBox="0 0 16 12"><rect width="16" height="12" fill="${swatchFill(code)}"/></svg>
+      <span class="code">${esc(code)}</span><span class="nm">${esc(m.name_en)}</span><span class="ct">${zoneCounts[code]}</span>`;
+    row.addEventListener('mouseenter', () => setIso(code));
+    row.addEventListener('mouseleave', () => setIso(null));
+    row.querySelector('input').addEventListener('change', e => {
+      e.target.checked ? hiddenZones.delete(code) : hiddenZones.add(code);
+      forEachParcel((el, p) => { if (p.zone_code === code) el.style.display = e.target.checked ? '' : 'none'; });
+    });
+    lr.appendChild(row);
+  });
+}
+function forEachParcel(fn) { for (const rec of CHUNKS.values()) if (rec.feats) for (const f of rec.feats) fn(f.el, f.p); }
+function setIso(code) { forEachParcel((el, p) => { el.style.opacity = (code && p.zone_code !== code) ? 0.15 : ''; }); }
+
+/* ---------- pan & zoom (ported engine, deep-zoom limits) ---------- */
+const ZMAX = 4000, ZMIN = 1;
+let view = { ...WORLD };
+let animTok = 0;
+function apply() {
+  svg.setAttribute('viewBox', `${view.x} ${view.y} ${view.w} ${view.h}`);
+  const z = WORLD.w / view.w;
+  document.getElementById('zoomReadout').textContent = '×' + (z < 10 ? z.toFixed(1) : Math.round(z));
+  const rect = svg.getBoundingClientRect();
+  const scale = Math.min(rect.width / view.w, rect.height / view.h);
+  const mPerPx = 1 / scale;
+  svg.dataset.zl = mPerPx > 45 ? 'far' : mPerPx > 4 ? 'mid' : 'near';
+  const target = 130 * mPerPx;
+  const nice = [50000, 20000, 10000, 5000, 2000, 1000, 500, 250, 100, 50, 25, 10, 5].find(n => n <= target) || 5;
+  document.getElementById('scaleBar').style.width = (nice / mPerPx) + 'px';
+  document.getElementById('scaleLab').textContent = nice >= 1000 ? (nice / 1000) + ' km' : nice + ' m';
+  gL.style.fontSize = (11.5 * mPerPx) + 'px';
+  gL.style.strokeWidth = (2.6 * mPerPx) + 'px';
+  grid.style.fontSize = Math.min(30 * mPerPx, 1400) + 'px';
+  if (BM_LABELS) BM_LABELS.style.fontSize = Math.min(34 * mPerPx, 2200) + 'px';
+  if (MEAS) renderMeasure();
+  scheduleAfterMove();
+}
+let lodTimer = null, lastZL = '';
+function scheduleAfterMove() {
+  clearTimeout(lodTimer);
+  lodTimer = setTimeout(() => { loadVisible(); applyLOD(); wmsRefresh(); pushPermalink(); }, 180);
+}
+function applyLOD() {
+  /* precision untouched — LOD only hides sub-pixel parcels far out */
+  const rect = svg.getBoundingClientRect();
+  const scale = Math.min(rect.width / view.w, rect.height / view.h);
+  const minA = Math.pow(1.1 / scale, 2);
+  forEachParcel((el, p) => {
+    if (hiddenZones.has(p.zone_code)) return;
+    const a = FEAT.get(+el.dataset.fid).areaM2;
+    el.style.display = a < minA ? 'none' : '';
+  });
+}
+function clampT(t) {
+  const keep = view; view = { ...t }; clampView(); const c = { ...view }; view = keep; return c;
+}
+function clampView() {
+  view.w = Math.min(WORLD.w, Math.max(WORLD.w / ZMAX, view.w));
+  view.h = view.w * (WORLD.h / WORLD.w);
+  view.x = Math.max(WORLD.x - view.w * 0.15, Math.min(WORLD.x + WORLD.w - view.w * 0.85, view.x));
+  view.y = Math.max(WORLD.y - view.h * 0.15, Math.min(WORLD.y + WORLD.h - view.h * 0.85, view.y));
+}
+function animateTo(t) {
+  const tok = ++animTok, s = { ...view }, t0 = performance.now(), MS = 700;
+  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (reduced) { Object.assign(view, t); apply(); return; }
+  (function step(now) {
+    if (tok !== animTok) return;
+    const k = Math.min(1, (now - t0) / MS);
+    const e = k < 0.5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2;
+    ['x', 'y', 'w', 'h'].forEach(d => view[d] = s[d] + (t[d] - s[d]) * e);
+    apply();
+    if (k < 1) requestAnimationFrame(step);
+  })(t0);
+}
+function s2w(cx, cy) {
+  const r = svg.getBoundingClientRect();
+  const scale = Math.min(r.width / view.w, r.height / view.h);
+  const ox = (r.width - view.w * scale) / 2, oy = (r.height - view.h * scale) / 2;
+  return { x: view.x + (cx - r.left - ox) / scale, y: view.y + (cy - r.top - oy) / scale };
+}
+function zoomBy(f, focal, animated) {
+  const z = WORLD.w / view.w, nz = Math.max(ZMIN, Math.min(ZMAX, z * f));
+  if (nz === z) return;
+  const nw = WORLD.w / nz, nh = WORLD.h / nz, r = nw / view.w;
+  const t = { x: focal.x - (focal.x - view.x) * r, y: focal.y - (focal.y - view.y) * r, w: nw, h: nh };
+  const c = clampT(t);
+  animated ? animateTo(c) : (Object.assign(view, c), apply());
+}
+svg.addEventListener('wheel', e => { e.preventDefault(); zoomBy(e.deltaY < 0 ? 1.16 : 1 / 1.16, s2w(e.clientX, e.clientY), false); }, { passive: false });
+svg.addEventListener('dblclick', e => { if (MEAS) { e.preventDefault(); measFinish(); return; } zoomBy(2.3, s2w(e.clientX, e.clientY), true); });
+document.getElementById('zin').addEventListener('click', () => zoomBy(1.5, { x: view.x + view.w / 2, y: view.y + view.h / 2 }, true));
+document.getElementById('zout').addEventListener('click', () => zoomBy(1 / 1.5, { x: view.x + view.w / 2, y: view.y + view.h / 2 }, true));
+document.getElementById('zreset').addEventListener('click', () => animateTo({ ...WORLD }));
+
+let drag = null, moved = false;
+svg.addEventListener('pointerdown', e => {
+  drag = { sx: e.clientX, sy: e.clientY, v: { ...view } }; moved = false;
+  /* NOTE: do NOT setPointerCapture here - capture retargets the ensuing click
+     to the svg, so it never bubbles through gP and the dossier handler starves
+     (real-browser bug, found+fixed 2026-07-11). Capture engages on real drag below. */
+});
+svg.addEventListener('pointermove', e => {
+  const w = s2w(e.clientX, e.clientY);
+  const lat = ilat(w.y), lon = ilon(w.x);
+  document.getElementById('cursorPos').textContent = Math.abs(lat).toFixed(5) + '° S · ' + lon.toFixed(5) + '° E';
+  if (!drag) return;
+  const dx = e.clientX - drag.sx, dy = e.clientY - drag.sy;
+  if (Math.abs(dx) + Math.abs(dy) > 3 && !moved) {
+    moved = true; svg.classList.add('panning');
+    try { svg.setPointerCapture(e.pointerId); } catch (_) {}
+  }
+  const r = svg.getBoundingClientRect();
+  const scale = Math.min(r.width / view.w, r.height / view.h);
+  view.x = drag.v.x - dx / scale; view.y = drag.v.y - dy / scale;
+  clampView(); apply();
+});
+['pointerup', 'pointercancel'].forEach(ev => svg.addEventListener(ev, e => {
+  drag = null; svg.classList.remove('panning');
+  try { svg.releasePointerCapture(e.pointerId); } catch (_) {}
+}));
+
+/* ---------- permalink ?lat&lon&z ---------- */
+function pushPermalink() {
+  if (!history.replaceState) return;
+  const cx = view.x + view.w / 2, cy = view.y + view.h / 2;
+  const z = WORLD.w / view.w;
+  const p = new URLSearchParams(location.search);
+  p.set('lat', ilat(cy).toFixed(5)); p.set('lon', ilon(cx).toFixed(5)); p.set('z', z < 10 ? z.toFixed(2) : Math.round(z));
+  history.replaceState(null, '', location.pathname + '?' + p.toString());
+}
+(function initFromPermalink() {
+  const lat = parseFloat(QS.get('lat')), lon = parseFloat(QS.get('lon')), z = parseFloat(QS.get('z'));
+  if (isFinite(lat) && isFinite(lon) && isFinite(z) && z >= 1) {
+    const w = WORLD.w / Math.min(ZMAX, Math.max(1, z)), h = w * (WORLD.h / WORLD.w);
+    view = clampT({ x: fx(lon) - w / 2, y: fy(lat) - h / 2, w, h });
+  }
+  /* Land-panel deep link: optional area name for orientation only (not zoning data). */
+  const areaName = (QS.get('area') || '').trim();
+  const areaKey = (QS.get('key') || '').trim().toLowerCase();
+  if (areaName) {
+    const sub = document.getElementById('mastheadSub');
+    const safe = areaName.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+    if (sub) {
+      sub.innerHTML = 'Near <b>' + safe + '</b> · navigation aid ±1–2 km.<br/>Official vectors only — screening, not legal advice.';
+    }
+    document.title = 'PULAU — Plat II · ' + areaName;
+  }
+  /* Round-trip: open Plat I land panel for this pocket when key is present. */
+  if (areaKey && /^[a-z0-9_]{2,48}$/.test(areaKey)) {
+    const back = document.querySelector('a.backlink[href="index.html"], a.backlink[href^="index.html?"]');
+    if (back) {
+      back.href = 'index.html?mode=land&area=' + encodeURIComponent(areaKey);
+      back.textContent = '← Plat I · Land · ' + (areaName || areaKey);
+    }
+  }
+})();
+
+/* When framed in the atlas, back-link returns chrome to Bali land mode (not a bare iframe hop). */
+document.addEventListener('click', function (e) {
+  const a = e.target && e.target.closest && e.target.closest('a.backlink');
+  if (!a) return;
+  const href = a.getAttribute('href') || '';
+  if (!/^index\.html(\?|$)/i.test(href)) return;
+  try {
+    if (!window.parent || window.parent === window) return;
+    e.preventDefault();
+    const q = href.includes('?') ? href.split('?').slice(1).join('?') : 'mode=land';
+    const cq = new URLSearchParams(q);
+    const mode = (cq.get('mode') || 'land').toLowerCase();
+    const area = (cq.get('area') || cq.get('key') || '').toLowerCase();
+    let query = 'mode=' + encodeURIComponent(mode);
+    if (area && /^[a-z0-9_]{2,48}$/.test(area)) query += '&area=' + encodeURIComponent(area);
+    window.parent.postMessage({
+      source: 'pulau-sheet',
+      type: 'atlas-navigate',
+      sheet: 'bali',
+      query: query,
+      area: area || null
+    }, window.location.origin);
+  } catch (_) {}
+});
+
+/* ---------- hover chip + dossier ---------- */
+const chip = document.getElementById('hoverchip');
+gP.addEventListener('pointermove', e => {
+  const t = e.target.closest('.parcel');
+  if (!t || moved) { chip.classList.remove('on'); return; }
+  const f = FEAT.get(+t.dataset.fid); if (!f) return;
+  const m = DICT.zones[f.p.zone_code];
+  const verdictTxt = m.verdict === 'yes' ? 'buildable' : m.verdict === 'conditional' ? 'conditional' : 'not buildable';
+  chip.innerHTML = `<b>${esc(f.p.zone_code)}</b> · ${esc(m.name_en)}<br>≈${(f.areaM2 / 100).toFixed(1)} are · ${verdictTxt} · ${esc(f.p.kecamatan)}`;
+  chip.style.left = Math.min(e.clientX + 16, innerWidth - 230) + 'px';
+  chip.style.top = (e.clientY - 10) + 'px';
+  chip.classList.add('on');
+});
+gP.addEventListener('pointerleave', () => chip.classList.remove('on'));
+
+const dossier = document.getElementById('dossier');
+let selEl = null;
+const AUTH_LABEL = { rdtr: 'RDTR — detail plan', rtrw_kab: 'RTRW kabupaten — detail plan pending', rtrw_prov: 'RTRW provinsi — detail plan pending' };
+gP.addEventListener('click', e => {
+  if (moved) return;
+  const t = e.target.closest('.parcel'); if (!t) return;
+  if (selEl) selEl.classList.remove('sel');
+  selEl = t; t.classList.add('sel');
+  const f = FEAT.get(+t.dataset.fid), p = f.p, m = DICT.zones[p.zone_code];
+  const vc = m.verdict === 'yes' ? 'v-yes' : (m.verdict === 'conditional' ? 'v-cond' : 'v-no');
+  const stat = (v, u) => v == null ? '—' : v + (u || '');
+  dossier.innerHTML = `
+    <button class="dossier__close" id="dclose">✕ CLOSE</button>
+    <div class="dossier__id">${esc(p.zone_code)} · ${esc(p.regency)} / ${esc(p.kecamatan)}${p.desa ? ' / ' + esc(p.desa) : ''}</div>
+    <div class="dossier__zone"><span class="dossier__sw" style="background:${rgba(rgbaParts(m.color), Math.min(1, rgbaParts(m.color).a + 0.25))}"></span><span class="dossier__name">${esc(m.name_en)}</span></div>
+    <div class="dossier__local">${esc(m.name_id)} · <span style="letter-spacing:0.06em">${esc(p.zone_code_src)}</span></div>
+    <div class="dossier__verdict ${vc}">${m.vt}</div>
+    <div class="dstats">
+      <div class="dstat"><b>≈${(f.areaM2 / 100) >= 100 ? Math.round(f.areaM2 / 100) : (f.areaM2 / 100).toFixed(1)}</b><span>are</span></div>
+      <div class="dstat"><b>${stat(p.kdb, '%')}</b><span>KDB cover</span></div>
+      <div class="dstat"><b>${stat(p.klb)}</b><span>KLB ratio</span></div>
+      <div class="dstat"><b>${stat(p.kdh, '%')}</b><span>KDH green</span></div>
+    </div>
+    ${m.note ? `<div class="dossier__note">${m.note}</div>` : ''}
+    ${m.pit ? `<div class="dossier__pit"><b>◆ Common pitfall</b>${m.pit}</div>` : ''}
+    <div class="dossier__prov"><b>Provenance</b>
+      <span class="k">authority</span> ${esc(AUTH_LABEL[p.authority] || p.authority)}<br/>
+      <span class="k">regulation</span> ${esc(p.regulation)}<br/>
+      <span class="k">vintage</span> ${esc(p.vintage)} · <span class="k">retrieved</span> ${esc(p.retrieved)}<br/>
+      <span class="k">source</span> ${esc(p.source)} · ${esc(p.source_layer)}${p.gsb ? '<br/><span class="k">GSB setback</span> ' + esc(p.gsb) : ''}
+    </div>
+    ${m.confidence === 'provisional' ? '<div class="dossier__flag">Dictionary entry marked <b>provisional</b> — verdict pending confirmation against this delivery’s official legend.</div>' : ''}
+    ${p.authority !== 'rdtr' ? '<div class="dossier__flag">RTRW-level geometry: coarser than a detail plan. Treat boundaries as indicative until the RDTR for this kecamatan is ingested.</div>' : ''}`;
+  dossier.classList.add('on');
+  document.getElementById('dclose').addEventListener('click', closeDossier);
+});
+function closeDossier() {
+  dossier.classList.remove('on');
+  if (selEl) { selEl.classList.remove('sel'); selEl = null; }
+}
+document.addEventListener('keydown', e => {
+  const tg = e.target && e.target.tagName;
+  if (tg === 'SELECT' || tg === 'INPUT' || tg === 'TEXTAREA') return;
+  if (e.key === '/') {
+    const nav = document.getElementById('jumpnav');
+    const si = document.getElementById('searchIn');
+    if (nav && nav.style.display !== 'none' && si) { e.preventDefault(); si.focus(); si.select(); }
+    return;
+  }
+  if (e.key === 'm' || e.key === 'M') { toggleMeasure(); return; }
+  if (MEAS) {
+    if (e.key === 'Escape') { toggleMeasure(false); return; }
+    if (e.key === 'Enter') { e.preventDefault(); measFinish(); return; }
+    if (e.key === 'Backspace') { e.preventDefault(); if (!MEAS.done && MEAS.pts.length) { MEAS.pts.pop(); renderMeasure(); } else measReset(); return; }
+  }
+  if (e.key === 'Escape') closeDossier();
+  if (e.key === '+' || e.key === '=') zoomBy(1.5, { x: view.x + view.w / 2, y: view.y + view.h / 2 }, true);
+  if (e.key === '-') zoomBy(1 / 1.5, { x: view.x + view.w / 2, y: view.y + view.h / 2 }, true);
+  if (e.key === '0') animateTo({ ...WORLD });
+});
+
+/* ---------- measure-in-are tool (Phase 4 item 11) ---------- */
+/* Same equirectangular plane + shoelace as parcel areas (fx/fy) — screening figures, marked ≈. */
+/*MEAS-PURE-BEGIN*/
+function measStats(pts) {
+  let perimM = 0, a2 = 0;
+  for (let i = 0; i < pts.length; i++) {
+    const p = pts[i], q = pts[(i + 1) % pts.length];
+    if (i < pts.length - 1) perimM += Math.hypot(q.x - p.x, q.y - p.y);
+    a2 += (q.x + p.x) * (q.y - p.y);
+  }
+  if (pts.length > 2) perimM += Math.hypot(pts[0].x - pts[pts.length - 1].x, pts[0].y - pts[pts.length - 1].y);
+  return { perimM, areaM2: pts.length > 2 ? Math.abs(a2 / 2) : 0 };
+}
+function measFmt(st) {
+  const are = st.areaM2 / 100;
+  const A = st.areaM2 === 0 ? '—'
+    : are >= 100 ? '≈' + Math.round(are).toLocaleString('en') + ' are · ' + (are / 100).toFixed(2) + ' ha'
+    : are >= 2 ? '≈' + are.toFixed(1) + ' are'
+    : '≈' + Math.round(st.areaM2) + ' m² · ' + are.toFixed(2) + ' are';
+  const P = st.perimM >= 2000 ? (st.perimM / 1000).toFixed(2) + ' km' : Math.round(st.perimM) + ' m';
+  return { A, P };
+}
+/*MEAS-PURE-END*/
+var MEAS = null;
+const gM = document.getElementById('measure');
+const measBox = document.getElementById('measurebox');
+const measBtn = document.getElementById('zmeasure');
+function toggleMeasure(force) {
+  const on = force == null ? !MEAS : force;
+  MEAS = on ? { pts: [], done: false, cursor: null } : null;
+  svg.classList.toggle('measuring', !!MEAS);
+  measBtn.classList.toggle('on', !!MEAS);
+  measBox.classList.toggle('on', !!MEAS);
+  chip.classList.remove('on');
+  renderMeasure();
+}
+function measReset() { if (MEAS) { MEAS = { pts: [], done: false, cursor: null }; renderMeasure(); } }
+function measFinish() {
+  if (!MEAS || MEAS.done) return;
+  const rct = svg.getBoundingClientRect();
+  const eps = 4 / Math.min(rct.width / view.w, rct.height / view.h);
+  while (MEAS.pts.length > 1) {
+    const a = MEAS.pts[MEAS.pts.length - 1], b = MEAS.pts[MEAS.pts.length - 2];
+    if (Math.hypot(a.x - b.x, a.y - b.y) < eps) MEAS.pts.pop(); else break;
+  }
+  if (MEAS.pts.length < 3) { renderMeasure(); return; }
+  MEAS.done = true; MEAS.cursor = null; renderMeasure();
+}
+function renderMeasure() {
+  if (!MEAS) { gM.innerHTML = ''; measBox.innerHTML = ''; return; }
+  const rct = svg.getBoundingClientRect();
+  const mpp = 1 / Math.min(rct.width / view.w, rct.height / view.h);
+  const live = (!MEAS.done && MEAS.cursor && MEAS.pts.length) ? MEAS.pts.concat([MEAS.cursor]) : MEAS.pts;
+  let h = '';
+  if (live.length > 1) {
+    let d = 'M' + live.map(p => p.x.toFixed(1) + ',' + p.y.toFixed(1)).join('L');
+    if (live.length > 2) d += 'Z';
+    h += '<path class="mfill" d="' + d + '"/>';
+  }
+  const r = (3.2 * mpp).toFixed(1), sw = (1.1 * mpp).toFixed(1);
+  for (const p of MEAS.pts) h += '<circle cx="' + p.x.toFixed(1) + '" cy="' + p.y.toFixed(1) + '" r="' + r + '" style="stroke-width:' + sw + 'px"/>';
+  gM.innerHTML = h;
+  const f = measFmt(measStats(live));
+  measBox.innerHTML = MEAS.pts.length === 0
+    ? 'MEASURE · click the sheet to place the first point<span class="hint">dbl-click / enter closes · backspace undoes · esc exits</span>'
+    : '<b>' + f.A + '</b> · ' + f.P + ' · ' + live.length + ' pts' + (MEAS.done ? ' · closed' : '') +
+      '<span class="hint">' + (MEAS.done ? 'click starts a new shape' : 'dbl-click / enter closes · backspace undoes') + ' · esc exits</span>';
+}
+measBtn.addEventListener('click', () => toggleMeasure());
+svg.addEventListener('click', e => {
+  if (!MEAS || moved) return;
+  if (MEAS.done) MEAS = { pts: [], done: false, cursor: null };
+  MEAS.pts.push(s2w(e.clientX, e.clientY));
+  renderMeasure();
+});
+svg.addEventListener('pointermove', e => {
+  if (!MEAS || MEAS.done) return;
+  MEAS.cursor = s2w(e.clientX, e.clientY);
+  renderMeasure();
+});
+
+/* ---------- search: kecamatan / desa (Phase 4 item 11) ---------- */
+/* Kecamatan + regency come from the merge index (searchable before their chunks load);
+   desa names come from loaded chunk features AND from the index's per-chunk desa[]
+   (merge.py v1.1+), so desas of unloaded areas are searchable too — picking one flies
+   to the kecamatan, pulls the chunk in, then refines onto the desa's parcels. */
+/*SEARCH-PURE-BEGIN*/
+function searchNorm(s) {
+  return String(s == null ? '' : s).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/\s+/g, ' ').trim();
+}
+function searchScore(query, name) {
+  /* rank: exact > prefix > word-start > substring; higher = better; -1 = no match */
+  const q = searchNorm(query), n = searchNorm(name);
+  if (!q || !n) return -1;
+  if (n === q) return 100;
+  if (n.startsWith(q)) return 80 - Math.min(20, n.length - q.length);
+  const wb = n.indexOf(' ' + q);
+  if (wb >= 0) return 55 - Math.min(15, wb);
+  const i = n.indexOf(q);
+  if (i >= 0) return 30 - Math.min(15, i);
+  return -1;
+}
+function searchRank(query, cands, limit) {
+  /* cands: [{name, kind, …}] → best matches; ties: kecamatan > desa > regency, then shorter, then alpha */
+  const KP = { kecamatan: 3, desa: 2, regency: 1 };
+  const out = [];
+  for (const c of cands) {
+    const s = searchScore(query, c.name);
+    if (s >= 0) out.push({ c, s });
+  }
+  out.sort((a, b) => (b.s - a.s) || ((KP[b.c.kind] || 0) - (KP[a.c.kind] || 0)) ||
+    (a.c.name.length - b.c.name.length) || String(a.c.name).localeCompare(String(b.c.name)));
+  return out.slice(0, limit || 9).map(o => o.c);
+}
+function searchIndexDesaCands(index, seen) {
+  /* index: merge index entries (carry desa[] since merge.py v1.1); seen: Set of
+     'desa·kecamatan' keys already covered by loaded chunks. → candidates for desas the
+     viewer only knows from the index; dedups within the index and mutates `seen`. */
+  const out = [];
+  if (!Array.isArray(index)) return out;
+  for (const c of index) {
+    if (!c || !Array.isArray(c.desa)) continue;
+    for (const d of c.desa) {
+      if (!d) continue;
+      const key = d + '·' + c.kecamatan;
+      if (seen.has(key)) continue;
+      seen.add(key);
+      out.push({ kind: 'desa', name: d, ctx: c.kecamatan, bboxes: [c.bbox], file: c.file });
+    }
+  }
+  return out;
+}
+/*SEARCH-PURE-END*/
+const sIn = document.getElementById('searchIn');
+const sRes = document.getElementById('searchRes');
+let sHot = -1, sList = [];
+function searchCandidates() {
+  const cands = [];
+  if (INDEX && INDEX.length) {
+    const regs = new Map();
+    for (const c of INDEX) {
+      cands.push({ kind: 'kecamatan', name: c.kecamatan, ctx: c.regency, bboxes: [c.bbox] });
+      if (!regs.has(c.regency)) regs.set(c.regency, []);
+      regs.get(c.regency).push(c.bbox);
+    }
+    for (const [r, bbs] of regs) cands.push({ kind: 'regency', name: r, ctx: bbs.length + ' kec.', bboxes: bbs });
+  }
+  const desas = new Map();
+  for (const rec of CHUNKS.values()) {
+    if (!rec.feats) continue;
+    for (const f of rec.feats) {
+      const d = f.p.desa;
+      if (!d) continue;
+      const key = d + '·' + f.p.kecamatan;
+      if (!desas.has(key)) desas.set(key, { kind: 'desa', name: d, ctx: f.p.kecamatan, els: [] });
+      desas.get(key).els.push(f.el);
+    }
+  }
+  for (const v of desas.values()) cands.push(v);
+  for (const v of searchIndexDesaCands(INDEX, new Set(desas.keys()))) cands.push(v);
+  return cands;
+}
+function elsBBoxLatLon(els) {
+  let x0 = 1e15, y0 = 1e15, x1 = -1e15, y1 = -1e15;
+  for (const el of els) {
+    try { const b = el.getBBox(); x0 = Math.min(x0, b.x); y0 = Math.min(y0, b.y); x1 = Math.max(x1, b.x + b.width); y1 = Math.max(y1, b.y + b.height); } catch (_) {}
+  }
+  if (x1 <= x0 || y1 <= y0) return null;
+  return [ilon(x0), ilat(y1), ilon(x1), ilat(y0)];   /* [w,s,e,n] — svg y grows south */
+}
+function searchGo(c) {
+  sRes.classList.remove('on'); sIn.blur();
+  if (c.kind === 'desa' && c.els) { const bb = elsBBoxLatLon(c.els); if (bb) flyToBBoxes([bb]); return; }
+  if (c.bboxes && c.bboxes.length) flyToBBoxes(c.bboxes);
+  if (c.kind === 'desa' && c.file) {
+    /* desa known only from the index: its chunk may not be in yet — pull it, then refine */
+    const entry = (INDEX || []).find(x => x.file === c.file);
+    if (entry && !CHUNKS.has(entry.file)) fetchChunk(entry);
+    searchRefine(c, 40);
+  }
+}
+function searchRefine(c, tries) {
+  /* once the chunk lands, zoom from the kecamatan bbox onto the desa's own parcels */
+  const rec = CHUNKS.get(c.file);
+  if (rec && rec.status === 'ok') {
+    const want = searchNorm(c.name);
+    const els = (rec.feats || []).filter(f => searchNorm(f.p.desa) === want).map(f => f.el);
+    const bb = els.length ? elsBBoxLatLon(els) : null;
+    if (bb) flyToBBoxes([bb]);
+    return;
+  }
+  if (rec && rec.status === 'error') return;
+  if (tries > 0) setTimeout(() => searchRefine(c, tries - 1), 250);
+}
+function searchRender() {
+  const q = sIn.value;
+  if (!searchNorm(q)) { sRes.classList.remove('on'); sList = []; sHot = -1; return; }
+  sList = searchRank(q, searchCandidates(), 9);
+  sHot = sList.length ? 0 : -1;
+  if (sList.length) {
+    sRes.innerHTML = sList.map((c, i) =>
+      `<div class="sr${i === sHot ? ' hot' : ''}" data-i="${i}"><span class="kind">${c.kind === 'kecamatan' ? 'KEC' : c.kind === 'regency' ? 'REG' : 'DESA'}</span><span class="nm">${esc(c.name)}</span><span class="ctx">${esc(c.ctx)}</span></div>`).join('');
+  } else {
+    const done = [...CHUNKS.values()].filter(r => r.status === 'ok').length;
+    sRes.innerHTML = '<div class="none">No match. Kecamatan, regency and index-listed desas are searchable up front; other desa names join as their chunks load' +
+      (INDEX && INDEX.length ? ' (' + done + '/' + INDEX.length + ' loaded)' : '') + ' — the kecamatan menu pulls areas in.</div>';
+  }
+  sRes.classList.add('on');
+}
+if (sIn) {
+  sIn.addEventListener('input', searchRender);
+  sIn.addEventListener('focus', searchRender);
+  sIn.addEventListener('keydown', e => {
+    if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
+      e.preventDefault();
+      if (!sList.length) return;
+      sHot = (sHot + (e.key === 'ArrowDown' ? 1 : sList.length - 1)) % sList.length;
+      const rows = sRes.querySelectorAll('.sr');
+      rows.forEach((el, i) => el.classList.toggle('hot', i === sHot));
+      if (rows[sHot]) rows[sHot].scrollIntoView({ block: 'nearest' });
+    } else if (e.key === 'Enter') { e.preventDefault(); if (sHot >= 0 && sList[sHot]) searchGo(sList[sHot]); }
+    else if (e.key === 'Escape') { sRes.classList.remove('on'); sIn.blur(); }
+  });
+  sRes.addEventListener('pointerdown', e => {
+    const t = e.target.closest('.sr'); if (!t) return;
+    e.preventDefault(); searchGo(sList[+t.dataset.i]);
+  });
+  document.addEventListener('pointerdown', e => { if (!e.target.closest('.swrap')) sRes.classList.remove('on'); });
+}
+
+/* ---------- island basemap underlay (display-only context; zoning geometry never comes from here) ---------- */
+/*TOPO-PURE-BEGIN*/
+function topoArcPoints(topo, i) {
+  const rev = i < 0, idx = rev ? ~i : i, arc = topo.arcs[idx];
+  const t = topo.transform, pts = [];
+  if (t) {
+    let x = 0, y = 0;
+    for (const d of arc) { x += d[0]; y += d[1]; pts.push([x * t.scale[0] + t.translate[0], y * t.scale[1] + t.translate[1]]); }
+  } else { for (const d of arc) pts.push([d[0], d[1]]); }
+  return rev ? pts.slice().reverse() : pts;
+}
+function topoRing(topo, arcIdxs) {
+  const out = [];
+  for (const i of arcIdxs) {
+    const pts = topoArcPoints(topo, i);
+    for (let k = out.length ? 1 : 0; k < pts.length; k++) out.push(pts[k]);
+  }
+  if (out.length && (out[0][0] !== out[out.length - 1][0] || out[0][1] !== out[out.length - 1][1])) out.push(out[0]);
+  return out;
+}
+function topoToPolys(topo) {
+  const polys = [];
+  const walk = g => {
+    if (!g) return;
+    if (g.type === 'GeometryCollection') { (g.geometries || []).forEach(walk); }
+    else if (g.type === 'Polygon') { polys.push({ rings: g.arcs.map(r => topoRing(topo, r)), props: g.properties || {} }); }
+    else if (g.type === 'MultiPolygon') { for (const p of g.arcs) polys.push({ rings: p.map(r => topoRing(topo, r)), props: g.properties || {} }); }
+  };
+  Object.values(topo.objects || {}).forEach(walk);
+  return polys;
+}
+/*TOPO-PURE-END*/
+var BM_LOADED = false, BM_LABELS = null;
+const gB = document.getElementById('basemap');
+fetch('data-in/basemap_bali_kabupaten.topo.json')
+  .then(r => { if (!r.ok) throw new Error('no basemap (' + r.status + ')'); return r.json(); })
+  .then(topo => {
+    if (!topo || topo.type !== 'Topology') throw new Error('not TopoJSON');
+    const polys = topoToPolys(topo);
+    if (!polys.length) throw new Error('empty topology');
+    const nameOf = pr => pr.kabkot || pr.kabupaten || pr.name || pr.NAME_2 || pr.Kabupaten || pr.KABKOT || '';
+    let paths = '', labels = '';
+    for (const poly of polys) {
+      let d = '', cx = 0, cy = 0, cn = 0;
+      for (const ring of poly.rings) d += 'M' + ring.map(c => fx(c[0]).toFixed(0) + ',' + fy(c[1]).toFixed(0)).join('L') + 'Z';
+      for (const c of poly.rings[0]) { cx += fx(c[0]); cy += fy(c[1]); cn++; }
+      paths += '<path d="' + d + '" fill="rgba(240,230,208,0.55)" stroke="rgba(107,95,79,0.55)" stroke-width="0.8" fill-rule="evenodd"/>';
+      const nm = nameOf(poly.props);
+      if (nm && cn) labels += '<text x="' + (cx / cn).toFixed(0) + '" y="' + (cy / cn).toFixed(0) + '">' + esc(nm) + '</text>';
+    }
+    gB.innerHTML = paths + '<g class="bm-labels">' + labels + '</g>';
+    BM_LABELS = gB.querySelector('.bm-labels');
+    BM_LOADED = true;
+    const cov = document.getElementById('emptyCov');
+    if (cov) cov.insertAdjacentHTML('afterend', '<div class="cov" style="margin-top:8px;opacity:0.75">Island outline: BPS-derived basemap (indonesia-atlas, ~13 m generalized) — display only, never zoning.</div>');
+    if (INDEX) updateMasthead();
+    apply();
+  })
+  .catch(e => { console.info('basemap underlay skipped:', e && e.message); });
+
+/* ---------- official WMS raster overlays (Phase 4 · registry contract v1) ---------- */
+/* pipeline/wms_overlays.py turns the harvester's raster-only wms__*.note.txt sidecars
+   into pipeline/out/wms_overlays.json; this section renders those OFFICIAL services as
+   translucent GetMap images. Display-only context: raster never becomes zoning geometry
+   and is never traced (SCHEMA.md). Registry absent = no overlays, silently (contract).
+   EPSG:4326 is requested always — the sheet's equirectangular projection is linear in
+   lon/lat, so a 4326 image drapes affinely onto its projected bbox rect (a note's
+   declared crs/srs records the observed request, not a server limit: WMS reprojects).
+   wmsPixSize's cos(mid-lat) aspect vs the sheet's cos(LAT0) differs sub-0.5% over Bali
+   and is absorbed by preserveAspectRatio=none. Layers undeclared in the note are
+   resolved live from the official server's own GetCapabilities at Thor's click. */
+/*WMS-PURE-BEGIN*/
+function wmsDedupe(list) {
+  /* one entry per base URL — newest `retrieved` wins (null loses; tie → later note_file);
+     output sorted by note_file for determinism */
+  const by = new Map();
+  for (const o of (Array.isArray(list) ? list : [])) {
+    if (!o || !o.base) continue;
+    const k = String(o.base).toLowerCase();
+    const prev = by.get(k);
+    if (!prev) { by.set(k, o); continue; }
+    const a = o.retrieved || '', b = prev.retrieved || '';
+    if (a > b || (a === b && String(o.note_file || '') > String(prev.note_file || ''))) by.set(k, o);
+  }
+  return [...by.values()].sort((x, y) => String(x.note_file || '').localeCompare(String(y.note_file || '')));
+}
+function wmsGetMapUrl(entry, bb, wpx, hpx) {
+  /* entry: registry item (params keys lowercase per pipeline). bb: {w,s,e,n} lon/lat.
+     → GetMap URL, or null while layers are unknown. EPSG:4326 always; 1.3.0 swaps the
+     bbox to lat,lon axis order. Declared version/styles/format/transparent are honored;
+     commas in layers stay literal. */
+  const P = (entry && entry.params) || {};
+  if (!P.layers || !entry.base) return null;
+  const ver = P.version || '1.1.1';
+  const v13 = /^1\.3(\.|$)/.test(ver);
+  const b = v13 ? [bb.s, bb.w, bb.n, bb.e] : [bb.w, bb.s, bb.e, bb.n];
+  const q = ['service=WMS', 'request=GetMap', 'version=' + encodeURIComponent(ver),
+    'layers=' + encodeURIComponent(P.layers).replace(/%2C/gi, ','),
+    'styles=' + encodeURIComponent(P.styles || ''),
+    (v13 ? 'crs=' : 'srs=') + 'EPSG:4326',
+    'bbox=' + b.map(x => (+x).toFixed(6)).join(','),
+    'width=' + Math.max(1, Math.round(wpx)), 'height=' + Math.max(1, Math.round(hpx)),
+    'format=' + encodeURIComponent(P.format || 'image/png'),
+    'transparent=' + String(P.transparent == null ? true : P.transparent).toLowerCase()];
+  return entry.base + (String(entry.base).includes('?') ? '&' : '?') + q.join('&');
+}
+function wmsPixSize(bb, maxPx) {
+  /* proportional GetMap raster size for a lon/lat box (longest side = maxPx) */
+  const mx = maxPx == null ? 1400 : maxPx;
+  const wm = (bb.e - bb.w) * Math.cos(((bb.n + bb.s) / 2) * Math.PI / 180);
+  const hm = bb.n - bb.s;
+  if (!(wm > 0) || !(hm > 0)) return { w: 1, h: 1 };
+  const r = hm / wm;
+  return r <= 1 ? { w: mx, h: Math.max(1, Math.round(mx * r)) } : { w: Math.max(1, Math.round(mx / r)), h: mx };
+}
+function wmsCapsLayers(xml) {
+  /* string-parse GetCapabilities (no DOM — node-testable): named layers, in document
+     order, deduped. Each <Layer…> segment contributes its first <Name>, and the first
+     <Title> AFTER that name (a group layer's segment may reach into its first child —
+     the child's own segment is then dedup-skipped, so names stay unique). */
+  if (!xml) return [];
+  const out = [], seen = new Set();
+  const segs = String(xml).split(/<Layer\b/i).slice(1);
+  for (const s of segs) {
+    const nm = /<Name>\s*(?:<!\[CDATA\[)?([\s\S]*?)(?:\]\]>)?\s*<\/Name>/i.exec(s);
+    if (!nm) continue;
+    const name = nm[1].trim();
+    if (!name || seen.has(name)) continue;
+    seen.add(name);
+    const tt = /<Title>\s*(?:<!\[CDATA\[)?([\s\S]*?)(?:\]\]>)?\s*<\/Title>/i.exec(s.slice(nm.index + nm[0].length));
+    out.push({ name, title: tt && tt[1].trim() ? tt[1].trim() : name });
+  }
+  return out;
+}
+/*WMS-PURE-END*/
+const WMS_URL = ROOT + '../wms_overlays.json';   /* pipeline/out/wms_overlays.json (follows the ?data= dev harness too) */
+const gW = document.getElementById('wmsov');
+let WMSREG = [];                                  /* deduped registry entries */
+const WMSST = new Map();                          /* base -> {on, img, lastUrl, layers, pick, note} */
+fetch(WMS_URL)
+  .then(r => { if (!r.ok) throw new Error('no registry (' + r.status + ')'); return r.json(); })
+  .then(reg => {
+    WMSREG = wmsDedupe(reg && reg.overlays);
+    for (const o of WMSREG) WMSST.set(o.base, { on: false, img: null, lastUrl: null, layers: null, pick: null, note: null });
+    wmsPanel();
+  })
+  .catch(e => { console.info('wms overlay registry absent (fine until a wms note is ingested):', e && e.message); });
+function wmsPanel() {
+  let el = document.getElementById('wmspanel');
+  if (!WMSREG.length) { if (el) el.remove(); return; }
+  if (!el) { el = document.createElement('div'); el.id = 'wmspanel'; el.className = 'wmspanel'; document.body.appendChild(el); }
+  let h = '<div class="wmspanel__title">Official Raster Overlays</div>';
+  WMSREG.forEach((o, i) => {
+    const st = WMSST.get(o.base);
+    h += '<div class="wrow">' +
+      (o.kind === 'wms' ? '<input type="checkbox" data-wi="' + i + '"' + (st.on ? ' checked' : '') + '/>' : '<span class="wpad"></span>') +
+      '<span class="whost" title="' + esc(o.purpose || o.note_file) + '">' + esc(o.host) + '</span>' +
+      '<span class="wtag">' + esc(o.kind) + (o.retrieved ? ' · ' + esc(o.retrieved) : '') + '</span></div>';
+    if (o.kind !== 'wms') h += '<div class="wnote">not auto-drawable — see data-in/' + esc(o.note_file) + '</div>';
+    if (st.note && (st.on || !st.layers)) h += '<div class="wnote">' + esc(st.note) + '</div>';  /* picker prompts hide when the row is off; error notes persist */
+    if (st.on && st.layers && !(o.params || {}).layers) h += '<div class="wchips">' + st.layers.map(l =>
+      '<button class="wchip' + (st.pick === l.name ? ' on' : '') + '" data-wi="' + i + '" data-l="' + esc(l.name) + '" title="' + esc(l.title) + '">' + esc(l.name) + '</button>').join('') + '</div>';
+  });
+  el.innerHTML = h + '<div class="wmspanel__foot">Official rasters, drawn translucent for context — never traced into zoning (SCHEMA.md).</div>';
+  el.querySelectorAll('input[data-wi]').forEach(cb => cb.addEventListener('change', e => {
+    const o = WMSREG[+e.target.dataset.wi], st = WMSST.get(o.base);
+    st.on = e.target.checked;
+    if (st.on && !(o.params || {}).layers && !st.pick && !st.layers) wmsResolveLayers(o, st);
+    wmsRefresh(); wmsPanel();
+  }));
+  el.querySelectorAll('.wchip').forEach(ch => ch.addEventListener('click', () => {
+    const o = WMSREG[+ch.dataset.wi], st = WMSST.get(o.base);
+    st.pick = ch.dataset.l; st.lastUrl = null;
+    wmsRefresh(); wmsPanel();
+  }));
+}
+function wmsResolveLayers(o, st) {
+  st.note = 'reading layer list from the official server…'; wmsPanel();
+  fetch(o.base + (String(o.base).includes('?') ? '&' : '?') + 'service=WMS&request=GetCapabilities')
+    .then(r => { if (!r.ok) throw new Error('HTTP ' + r.status); return r.text(); })
+    .then(x => {
+      const ls = wmsCapsLayers(x);
+      if (!ls.length) throw new Error('no named layers in capabilities');
+      st.layers = ls.slice(0, 40); st.note = 'pick a layer:'; wmsPanel();
+    })
+    .catch(e => {
+      st.on = false;
+      st.note = 'layer list unreachable from the browser (' + ((e && e.message) || e) + ') — likely CORS; add layers= to the note in data-in/ instead.';
+      wmsPanel();
+    });
+}
+function wmsRefresh() {
+  if (!WMSREG.length) return;
+  const v = viewLatLon();
+  const mx = (v.e - v.w) * 0.15, my = (v.n - v.s) * 0.15;
+  const bb = { w: Math.max(FR.w, v.w - mx), e: Math.min(FR.e, v.e + mx), s: Math.max(FR.s, v.s - my), n: Math.min(FR.n, v.n + my) };
+  if (!(bb.e > bb.w && bb.n > bb.s)) return;
+  const px = wmsPixSize(bb, 1400);
+  for (const o of WMSREG) {
+    const st = WMSST.get(o.base);
+    if (!st) continue;
+    if (!st.on) { if (st.img) { st.img.remove(); st.img = null; st.lastUrl = null; } continue; }
+    const eff = st.pick ? { base: o.base, params: Object.assign({}, o.params, { layers: st.pick }) } : o;
+    const url = wmsGetMapUrl(eff, bb, px.w, px.h);
+    if (!url || url === st.lastUrl) continue;
+    if (!st.img) {
+      st.img = document.createElementNS(NS, 'image');
+      st.img.setAttribute('preserveAspectRatio', 'none');
+      st.img.setAttribute('opacity', '0.65');
+      st.img.style.pointerEvents = 'none';
+      st.img.addEventListener('error', () => { if (st.on) { st.note = 'GetMap failed — server refused the request (see console/network tab).'; wmsPanel(); } });
+      st.img.addEventListener('load', () => { if (st.note && st.note.indexOf('GetMap failed') === 0) { st.note = null; wmsPanel(); } });
+      gW.appendChild(st.img);
+    }
+    st.img.setAttribute('x', fx(bb.w).toFixed(0));
+    st.img.setAttribute('y', fy(bb.n).toFixed(0));
+    st.img.setAttribute('width', (fx(bb.e) - fx(bb.w)).toFixed(0));
+    st.img.setAttribute('height', (fy(bb.s) - fy(bb.n)).toFixed(0));
+    st.img.setAttribute('href', url);
+    st.lastUrl = url;
+  }
+}
+
+apply();
+</script>
+</body>
+</html>

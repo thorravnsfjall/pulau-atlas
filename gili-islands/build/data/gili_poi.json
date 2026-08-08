@@ -1,0 +1,601 @@
+{
+  "version": 0.6,
+  "generator": "Overpass API 0.7.62.11 87bfad18",
+  "osm3s": {
+    "timestamp_osm_base": "2026-07-07T11:37:15Z",
+    "copyright": "The data included in this document is from www.openstreetmap.org. The data is made available under ODbL."
+  },
+  "elements": [
+
+{
+  "type": "node",
+  "id": 1443522675,
+  "lat": -8.3546325,
+  "lon": 116.0438496,
+  "tags": {
+    "amenity": "ferry_terminal",
+    "description": "(2018 Jan) Public Boat To Bangsal: Leave when full (41 people) Island hopper To Gili Air: Rp. 40,000/person/one way Departure: 9:30am, 4:00pm Return: 3:00am, 8:15am To Gili Meno: Rp. 35,000/person/one way Departure: 9:30am, 4:00pm Return: 3:15pm, 8:45am",
+    "ferry": "yes",
+    "operator": "Karya Bahari",
+    "public_transport": "station"
+  }
+},
+{
+  "type": "node",
+  "id": 2380052174,
+  "lat": -8.3571320,
+  "lon": 116.0344218,
+  "tags": {
+    "name": "Sunset View",
+    "tourism": "viewpoint"
+  }
+},
+{
+  "type": "node",
+  "id": 2380052237,
+  "lat": -8.3580646,
+  "lon": 116.0339179,
+  "tags": {
+    "name": "Sunrise View",
+    "tourism": "viewpoint"
+  }
+},
+{
+  "type": "node",
+  "id": 2380063273,
+  "lat": -8.3560799,
+  "lon": 116.0355773,
+  "tags": {
+    "name": "Bukit Trawangan",
+    "natural": "peak",
+    "note": "check the name again"
+  }
+},
+{
+  "type": "node",
+  "id": 3580757293,
+  "lat": -8.3555213,
+  "lon": 116.0362675,
+  "tags": {
+    "name": "Sunrise Rinjani",
+    "tourism": "viewpoint"
+  }
+},
+{
+  "type": "node",
+  "id": 4169949792,
+  "lat": -8.3605829,
+  "lon": 116.0330555,
+  "tags": {
+    "name": "Sunset Beach",
+    "tourism": "viewpoint"
+  }
+},
+{
+  "type": "node",
+  "id": 4295458689,
+  "lat": -8.3498080,
+  "lon": 116.0279743,
+  "tags": {
+    "name": "Ombak swing",
+    "tourism": "viewpoint"
+  }
+},
+{
+  "type": "node",
+  "id": 4360848992,
+  "lat": -8.3503655,
+  "lon": 116.0550784,
+  "tags": {
+    "name": "lake inside island",
+    "tourism": "viewpoint"
+  }
+},
+{
+  "type": "node",
+  "id": 4395557479,
+  "lat": -8.3581287,
+  "lon": 116.0338338,
+  "tags": {
+    "tourism": "viewpoint"
+  }
+},
+{
+  "type": "node",
+  "id": 4846658824,
+  "lat": -8.3615824,
+  "lon": 116.0363892,
+  "tags": {
+    "name": "Personal Beach Yoga",
+    "tourism": "viewpoint"
+  }
+},
+{
+  "type": "node",
+  "id": 4846658923,
+  "lat": -8.3572282,
+  "lon": 116.0748456,
+  "tags": {
+    "name": "sunset 2",
+    "tourism": "viewpoint"
+  }
+},
+{
+  "type": "node",
+  "id": 4846659123,
+  "lat": -8.3535210,
+  "lon": 116.0779375,
+  "tags": {
+    "name": "The Next Dimension",
+    "tourism": "viewpoint"
+  }
+},
+{
+  "type": "node",
+  "id": 5539123556,
+  "lat": -8.3641780,
+  "lon": 116.0829489,
+  "tags": {
+    "amenity": "ferry_terminal",
+    "ferry": "yes",
+    "name": "Harbor Gili Air",
+    "public_transport": "station"
+  }
+},
+{
+  "type": "node",
+  "id": 5650846992,
+  "lat": -8.3499131,
+  "lon": 116.0421644,
+  "tags": {
+    "place": "neighbourhood"
+  }
+},
+{
+  "type": "node",
+  "id": 5650847001,
+  "lat": -8.3492679,
+  "lon": 116.0413054,
+  "tags": {
+    "place": "neighbourhood"
+  }
+},
+{
+  "type": "node",
+  "id": 5650847004,
+  "lat": -8.3496768,
+  "lon": 116.0416233,
+  "tags": {
+    "place": "neighbourhood"
+  }
+},
+{
+  "type": "node",
+  "id": 5650847005,
+  "lat": -8.3497657,
+  "lon": 116.0415542,
+  "tags": {
+    "place": "neighbourhood"
+  }
+},
+{
+  "type": "node",
+  "id": 5650847006,
+  "lat": -8.3499541,
+  "lon": 116.0417701,
+  "tags": {
+    "place": "neighbourhood"
+  }
+},
+{
+  "type": "node",
+  "id": 5650847008,
+  "lat": -8.3501598,
+  "lon": 116.0418928,
+  "tags": {
+    "place": "neighbourhood"
+  }
+},
+{
+  "type": "node",
+  "id": 5650847015,
+  "lat": -8.3502235,
+  "lon": 116.0417715,
+  "tags": {
+    "place": "neighbourhood"
+  }
+},
+{
+  "type": "node",
+  "id": 5668411868,
+  "lat": -8.3466513,
+  "lon": 116.0419902,
+  "tags": {
+    "place": "neighbourhood"
+  }
+},
+{
+  "type": "node",
+  "id": 5668411899,
+  "lat": -8.3468356,
+  "lon": 116.0415778,
+  "tags": {
+    "place": "neighbourhood"
+  }
+},
+{
+  "type": "node",
+  "id": 5668411902,
+  "lat": -8.3469185,
+  "lon": 116.0415114,
+  "tags": {
+    "place": "neighbourhood"
+  }
+},
+{
+  "type": "node",
+  "id": 5668678600,
+  "lat": -8.3466109,
+  "lon": 116.0392789,
+  "tags": {
+    "place": "neighbourhood"
+  }
+},
+{
+  "type": "node",
+  "id": 5668678604,
+  "lat": -8.3469061,
+  "lon": 116.0410049,
+  "tags": {
+    "place": "neighbourhood"
+  }
+},
+{
+  "type": "node",
+  "id": 5668678605,
+  "lat": -8.3469964,
+  "lon": 116.0411014,
+  "tags": {
+    "place": "neighbourhood"
+  }
+},
+{
+  "type": "node",
+  "id": 5668678608,
+  "lat": -8.3472697,
+  "lon": 116.0411417,
+  "tags": {
+    "place": "neighbourhood"
+  }
+},
+{
+  "type": "node",
+  "id": 5668678609,
+  "lat": -8.3474157,
+  "lon": 116.0411738,
+  "tags": {
+    "place": "neighbourhood"
+  }
+},
+{
+  "type": "node",
+  "id": 5668678610,
+  "lat": -8.3468902,
+  "lon": 116.0406696,
+  "tags": {
+    "place": "neighbourhood"
+  }
+},
+{
+  "type": "node",
+  "id": 5668678611,
+  "lat": -8.3468584,
+  "lon": 116.0405006,
+  "tags": {
+    "place": "neighbourhood"
+  }
+},
+{
+  "type": "node",
+  "id": 5668832736,
+  "lat": -8.3506508,
+  "lon": 116.0386121,
+  "tags": {
+    "place": "neighbourhood"
+  }
+},
+{
+  "type": "node",
+  "id": 5668832739,
+  "lat": -8.3496610,
+  "lon": 116.0385236,
+  "tags": {
+    "place": "neighbourhood"
+  }
+},
+{
+  "type": "node",
+  "id": 5668832743,
+  "lat": -8.3496849,
+  "lon": 116.0389152,
+  "tags": {
+    "place": "neighbourhood"
+  }
+},
+{
+  "type": "node",
+  "id": 5668832744,
+  "lat": -8.3496769,
+  "lon": 116.0395938,
+  "tags": {
+    "place": "neighbourhood"
+  }
+},
+{
+  "type": "node",
+  "id": 5668832745,
+  "lat": -8.3492364,
+  "lon": 116.0398647,
+  "tags": {
+    "place": "neighbourhood"
+  }
+},
+{
+  "type": "node",
+  "id": 5668832749,
+  "lat": -8.3501121,
+  "lon": 116.0399318,
+  "tags": {
+    "place": "neighbourhood"
+  }
+},
+{
+  "type": "node",
+  "id": 5668832750,
+  "lat": -8.3504200,
+  "lon": 116.0400149,
+  "tags": {
+    "place": "neighbourhood"
+  }
+},
+{
+  "type": "node",
+  "id": 5668832751,
+  "lat": -8.3508180,
+  "lon": 116.0399881,
+  "tags": {
+    "place": "neighbourhood"
+  }
+},
+{
+  "type": "node",
+  "id": 5668832752,
+  "lat": -8.3511497,
+  "lon": 116.0403019,
+  "tags": {
+    "place": "neighbourhood"
+  }
+},
+{
+  "type": "node",
+  "id": 5668832754,
+  "lat": -8.3502846,
+  "lon": 116.0404467,
+  "tags": {
+    "place": "neighbourhood"
+  }
+},
+{
+  "type": "node",
+  "id": 5668832763,
+  "lat": -8.3509727,
+  "lon": 116.0390948,
+  "tags": {
+    "place": "neighbourhood"
+  }
+},
+{
+  "type": "node",
+  "id": 7291154885,
+  "lat": -8.3485686,
+  "lon": 116.0624255,
+  "tags": {
+    "name": "Turtle spot",
+    "name:fr": "Spot de tortues",
+    "tourism": "viewpoint"
+  }
+},
+{
+  "type": "node",
+  "id": 13427849883,
+  "lat": -8.3523691,
+  "lon": 116.0627400,
+  "tags": {
+    "amenity": "ferry_terminal",
+    "ferry": "yes",
+    "public_transport": "station"
+  }
+},
+{
+  "type": "way",
+  "id": 146358559,
+  "center": {
+    "lat": -8.3495091,
+    "lon": 116.0539906
+  },
+  "tags": {
+    "name": "Saltwater Lake",
+    "natural": "water",
+    "salt": "yes",
+    "water": "lake"
+  }
+},
+{
+  "type": "way",
+  "id": 152795649,
+  "center": {
+    "lat": -8.3661698,
+    "lon": 116.1072101
+  },
+  "tags": {
+    "natural": "water",
+    "water": "reservoir"
+  }
+},
+{
+  "type": "way",
+  "id": 231666855,
+  "center": {
+    "lat": -8.3524270,
+    "lon": 116.0623518
+  },
+  "tags": {
+    "man_made": "pier"
+  }
+},
+{
+  "type": "way",
+  "id": 577913512,
+  "center": {
+    "lat": -8.3639434,
+    "lon": 116.0834378
+  },
+  "tags": {
+    "area": "yes",
+    "man_made": "pier"
+  }
+},
+{
+  "type": "way",
+  "id": 678527518,
+  "center": {
+    "lat": -8.3609686,
+    "lon": 116.1026868
+  },
+  "tags": {
+    "natural": "water"
+  }
+},
+{
+  "type": "way",
+  "id": 678527519,
+  "center": {
+    "lat": -8.3611965,
+    "lon": 116.1022700
+  },
+  "tags": {
+    "natural": "water"
+  }
+},
+{
+  "type": "way",
+  "id": 678527520,
+  "center": {
+    "lat": -8.3613620,
+    "lon": 116.1012612
+  },
+  "tags": {
+    "natural": "water"
+  }
+},
+{
+  "type": "way",
+  "id": 678535211,
+  "center": {
+    "lat": -8.3667298,
+    "lon": 116.1075779
+  },
+  "tags": {
+    "natural": "water",
+    "water": "reservoir"
+  }
+},
+{
+  "type": "way",
+  "id": 687283796,
+  "center": {
+    "lat": -8.3504547,
+    "lon": 116.0552300
+  },
+  "tags": {
+    "floating": "no",
+    "highway": "footway",
+    "man_made": "pier",
+    "smoothness": "horrible",
+    "surface": "wood"
+  }
+},
+{
+  "type": "way",
+  "id": 1091790909,
+  "center": {
+    "lat": -8.3545890,
+    "lon": 116.0435702
+  },
+  "tags": {
+    "man_made": "pier"
+  }
+},
+{
+  "type": "way",
+  "id": 1091790911,
+  "center": {
+    "lat": -8.3550111,
+    "lon": 116.0435878
+  },
+  "tags": {
+    "floating": "yes",
+    "man_made": "pier"
+  }
+},
+{
+  "type": "way",
+  "id": 1160315023,
+  "center": {
+    "lat": -8.3524026,
+    "lon": 116.0623521
+  },
+  "tags": {
+    "man_made": "pier"
+  }
+},
+{
+  "type": "way",
+  "id": 1463836398,
+  "center": {
+    "lat": -8.3524591,
+    "lon": 116.0619620
+  },
+  "tags": {
+    "man_made": "pier"
+  }
+},
+{
+  "type": "way",
+  "id": 1463836399,
+  "center": {
+    "lat": -8.3525434,
+    "lon": 116.0620684
+  },
+  "tags": {
+    "man_made": "pier"
+  }
+},
+{
+  "type": "way",
+  "id": 1529213848,
+  "center": {
+    "lat": -8.3493604,
+    "lon": 116.0541164
+  },
+  "tags": {
+    "floating": "no",
+    "highway": "footway",
+    "man_made": "pier",
+    "smoothness": "horrible",
+    "surface": "wood"
+  }
+}
+
+  ]
+}

@@ -1,0 +1,41 @@
+<section class="ledger" id="ledger" aria-label="Compare all places">
+  <div class="ledger__head">
+    <div class="ledger__title">The <b>Ledger</b> <span style="font-size:14px">— every place, side by side</span></div>
+    <div class="ledger__sub" id="ledgerCount"></div>
+  </div>
+  <div class="ledger__views" id="ledgerViews" role="tablist" aria-label="Ledger sections">
+    <button class="lview on" data-view="overview">Overview<span>the island at a glance</span></button>
+    <button class="lview" data-view="villa">Villa Investing<span>yield · ROI · sweet spot</span></button>
+    <button class="lview" data-view="land">Land<span>price · appreciation · doubling</span></button>
+  </div>
+  <div class="ledger__bar">
+    <input class="ledger__search" id="ledgerSearch" type="text" placeholder="SEARCH THE ISLAND…" autocomplete="off"/>
+    <select class="ledger__select" id="ledgerRegion"><option value="all">ALL SECTIONS</option></select>
+    <div class="ledger__chips" id="ledgerTiers"><span class="ledger__chiplabel">Tier</span></div>
+    <div class="ledger__chips" id="ledgerBr"><span class="ledger__chiplabel">Size</span></div>
+    <div class="ledger__colwrap">
+      <button class="lchip" id="ledgerTierBtn">Tiers&nbsp;?</button>
+      <div class="ledger__colpop ledger__tierpop" id="ledgerTierPop"></div>
+    </div>
+    <button class="lchip on" id="ledgerChartBtn">Chart</button>
+    <div class="ledger__colwrap">
+      <button class="lchip" id="ledgerColBtn">Columns ▾</button>
+      <div class="ledger__colpop" id="ledgerColPop"></div>
+    </div>
+    <button class="ledger__reset" id="ledgerReset">Reset</button>
+  </div>
+  <div class="ledger__insights" id="ledgerInsights"></div>
+  <div class="ledger__chartwrap" id="ledgerChartWrap">
+    <svg id="ledgerChart" viewBox="0 0 760 200" preserveAspectRatio="none" aria-label="Comparison chart"></svg>
+    <div class="ledger__tip" id="ledgerTip"></div>
+  </div>
+  <div class="ledger__scroll" id="ledgerScroll">
+    <table class="ltable" id="ledgerTable"><thead></thead><tbody></tbody></table>
+  </div>
+  <div class="ledger__tray" id="ledgerTray"></div>
+  <div class="ledger__radar" id="ledgerRadar" aria-hidden="true"></div>
+  <div class="ledger__foot">
+    <span id="ledgerNote">Screening bands, not appraisals · IDR 16,000 / USD · Refreshed 2026-07</span>
+    <span>Click any row for the full field notes · Click a column to sort</span>
+  </div>
+</section>

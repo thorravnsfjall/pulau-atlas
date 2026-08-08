@@ -1,0 +1,8 @@
+# Vita Nova Land — pretty paths open each sheet inside the atlas nav wrapper
+/bali      /view.html?sheet=bali          302
+/zoning    /view.html?sheet=bali-zoning   302
+/lombok    /view.html?sheet=lombok        302
+/sumbawa   /view.html?sheet=sumbawa       302
+/sumba     /view.html?sheet=sumba         302
+/gili      /view.html?sheet=gili          302
+# raw sheets remain reachable at their real folder paths

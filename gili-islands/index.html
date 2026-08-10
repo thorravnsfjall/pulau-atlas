@@ -91,7 +91,7 @@ body.map-region-open .frame__colophon,
 body.map-region-open .frame__hint { opacity: 0.35; transition: opacity 0.4s ease; }
 /* ============ PAGE NAV ============ */
 .pagenav { position: fixed; top: 18px; left: 50%; transform: translateX(-50%); z-index: 50; display: flex; justify-content: center; width: min(94vw, 760px); pointer-events: auto; }
-.pagenav__inner { display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); width: 100%; gap: 4px; background: rgba(250,244,228,0.86); border: 1px solid rgba(184,164,120,0.58); border-radius: 8px; padding: 5px; box-shadow: 0 14px 34px rgba(42,36,32,0.11), inset 0 1px 0 rgba(255,255,255,0.65); backdrop-filter: blur(14px) saturate(1.05); }
+.pagenav__inner { display: grid; grid-template-columns: repeat(5, minmax(0,1fr)); width: 100%; gap: 4px; background: rgba(250,244,228,0.86); border: 1px solid rgba(184,164,120,0.58); border-radius: 8px; padding: 5px; box-shadow: 0 14px 34px rgba(42,36,32,0.11), inset 0 1px 0 rgba(255,255,255,0.65); backdrop-filter: blur(14px) saturate(1.05); }
 .pagenav__btn { position: relative; isolation: isolate; background: transparent; border: none; border-radius: 6px; padding: 9px 12px 8px; cursor: pointer; display: flex; flex-direction: column; align-items: center; gap: 2px; font-family: var(--mono); letter-spacing: 0.20em; text-transform: uppercase; color: var(--ink-dim); transition: color 0.18s ease, background 0.18s ease, transform 0.18s ease, box-shadow 0.18s ease; min-width: 0; }
 .pagenav__btn::after { content: ''; position: absolute; left: 18px; right: 18px; bottom: 4px; height: 2px; border-radius: 999px; background: transparent; transform: scaleX(0.45); opacity: 0; transition: opacity 0.18s ease, transform 0.18s ease, background 0.18s ease; }
 .pagenav__btn:hover { color: var(--ink); background: rgba(184,97,46,0.07); transform: translateY(-1px); }
@@ -141,7 +141,75 @@ body[data-mode="rental"] .dive-annotation, body[data-mode="buying"] .dive-annota
 body[data-mode="rental"] .map-marker .map-marker-label, body[data-mode="buying"] .map-marker .map-marker-label, body[data-mode="land"] .map-marker .map-marker-label { display: none; }
 body[data-mode="rental"] .dive-annotation, body[data-mode="buying"] .dive-annotation, body[data-mode="land"] .dive-annotation { display: none; }
 body[data-mode="rental"] .poi-glyph, body[data-mode="buying"] .poi-glyph, body[data-mode="land"] .poi-glyph { display: none; }
-body[data-mode="rental"] .takeover, body[data-mode="buying"] .takeover, body[data-mode="land"] .takeover { max-width: none; }
+body[data-mode="rental"] .takeover,
+body[data-mode="buying"] .takeover,
+body[data-mode="land"]   
+/* Place panel — true full-screen (was max-width 460px in pricing modes) */
+
+/* Place panel above map chrome when open */
+.takeover.open { z-index: 80 !important; }
+.takeover.open .takeover__close,
+.takeover.open ~ .takeover__close,
+.takeover__close { z-index: 82 !important; }
+.takeover__folio { z-index: 82 !important; }
+body.takeover-open .pagenav,
+.takeover-open .pagenav,
+body:has(.takeover.open) .pagenav {
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.25s ease;
+}
+
+body[data-mode="rental"] .takeover,
+body[data-mode="buying"] .takeover,
+body[data-mode="land"]   .takeover,
+body[data-mode="discover"] .takeover,
+.takeover {
+  max-width: none !important;
+  width: 100% !important;
+  left: 0 !important;
+  right: 0 !important;
+  inset: 0 !important;
+  position: fixed !important;
+  height: 100% !important;
+  min-height: 100vh !important;
+  min-height: 100dvh !important;
+  box-sizing: border-box;
+}
+.takeover.open {
+  opacity: 1;
+  pointer-events: auto;
+}
+/* Content column: readable but uses the screen */
+.takeover__article {
+  max-width: min(920px, 94vw) !important;
+  width: 100%;
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: max(24px, env(safe-area-inset-left));
+  padding-right: max(24px, env(safe-area-inset-right));
+  padding-bottom: max(100px, env(safe-area-inset-bottom));
+  box-sizing: border-box;
+}
+@media (max-width: 760px) {
+  .takeover__article {
+    max-width: 100% !important;
+    padding: 100px 20px 96px !important;
+  }
+  .takeover__close {
+    top: 12px;
+    right: 12px;
+  }
+  .takeover__folio {
+    top: 14px;
+    left: 12px;
+  }
+}
+
+.takeover {
+  max-width: none;
+  width: 100%;
+}
 /* ============ TAKEOVER pricing blocks ============ */
 .takeover__price { font-family: var(--serif); font-size: 36px; line-height: 1.1; color: var(--ink); letter-spacing: -0.01em; margin: 4px 0 6px; }
 .takeover__price-range { font-family: var(--mono); font-size: 10px; letter-spacing: 0.22em; text-transform: uppercase; color: var(--ink-dim); margin-bottom: 18px; }
@@ -164,6 +232,18 @@ body[data-mode="rental"] .takeover, body[data-mode="buying"] .takeover, body[dat
 .takeover__seg-primary { display: flex; flex-direction: column; gap: 3px; }
 .takeover__seg-idr { font-family: var(--serif); font-size: 17px; color: var(--ink); line-height: 1.1; letter-spacing: -0.005em; }
 .takeover__seg-idr span { font-family: var(--mono); font-size: 8px; letter-spacing: 0.22em; color: var(--ink-faint); text-transform: uppercase; margin-left: 4px; }
+.takeover__seg-mid {
+  display: inline-block;
+  margin-left: 4px;
+  padding: 1px 7px;
+  border-radius: 3px;
+  background: rgba(150, 80, 37, 0.10);
+  color: var(--teak-deep, #965025);
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: 0.06em;
+  font-weight: 600;
+}
 .takeover__seg-usd { font-family: var(--mono); font-size: 9.5px; letter-spacing: 0.05em; color: var(--ink-dim); font-weight: 400; }
 .takeover__verified { margin-top: 20px; padding: 10px 14px; background: rgba(42,93,78,0.08); border-left: 2px solid var(--jungle); font-family: var(--mono); font-size: 8.5px; letter-spacing: 0.22em; text-transform: uppercase; color: var(--jungle); }
 .takeover__unverified { margin-top: 20px; padding: 10px 14px; background: rgba(184,97,46,0.06); border-left: 2px solid var(--teak); font-family: var(--mono); font-size: 8.5px; letter-spacing: 0.22em; text-transform: uppercase; color: var(--teak); }
@@ -252,7 +332,7 @@ body[data-mode="rental"] .takeover, body[data-mode="buying"] .takeover, body[dat
   stroke-width: 2.6;
 }
 /* SVG root must not show paper through gaps */
-.bali-map, .gili-map, .island-map, svg.bali-map, svg#baliMap, svg#sumbaMap, svg#giliMap {
+.bali-map, .lombok-map, .sumbawa-map, .sumba-map, .gili-map, .island-map, svg.bali-map, svg.lombok-map, svg.sumbawa-map, svg.sumba-map, svg.gili-map, svg#baliMap, svg#lombokMap, svg#sumbawaMap, svg#sumbaMap, svg#giliMap {
   background: #2a6278;
 }
 
@@ -335,9 +415,10 @@ body[data-mode="rental"] .takeover, body[data-mode="buying"] .takeover, body[dat
 .area-shape.active { fill: #2f6657; stroke: #2f6657; fill-opacity: 0.16; stroke-opacity: 0.82; stroke-dasharray: none; stroke-width: 0.72; filter: drop-shadow(0 0.7px 0 rgba(250,244,228,0.75)); }
 /* ============ MARKERS ============ */
 .map-marker { cursor: pointer; }
-.map-marker-dot { fill: #b9532b; stroke: var(--paper-soft); stroke-width: 0.7; filter: drop-shadow(0 1px 1px rgba(42,36,32,0.22)); transition: fill 0.25s ease, r 0.35s cubic-bezier(0.34,1.56,0.64,1), filter 0.25s ease; }
+.map-marker-dot { fill: #b9532b; stroke: var(--paper-soft); stroke-width: 0.7; filter: drop-shadow(0 1px 1px rgba(42,36,32,0.22)); transition: fill 0.35s cubic-bezier(0.22,1,0.36,1), filter 0.35s ease; }
 .map-marker-ring { fill: none; stroke: #b9532b; stroke-width: 0.8; opacity: 0; }
-.map-marker:hover .map-marker-dot, .map-marker.peer-hover .map-marker-dot, .map-marker.active .map-marker-dot { fill: var(--jungle); r: 2.2; }
+/* soft color only — no r thrash / no transform:scale (user-space teleport) */
+.map-marker:hover .map-marker-dot, .map-marker.peer-hover .map-marker-dot, .map-marker.active .map-marker-dot { fill: var(--jungle); filter: drop-shadow(0 0 2px rgba(42,93,78,0.28)); }
 .map-marker.active .map-marker-ring { opacity: 1; animation: pulseRing 2.4s infinite; }
 .map-marker:hover .map-marker-ring { opacity: 1; animation: pulseRing 1.8s ease-out infinite; }
 @keyframes pulseRing { 0% { r: 3; opacity: 0.5; } 100% { r: 12; opacity: 0; } }
@@ -432,7 +513,7 @@ body.takeover-open .gili-map { filter: blur(6px) drop-shadow(0 8px 24px rgba(42,
 }
 @media (max-width: 760px) {
   .pagenav { top: 10px; width: calc(100vw - 20px); transition: opacity 0.35s ease, transform 0.35s ease; }
-  .pagenav__inner { overflow-x: auto; grid-template-columns: repeat(4, minmax(88px, 1fr)); scrollbar-width: none; }
+  .pagenav__inner { overflow-x: auto; grid-template-columns: repeat(5, minmax(88px, 1fr)); scrollbar-width: none; }
   .pagenav__inner::-webkit-scrollbar { display: none; }
   .pagenav__btn { padding: 8px 10px 7px; }
   .pagenav__label { font-size: 9px; }
@@ -687,7 +768,7 @@ body[data-mode="land"] .area-shape:hover {
 .ocean-wave-tex { mix-blend-mode: normal !important; opacity: 0.32 !important; }
 
 /* svg ocean floor — stays blue under any zoom/pan of the viewBox */
-.bali-map, .gili-map, #baliMap, #sumbaMap, #giliMap, .stage > svg {
+.bali-map, .lombok-map, .sumbawa-map, .sumba-map, .gili-map, #baliMap, #lombokMap, #sumbawaMap, #sumbaMap, #giliMap, .stage > svg {
   background-color: #2a6278 !important;
 }
 
@@ -1409,7 +1490,243 @@ tr.rowpulse { animation: rowPulse 1.6s ease-out 1; }
 .frame__platlink:hover { border-color: var(--teak); transform: translateX(2px); }
 .frame__platlink--sub { display: block; margin-top: 6px; font-size: 7.5px; opacity: 0.7; }
 
+/* Engraved plate border */
+.plate {
+  position: fixed;
+  top: 84px; left: 20px; right: 20px; bottom: 18px;
+  border: 1px solid rgba(184, 164, 120, 0.5);
+  outline: 1px solid rgba(184, 164, 120, 0.26);
+  outline-offset: 3px;
+  border-radius: 2px;
+  pointer-events: none;
+  z-index: 4;
+}
+.plate__caption {
+  position: absolute;
+  bottom: 0; left: 50%;
+  transform: translate(-50%, 50%);
+  background: var(--paper);
+  padding: 1px 12px;
+  font-family: var(--mono);
+  font-size: 7.5px;
+  letter-spacing: 0.34em;
+  color: var(--ink-faint);
+  white-space: nowrap;
+}
+body[data-mode="compare"] .plate, .takeover-open .plate { opacity: 0; transition: opacity 0.3s ease; }
+@media (max-width: 900px) { .plate { display: none; } }
+@media (prefers-reduced-motion: no-preference) {
+  body.intro-play .plate { animation: inkIn 1.6s ease 0.9s both; }
+}
 
+
+/* Price snapshot — nightly / villa / land ranges + averages */
+.takeover__price-snap {
+  margin: 16px 0 4px;
+  padding: 14px 14px 12px;
+  border: 1px solid var(--line-2, #c8b791);
+  border-radius: 4px;
+  background: var(--paper-soft, #faf4e4);
+}
+.takeover__price-snap-h {
+  font-family: var(--mono);
+  font-size: 8.5px;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: var(--ink-faint, #8a7d6a);
+  margin-bottom: 10px;
+}
+.takeover__snap-row {
+  display: grid;
+  grid-template-columns: 118px 1fr auto;
+  gap: 6px 12px;
+  align-items: baseline;
+  padding: 7px 0;
+  border-top: 1px solid var(--line-2, #e4d8bc);
+}
+.takeover__snap-row:first-of-type { border-top: 0; padding-top: 0; }
+.takeover__snap-k {
+  font-family: var(--mono);
+  font-size: 9px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ink-dim, #6b5f4f);
+}
+.takeover__snap-range {
+  font-family: var(--serif);
+  font-size: 16px;
+  color: var(--ink, #1a1612);
+  line-height: 1.15;
+}
+.takeover__snap-range span {
+  font-family: var(--mono);
+  font-size: 9px;
+  letter-spacing: 0.08em;
+  color: var(--ink-dim, #6b5f4f);
+  margin-left: 4px;
+}
+.takeover__snap-avg {
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: 0.06em;
+  color: var(--ink-dim, #6b5f4f);
+  white-space: nowrap;
+  text-align: right;
+}
+.takeover__snap-avg strong {
+  font-family: var(--serif);
+  font-size: 15px;
+  font-weight: 500;
+  color: var(--teak-deep, #965025);
+  letter-spacing: 0;
+}
+.takeover__price-snap-note {
+  margin-top: 10px;
+  font-family: var(--mono);
+  font-size: 8px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ink-faint, #8a7d6a);
+  line-height: 1.45;
+}
+@media (max-width: 420px) {
+  .takeover__snap-row { grid-template-columns: 1fr 1fr; }
+  .takeover__snap-k { grid-column: 1 / -1; }
+  .takeover__snap-avg { text-align: left; }
+}
+
+
+/* —— Area rich media + field dossier —— */
+.takeover__gallery {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr;
+  grid-template-rows: 1fr 1fr;
+  gap: 6px;
+  margin: 8px 0 22px;
+  min-height: min(38vh, 320px);
+  max-height: 380px;
+  border-radius: 6px;
+  overflow: hidden;
+  border: 1px solid var(--line-2, #c8b791);
+  background: var(--paper-warm, #f0e6d0);
+}
+.takeover__gallery-hero {
+  grid-row: 1 / 3;
+  position: relative;
+  min-height: 200px;
+}
+.takeover__gallery-side {
+  position: relative;
+  min-height: 96px;
+}
+.takeover__gallery img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  background: #d9cbb0;
+}
+.takeover__gallery-cap {
+  position: absolute;
+  left: 0; right: 0; bottom: 0;
+  padding: 8px 10px 7px;
+  background: linear-gradient(transparent, rgba(20,16,12,.78));
+  color: #f7f0e2;
+  font-family: var(--mono);
+  font-size: 8.5px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+.takeover__gallery-badge {
+  position: absolute;
+  top: 8px; left: 8px;
+  padding: 3px 8px;
+  background: rgba(250,244,228,.92);
+  color: var(--teak-deep, #965025);
+  font-family: var(--mono);
+  font-size: 8px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  border-radius: 2px;
+}
+.takeover__dossier {
+  margin: 18px 0 8px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px 12px;
+}
+.takeover__dossier-card {
+  border: 1px solid var(--line-2, #c8b791);
+  border-radius: 4px;
+  padding: 12px 12px 11px;
+  background: var(--paper-soft, #faf4e4);
+  min-width: 0;
+}
+.takeover__dossier-card.wide { grid-column: 1 / -1; }
+.takeover__dossier-k {
+  font-family: var(--mono);
+  font-size: 8.5px;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--teak, #b8612e);
+  margin-bottom: 8px;
+}
+.takeover__dossier-fact {
+  display: grid;
+  grid-template-columns: 88px 1fr;
+  gap: 4px 8px;
+  padding: 4px 0;
+  border-top: 1px solid rgba(200,183,145,.45);
+  font-size: 12.5px;
+  line-height: 1.35;
+}
+.takeover__dossier-fact:first-of-type { border-top: 0; padding-top: 0; }
+.takeover__dossier-fk {
+  font-family: var(--mono);
+  font-size: 8.5px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--ink-faint, #8a7d6a);
+  padding-top: 2px;
+}
+.takeover__dossier-fv {
+  font-family: var(--serif);
+  color: var(--ink, #1a1612);
+  word-break: break-word;
+}
+.takeover__dossier-note {
+  font-family: var(--serif);
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--ink-dim, #6b5f4f);
+}
+.takeover__mood-strip {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 10px 0 4px;
+}
+.takeover__mood {
+  font-family: var(--mono);
+  font-size: 8.5px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  padding: 5px 9px;
+  border-radius: 999px;
+  border: 1px solid var(--line-2, #c8b791);
+  color: var(--ink-dim, #6b5f4f);
+  background: var(--paper, #f4ecdc);
+}
+@media (max-width: 640px) {
+  .takeover__gallery {
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: 180px 110px 110px;
+    max-height: none;
+    min-height: 0;
+  }
+  .takeover__gallery-hero { grid-row: 1; grid-column: 1 / -1; min-height: 180px; }
+  .takeover__dossier { grid-template-columns: 1fr; }
+}
 
 </style>
 </head>
@@ -1695,6 +2012,9 @@ tr.rowpulse { animation: rowPulse 1.6s ease-out 1; }
 </svg>
 </main>
 
+<!-- Engraved plate border (three islets · field sheet) -->
+<div class="plate" aria-hidden="true"><span class="plate__caption">PL. · GILI · THREE ISLANDS · FIELD SHEET · MMXXVI</span></div>
+
 <div class="floating-label" id="floatingLabel"></div>
 <div class="zoom-controls" role="group" aria-label="Map zoom">
   <div class="zoom-level" id="zoomLevel">1.0×</div>
@@ -1752,7 +2072,7 @@ tr.rowpulse { animation: rowPulse 1.6s ease-out 1; }
   <div class="ledger__tray" id="ledgerTray"></div>
   <div class="ledger__radar" id="ledgerRadar" aria-hidden="true"></div>
   <div class="ledger__foot">
-    <span id="ledgerNote">Screening bands, not appraisals · IDR 16,000 / USD · Refreshed 2026-07</span>
+    <span id="ledgerNote">Screening bands, not appraisals · IDR 16,000 / USD · Refreshed 2026-08</span>
     <span>Click any row for the full field notes · Click a column to sort</span>
   </div>
 </section>
@@ -2333,8 +2653,7 @@ const AREAS = {
 };
 const AREA_ORDER = ["tra_harbour", "tra_sentral", "tra_northeast", "tra_turtle", "tra_northend", "tra_sunset", "tra_hill", "tra_village", "tra_southend", "meno_harbour", "meno_north", "meno_lake", "meno_west", "meno_south", "air_harbour", "air_east", "air_north", "air_west", "air_village"];
 const REGIONS = {"trawangan": {"name": "Gili Trawangan", "vibe": "The lively one", "iconic": "tra_sentral", "iconic_display": "SENTRAL", "path": "M 213.64 245.49 L 220.03 233.45 L 221.63 230.1 L 224.87 224.36 L 229.36 215.59 L 229.99 213.86 L 231.11 211.66 L 232.25 208.76 L 232.33 208.29 L 232.16 206.9 L 232.42 205.23 L 232.72 204.29 L 232.94 202.59 L 232.88 200.28 L 232.57 199.01 L 231.42 196.17 L 228.09 191.11 L 226.18 187.99 L 224.43 184.33 L 223.47 181.72 L 221.94 176.54 L 221.07 172.91 L 219.24 166.85 L 218.49 163.85 L 217.87 160.47 L 216.61 152.25 L 216.49 149.76 L 216.77 139.85 L 216.73 138.54 L 216.48 137.87 L 215.83 136.74 L 215.04 135.65 L 212.82 133.01 L 209.52 129.54 L 206.07 126.49 L 204.76 125.46 L 202.99 124.48 L 201.3 123.76 L 199.04 123.14 L 197.24 123.06 L 195.45 123.17 L 191.89 123.64 L 189.89 124.27 L 187.41 124.62 L 174.51 124.86 L 168.63 125.7 L 166.43 126.2 L 161.54 127.6 L 158.79 128.66 L 154.13 130.7 L 151.13 132.52 L 147.05 135.36 L 142.04 139.75 L 139.05 142.92 L 135.95 147.04 L 133.27 151.05 L 132.11 153.66 L 130.81 157.72 L 129.18 161.16 L 127.65 163.99 L 126.96 165.96 L 126.23 170.97 L 126.06 173.36 L 126.16 179.18 L 126.55 187.38 L 127.36 193.86 L 128.48 200.57 L 131.32 213.36 L 131.5 215.04 L 132.68 218.67 L 133.37 220.47 L 136.4 226.95 L 138.4 230.75 L 140.33 233.99 L 145.7 242.21 L 148.01 246.49 L 151.67 252.18 L 151.96 252.73 L 151.93 253.22 L 151.69 253.73 L 151.55 254.41 L 151.81 255.03 L 154.75 258.6 L 160.37 264.51 L 165.38 268.71 L 167.32 269.72 L 168.76 270.23 L 169.55 270.31 L 176.23 269.53 L 190.16 268.42 L 191.28 268.13 L 193.37 267.37 L 199.04 265.16 L 204.93 262.41 L 206.16 261.59 L 207.12 260.71 L 208.98 258.34 L 209.72 257.14 L 210.63 255.01 L 211.55 252.36 L 212.62 248.81 L 213.04 247.05 L 213.64 245.49 Z", "zoom_vb": [79.0, 82.5, 194.6, 228.4]}, "meno": {"name": "Gili Meno", "vibe": "The quiet one", "iconic": "meno_lake", "iconic_display": "SALT LAKE", "path": "M 313.7 143.61 L 312.05 143.14 L 310.78 142.89 L 306.54 142.47 L 304.6 142.55 L 299.47 143.43 L 290.5 146.71 L 287.46 147.33 L 284.04 149.3 L 281.8 150.28 L 281.24 150.64 L 280.94 151.12 L 280.91 152.83 L 280.78 153.28 L 279.09 157.4 L 277.2 160.74 L 275.62 166.47 L 275.31 169.25 L 275.33 170.74 L 275.43 171.93 L 276.1 175.58 L 276.05 177.97 L 275.86 180.22 L 275.86 183.34 L 276.24 186.11 L 276.29 187.74 L 276.57 189.9 L 278.91 198.09 L 279.72 202.45 L 280.3 204.89 L 281.69 208.1 L 282.18 208.59 L 283.09 209.99 L 284.06 212.08 L 286.07 220.17 L 286.36 221.71 L 286.88 223.43 L 287.91 228.45 L 289.07 232.86 L 289.65 235.91 L 290.6 240.11 L 291.03 241.37 L 292.32 244.16 L 294.05 246.74 L 295.01 247.75 L 296.41 248.85 L 299.85 250.84 L 301.31 251.57 L 303.12 252.14 L 309.11 253.48 L 314.69 254.42 L 316.09 254.53 L 318.76 254.15 L 324.31 253.87 L 326.6 253.11 L 329.56 251.71 L 333.24 248.87 L 334.53 248.18 L 336.13 247.82 L 336.69 247.5 L 337.94 246.37 L 340.11 242.37 L 341.08 240.07 L 341.96 237.11 L 343.06 233.88 L 343.09 233.19 L 342.28 224.34 L 342.33 222.14 L 342.18 220.5 L 342.2 216.29 L 342.65 212.56 L 342.73 211.04 L 342.97 210.59 L 343.35 210.36 L 343.61 209.68 L 344.96 205.43 L 345.06 204.29 L 344.28 198.71 L 343.76 196.74 L 343.28 193.53 L 342.3 189.29 L 341.42 186.6 L 340.9 183.74 L 339.92 177.18 L 339.75 171.61 L 339.62 169.15 L 339.44 167.78 L 338.99 165.46 L 338.52 163.7 L 338.03 162.37 L 336.4 159.48 L 335.39 158.08 L 333.75 155.48 L 332.71 154.19 L 330.49 151.76 L 329.4 150.4 L 325.4 146.94 L 324.52 146.36 L 321.76 145.43 L 313.7 143.61 Z", "zoom_vb": [231.2, 116.0, 178.7, 165.1]}, "air": {"name": "Gili Air", "vibe": "The easy one", "iconic": "air_harbour", "iconic_display": "HARBOUR", "path": "M 455.11 206.61 L 452.5 208.39 L 451.26 209.86 L 450.63 210.92 L 446.71 213.76 L 445.99 214.57 L 442.18 217.7 L 439.65 220.4 L 434.51 224.91 L 432.48 227.34 L 431.64 228.19 L 430.22 229.44 L 428.97 230.2 L 425.67 233.03 L 425.0 233.77 L 424.67 234.56 L 425.07 238.33 L 425.02 239.69 L 424.76 241.22 L 424.86 242.13 L 425.38 244.45 L 426.53 248.03 L 427.73 250.65 L 430.5 258.45 L 432.32 262.26 L 432.82 264.31 L 433.53 266.16 L 434.08 268.49 L 435.2 272.05 L 435.45 275.8 L 435.79 276.69 L 436.58 277.77 L 437.45 278.65 L 438.09 279.18 L 439.21 279.75 L 442.67 282.93 L 443.68 283.68 L 445.21 285.6 L 446.12 286.34 L 447.53 287.06 L 448.73 287.29 L 449.95 287.75 L 455.25 290.24 L 456.29 290.85 L 457.89 291.4 L 459.43 291.79 L 460.71 291.76 L 461.9 291.55 L 463.03 290.98 L 463.99 288.89 L 464.64 287.77 L 465.17 286.91 L 465.97 285.94 L 466.82 285.44 L 469.28 284.32 L 470.82 283.38 L 472.06 282.99 L 474.56 283.05 L 477.76 282.76 L 479.12 282.43 L 482.29 283.0 L 485.06 284.39 L 487.39 285.83 L 491.5 288.1 L 493.65 289.12 L 494.88 289.48 L 495.67 289.93 L 496.5 290.26 L 498.75 290.55 L 500.91 290.42 L 502.39 290.01 L 504.75 288.84 L 505.89 288.13 L 506.5 287.52 L 507.03 286.79 L 507.4 285.67 L 507.44 284.34 L 507.05 279.64 L 506.44 274.28 L 505.6 270.59 L 505.53 269.63 L 505.45 265.62 L 505.72 263.02 L 506.14 260.64 L 506.27 257.86 L 506.19 253.0 L 505.79 248.12 L 505.75 245.96 L 505.99 238.78 L 505.92 236.36 L 504.75 228.11 L 504.05 224.32 L 503.03 220.6 L 501.98 214.0 L 498.88 205.98 L 498.86 204.98 L 498.46 204.12 L 494.05 198.49 L 493.03 196.61 L 492.13 196.0 L 491.53 195.91 L 489.81 196.56 L 485.23 197.24 L 480.69 197.72 L 478.44 197.8 L 476.9 197.72 L 472.73 197.98 L 471.39 198.25 L 470.14 198.66 L 468.73 199.29 L 464.35 202.26 L 458.9 204.34 L 455.11 206.61 Z", "zoom_vb": [385.9, 162.0, 159.2, 161.3]}};
-const PRICING = {"tiers":{"S":{"label":"Premium","rental_nightly":{"1br":[90,180],"2br":[140,300],"3br":[220,450],"4br+":[350,900]},"rental_monthly":{"1br":[1300,2600],"2br":[2100,4200],"3br":[3300,6800],"4br+":[5200,12000]},"occupancy":62,"villa":{"1br":[122000,203000],"2br":[204000,336000],"3br":[334000,556000],"4br+":[604000,1126000]},"land_per_are":[12000,26000]},"A":{"label":"High","rental_nightly":{"1br":[70,140],"2br":[110,220],"3br":[170,350],"4br+":[260,600]},"rental_monthly":{"1br":[1000,2000],"2br":[1600,3200],"3br":[2500,5200],"4br+":[3900,9000]},"occupancy":55,"villa":{"1br":[98000,160000],"2br":[164000,266000],"3br":[268000,442000],"4br+":[444000,726000]},"land_per_are":[9000,18000]},"B":{"label":"Mid","rental_nightly":{"1br":[50,100],"2br":[80,160],"3br":[130,260],"4br+":[200,420]},"rental_monthly":{"1br":[750,1500],"2br":[1200,2400],"3br":[1900,3900],"4br+":[3000,6300]},"occupancy":48,"villa":{"1br":[78000,125000],"2br":[131000,209000],"3br":[214000,346000],"4br+":[352000,568000]},"land_per_are":[6500,14000]},"C":{"label":"Quiet","rental_nightly":{"1br":[35,75],"2br":[60,120],"3br":[95,190],"4br+":[150,320]},"rental_monthly":{"1br":[520,1100],"2br":[900,1800],"3br":[1400,2900],"4br+":[2200,4800]},"occupancy":44,"villa":{"1br":[60000,96000],"2br":[100000,160000],"3br":[164000,266000],"4br+":[270000,435000]},"land_per_are":[4000,9000]},"D":{"label":"Village","rental_nightly":{"1br":[25,55],"2br":[40,85],"3br":[70,140],"4br+":[110,230]},"rental_monthly":{"1br":[380,820],"2br":[600,1300],"3br":[1000,2100],"4br+":[1600,3400]},"occupancy":38,"villa":{"1br":[44000,69000],"2br":[72000,116000],"3br":[119000,191000],"4br+":[195000,315000]},"land_per_are":[2500,6000]},"E":{"label":"Frontier","rental_nightly":{"1br":[18,40],"2br":[30,65],"3br":[50,105],"4br+":[80,170]},"rental_monthly":{"1br":[270,600],"2br":[450,970],"3br":[750,1600],"4br+":[1200,2500]},"occupancy":30,"villa":{"1br":[30000,49000],"2br":[50000,82000],"3br":[83000,135000],"4br+":[138000,222000]},"land_per_are":[1500,4000]}},"areas":{"tra_harbour":{"tier":"A","beachfront":true,"land":{"per_are_usd":[16000,20500],"segments":{"inland":{"usd_per_are":[5000,9900],"idr_per_are":[80000000,158400000]},"near_coast":{"usd_per_are":[10000,15000],"idr_per_are":[160000000,240000000]},"beachfront":{"usd_per_are":[16000,20500],"idr_per_are":[256000000,328000000]}},"has_beachfront":true,"is_cliff":false,"is_urban":false,"notes":"Main pier / boat-arrival spine of Gili T. Near-harbour villa pads and commercial-capable lots screen ~USD 10–15k/are near-coast; raw beach strip extrapolated ~16–20k freehold basis (2025–26 asks). Logistics premium is real — horse-cart / bike access only. Lease term remaining drives value more than cadastral size.","tenure":"Leasehold 25–30 yr is the foreign norm · freehold via nominee common but fragile · price freehold basis, underwrite as lease","zoning_note":"Coastal setback + pier/public-access easements · no formal RDTR pink strip like Bali · confirm desa + environmental permits before build","plot_are_typical":[5,15],"buildable_pct":[40,60],"access":"Harbour pier · Bangsal / Teluk Nare boats · bike-lane island, no cars","water_type":"Harbour / channel water · dive boats dense"},"invest":{"land_appr_pct":9,"driver":"Harbour logistics premium","years_to_2x":8},"snapshot":{"beach":"Coast","airport_min":60,"best_for":"Coastal land"},"verified":true},"tra_sentral":{"tier":"S","beachfront":true,"land":{"per_are_usd":[17500,25000],"segments":{"inland":{"usd_per_are":[11500,19000],"idr_per_are":[184000000,304000000]},"near_coast":{"usd_per_are":[17500,25000],"idr_per_are":[280000000,400000000]}},"has_beachfront":false,"is_cliff":false,"is_urban":false,"notes":"Party-strip / main-road core of Trawangan — densest STR demand on the three islands. Freehold-scale near-coast screens ~USD 17–25k/are; inland back-lanes still double-digit. Night economy + walkable F&B is the thesis; noise and lease-stack risk are the offsets. Comps thin at pure beachfront — scarce and often hotel-grade.","tenure":"Leasehold 25–30 yr is the foreign norm · freehold via nominee common but fragile · price freehold basis, underwrite as lease","zoning_note":"Mixed commercial/tourism use along strip · setbacks and noise buffers matter · verify building coverage vs neighbour rights","plot_are_typical":[8,30],"buildable_pct":[30,55],"access":"Island centre · 5–10 min bike to harbour · walk-in tourist demand","water_type":"Inland of east beach · not a waterfront product"},"invest":{"land_appr_pct":11,"driver":"STR density + strip scarcity","years_to_2x":6.5},"snapshot":{"beach":"Inland","airport_min":60,"best_for":"Land banking"},"verified":true},"tra_northeast":{"tier":"A","beachfront":true,"land":{"per_are_usd":[12500,17500],"segments":{"inland":{"usd_per_are":[8300,13500],"idr_per_are":[132800000,216000000]},"near_coast":{"usd_per_are":[12500,17500],"idr_per_are":[200000000,280000000]}},"has_beachfront":false,"is_cliff":false,"is_urban":false,"notes":"Quieter NE shore of Trawangan — villa and boutique hotel belt east of the strip. Near-coast freehold-basis asks cluster ~USD 12–17k/are (in line with published GiliT near-beach comps ~10–14k). Less party bleed than Sentral; still bike-only logistics. Good middle ground between strip yield and pure sunset lifestyle.","tenure":"Leasehold 25–30 yr is the foreign norm · freehold via nominee common but fragile · price freehold basis, underwrite as lease","zoning_note":"Tourism/residential mix · watch coastal setback and turtle-nesting sensitivity on NE beaches","plot_are_typical":[8,30],"buildable_pct":[30,55],"access":"Bike lanes from harbour · quieter than strip · dive-boat traffic offshore","water_type":"East / NE reef fringe · snorkel access"},"invest":{"land_appr_pct":9,"driver":"Villa belt east of strip","years_to_2x":8},"snapshot":{"beach":"Inland","airport_min":60,"best_for":"Land banking"},"verified":true},"tra_turtle":{"tier":"A","beachfront":true,"land":{"per_are_usd":[12500,17500],"segments":{"inland":{"usd_per_are":[8300,13500],"idr_per_are":[132800000,216000000]},"near_coast":{"usd_per_are":[12500,17500],"idr_per_are":[200000000,280000000]}},"has_beachfront":false,"is_cliff":false,"is_urban":false,"notes":"Turtle Point / NE conservation-flavoured pocket. Near-coast ~USD 12–17k/are freehold basis; beachfront extrapolated and often restricted by nesting/setback practice. Lifestyle + light boutique thesis — not a dense villa grid. Confirm any conservation or desa-level build limits before pricing as prime.","tenure":"Leasehold 25–30 yr is the foreign norm · freehold via nominee common but fragile · price freehold basis, underwrite as lease","zoning_note":"Higher conservation sensitivity (turtle nesting lore) · setback and lighting rules can constrain design · verify with desa","plot_are_typical":[8,30],"buildable_pct":[30,55],"access":"NE bike circuit · quieter nights · snorkel entry nearby","water_type":"Reef fringe · turtle-watching water"},"invest":{"land_appr_pct":8,"driver":"Quiet NE lifestyle belt","years_to_2x":9},"snapshot":{"beach":"Inland","airport_min":60,"best_for":"Land banking"},"verified":true},"tra_northend":{"tier":"B","beachfront":true,"land":{"per_are_usd":[9500,13500],"segments":{"inland":{"usd_per_are":[6100,10500],"idr_per_are":[97600000,168000000]},"near_coast":{"usd_per_are":[9500,13500],"idr_per_are":[152000000,216000000]}},"has_beachfront":false,"is_cliff":false,"is_urban":false,"notes":"North tip of Trawangan — more open, thinner F&B stack. Near-coast screens ~USD 9.5–13.5k/are freehold basis. Wind exposure and longer bike haul from harbour discount vs strip. Patient capital / second-home more than pure STR density play.","tenure":"Leasehold 25–30 yr is the foreign norm · freehold via nominee common but fragile · price freehold basis, underwrite as lease","zoning_note":"Low-density coastal · setback + storm exposure diligence · power/water runs thinner at the tip","plot_are_typical":[8,30],"buildable_pct":[30,55],"access":"Longer bike from harbour pier · quieter nights","water_type":"North open water · more wind/swell exposure"},"invest":{"land_appr_pct":7,"driver":"North-tip space premium","years_to_2x":10.3},"snapshot":{"beach":"Inland","airport_min":60,"best_for":"Land banking"}},"tra_sunset":{"tier":"A","beachfront":true,"land":{"per_are_usd":[16000,20500],"segments":{"inland":{"usd_per_are":[5000,9900],"idr_per_are":[80000000,158400000]},"near_coast":{"usd_per_are":[10000,15000],"idr_per_are":[160000000,240000000]},"beachfront":{"usd_per_are":[16000,20500],"idr_per_are":[256000000,328000000]}},"has_beachfront":true,"is_cliff":false,"is_urban":false,"notes":"West / sunset coast of Trawangan — bars and cliff-edge villas facing Lombok Strait sunsets. Beachfront/near-coast freehold basis ~USD 10–20k/are band (top of published GiliT near-beach asks). Premium is lifestyle and view, not pier logistics. Lease remaining + cliff/setback risk dominate diligence.","tenure":"Leasehold 25–30 yr is the foreign norm · freehold via nominee common but fragile · price freehold basis, underwrite as lease","zoning_note":"West-coast cliff/setback and public path access · bar/night-use pockets can conflict with pure residential leases","plot_are_typical":[5,15],"buildable_pct":[40,60],"access":"West bike circuit · sunset economy · harbour 10–15 min bike","water_type":"Strait sunset water · dive sites offshore (Shark Point axis)"},"invest":{"land_appr_pct":9,"driver":"Sunset view scarcity","years_to_2x":8},"snapshot":{"beach":"Coast","airport_min":60,"best_for":"Coastal land"},"verified":true},"tra_hill":{"tier":"E","beachfront":false,"land":{"per_are_usd":[2400,3800],"segments":{"inland":{"usd_per_are":[1500,2900],"idr_per_are":[24000000,46400000]},"near_coast":{"usd_per_are":[2400,3800],"idr_per_are":[38400000,60800000]}},"has_beachfront":false,"is_cliff":false,"is_urban":false,"notes":"Bukit Trawangan (~80 m DEM) — only real elevation on the three islands. Land is cheap vs coast (~USD 2.4–3.8k/are near-road screening); view corridors and climb access set value, not beach. Not an STR density play — viewpoint / retreat / second-row lifestyle. Water and vehicle-less build logistics still apply.","tenure":"Leasehold 25–30 yr is the foreign norm · freehold via nominee common but fragile · price freehold basis, underwrite as lease","zoning_note":"Interior hill · confirm slope stability, view easements, and any viewpoint/public path rights","plot_are_typical":[8,30],"buildable_pct":[30,55],"access":"Hill path / bike climb from village · no car · build materials via cart","water_type":"No beach product · elevation views over strait"},"invest":{"land_appr_pct":4,"driver":"Hill viewpoint optionality","years_to_2x":18},"snapshot":{"beach":"Inland","airport_min":60,"best_for":"Land banking"}},"tra_village":{"tier":"D","beachfront":false,"land":{"per_are_usd":[3800,5700],"segments":{"inland":{"usd_per_are":[2400,4400],"idr_per_are":[38400000,70400000]},"near_coast":{"usd_per_are":[3800,5700],"idr_per_are":[60800000,91200000]}},"has_beachfront":false,"is_cliff":false,"is_urban":false,"notes":"Kampung Trawangan — local residential core inland of the strip. Screening ~USD 3.8–5.7k/are near-lane. Cheapest Trawangan entry but neighbour density, drainage, and lease-from-family complexity are high. Underwrite as village land with tourism spillover, not beach product.","tenure":"Leasehold 25–30 yr is the foreign norm · freehold via nominee common but fragile · price freehold basis, underwrite as lease","zoning_note":"Village residential · denser neighbour rights · confirm drainage and septic before villa conversion","plot_are_typical":[8,30],"buildable_pct":[30,55],"access":"Walk/bike to strip · no cars · local lanes narrow","water_type":"Inland village · not coastal"},"invest":{"land_appr_pct":5,"driver":"Village spillover from strip","years_to_2x":14.4},"snapshot":{"beach":"Inland","airport_min":60,"best_for":"Land banking"}},"tra_southend":{"tier":"B","beachfront":true,"land":{"per_are_usd":[9500,13500],"segments":{"inland":{"usd_per_are":[6100,10500],"idr_per_are":[97600000,168000000]},"near_coast":{"usd_per_are":[9500,13500],"idr_per_are":[152000000,216000000]}},"has_beachfront":false,"is_cliff":false,"is_urban":false,"notes":"South end of Trawangan — quieter than strip, closer to some dive boat routes. Near-coast ~USD 9.5–13.5k/are freehold basis. Less night economy than Sentral/Sunset; more room and slightly lower entry. Good screening middle for operators who want Trawangan brand without strip noise.","tenure":"Leasehold 25–30 yr is the foreign norm · freehold via nominee common but fragile · price freehold basis, underwrite as lease","zoning_note":"Coastal tourism/residential · setback + boat-access lanes · thinner commercial stack than strip","plot_are_typical":[8,30],"buildable_pct":[30,55],"access":"South bike circuit · harbour reachable · quieter nights","water_type":"South channel / dive-boat water"},"invest":{"land_appr_pct":7,"driver":"Quiet south Trawangan belt","years_to_2x":10.3},"snapshot":{"beach":"Inland","airport_min":60,"best_for":"Land banking"}},"meno_north":{"tier":"C","beachfront":true,"land":{"per_are_usd":[7400,10000],"segments":{"inland":{"usd_per_are":[2200,5000],"idr_per_are":[35200000,80000000]},"near_coast":{"usd_per_are":[4600,7400],"idr_per_are":[73600000,118400000]},"beachfront":{"usd_per_are":[7400,10000],"idr_per_are":[118400000,160000000]}},"has_beachfront":true,"is_cliff":false,"is_urban":false,"notes":"North tip of Meno — quietest of the three islands’ north shores. Beachfront/near screens ~USD 7.4–10k / 4.6–7.4k freehold basis. Market thinner than T/Air; branded residences (long-lease beachfront) trade far above and are excluded from bands. Thesis is low-density lifestyle, not strip yield.","tenure":"Leasehold 25–30 yr is the foreign norm · freehold via nominee common but fragile · price freehold basis, underwrite as lease","zoning_note":"Low-density island · conservation and salt-lake ecology nearby · setback and density norms stricter in practice","plot_are_typical":[5,15],"buildable_pct":[40,60],"access":"Meno harbour east · boat only · bike/foot on island","water_type":"North open water · quieter than T"},"invest":{"land_appr_pct":6,"driver":"Meno quiet-north scarcity","years_to_2x":12},"snapshot":{"beach":"Coast","airport_min":60,"best_for":"Coastal land"}},"meno_harbour":{"tier":"B","beachfront":true,"land":{"per_are_usd":[12000,16000],"segments":{"inland":{"usd_per_are":[3600,7700],"idr_per_are":[57600000,123200000]},"near_coast":{"usd_per_are":[7400,11500],"idr_per_are":[118400000,184000000]},"beachfront":{"usd_per_are":[12000,16000],"idr_per_are":[192000000,256000000]}},"has_beachfront":true,"is_cliff":false,"is_urban":false,"notes":"Meno harbour / east arrival — primary boat landing and services node. Beachfront ~USD 12–16k/are freehold basis; near-coast lower. Thin absolute liquidity vs Trawangan but scarcity on a small island supports prices. Confirm pier easements and public path before treating as pure villa pad.","tenure":"Leasehold 25–30 yr is the foreign norm · freehold via nominee common but fragile · price freehold basis, underwrite as lease","zoning_note":"Harbour-edge public access + boat logistics · mixed commercial/tourism · setback from high-water","plot_are_typical":[5,15],"buildable_pct":[40,60],"access":"Main Meno pier · Bangsal boats · island bikes only","water_type":"Harbour / channel to Air & T"},"invest":{"land_appr_pct":7,"driver":"Meno harbour scarcity","years_to_2x":10.3},"snapshot":{"beach":"Coast","airport_min":60,"best_for":"Coastal land"},"verified":true},"meno_lake":{"tier":"D","beachfront":false,"land":{"per_are_usd":[4800,6700],"segments":{"inland":{"usd_per_are":[1400,3300],"idr_per_are":[22400000,52800000]},"near_coast":{"usd_per_are":[3000,4900],"idr_per_are":[48000000,78400000]},"beachfront":{"usd_per_are":[4800,6700],"idr_per_are":[76800000,107200000]}},"has_beachfront":true,"is_cliff":false,"is_urban":false,"notes":"Salt-lake / interior lagoon side of Meno — the island’s signature ecology. Screening beach/near bands ~USD 4.8–6.7k / 3–4.9k freehold basis, but buildability is the constraint (wetland, bird habitat, drainage). Price as constrained lifestyle land, not beach villa grid. Environmental diligence first.","tenure":"Leasehold 25–30 yr is the foreign norm · freehold via nominee common but fragile · price freehold basis, underwrite as lease","zoning_note":"Salt-lake ecology sensitive · bird habitat lore · building coverage and drainage heavily constrained in practice","plot_are_typical":[5,15],"buildable_pct":[40,60],"access":"Interior of Meno · walk/bike from harbour · no cars","water_type":"Salt lake / brackish lagoon · not open beach product"},"invest":{"land_appr_pct":5,"driver":"Salt-lake constrained lifestyle","years_to_2x":14.4},"snapshot":{"beach":"Coast","airport_min":60,"best_for":"Coastal land"}},"meno_west":{"tier":"B","beachfront":true,"land":{"per_are_usd":[12000,16000],"segments":{"inland":{"usd_per_are":[3600,7700],"idr_per_are":[57600000,123200000]},"near_coast":{"usd_per_are":[7400,11500],"idr_per_are":[118400000,184000000]},"beachfront":{"usd_per_are":[12000,16000],"idr_per_are":[192000000,256000000]}},"has_beachfront":true,"is_cliff":false,"is_urban":false,"notes":"West beach of Meno — quieter sunset side facing Trawangan channel. Beachfront/near ~USD 12–16k / 7.4–11.5k freehold basis. Boutique villa and honeymoon product more than party STR. Market depth thin; lease remaining and water access dominate. Branded long-lease beach residences are a separate (higher) segment.","tenure":"Leasehold 25–30 yr is the foreign norm · freehold via nominee common but fragile · price freehold basis, underwrite as lease","zoning_note":"West-coast setback · low-density Meno norms · confirm well/water and septic capacity","plot_are_typical":[5,15],"buildable_pct":[40,60],"access":"West path from harbour · very quiet nights","water_type":"West channel sunset water toward Trawangan"},"invest":{"land_appr_pct":7,"driver":"Meno west boutique scarcity","years_to_2x":10.3},"snapshot":{"beach":"Coast","airport_min":60,"best_for":"Coastal land"},"verified":true},"meno_south":{"tier":"C","beachfront":true,"land":{"per_are_usd":[7400,10000],"segments":{"inland":{"usd_per_are":[2200,5000],"idr_per_are":[35200000,80000000]},"near_coast":{"usd_per_are":[4600,7400],"idr_per_are":[73600000,118400000]},"beachfront":{"usd_per_are":[7400,10000],"idr_per_are":[118400000,160000000]}},"has_beachfront":true,"is_cliff":false,"is_urban":false,"notes":"South tip of Meno — sparse, early. Beachfront/near ~USD 7.4–10k / 4.6–7.4k freehold basis. Liquidity thinner than harbour/west; patient capital only. Good screening discount to T/Air for pure quiet, bad if you need nightly volume.","tenure":"Leasehold 25–30 yr is the foreign norm · freehold via nominee common but fragile · price freehold basis, underwrite as lease","zoning_note":"Sparse south coast · setback + infrastructure thin · verify power and fresh water before build","plot_are_typical":[5,15],"buildable_pct":[40,60],"access":"Longer walk/bike from harbour · quietest nights","water_type":"South open water · thin boat traffic"},"invest":{"land_appr_pct":6,"driver":"Meno south early land","years_to_2x":12},"snapshot":{"beach":"Coast","airport_min":60,"best_for":"Coastal land"}},"air_harbour":{"tier":"A","beachfront":true,"land":{"per_are_usd":[16000,20500],"segments":{"inland":{"usd_per_are":[5000,9900],"idr_per_are":[80000000,158400000]},"near_coast":{"usd_per_are":[10000,15000],"idr_per_are":[160000000,240000000]},"beachfront":{"usd_per_are":[16000,20500],"idr_per_are":[256000000,328000000]}},"has_beachfront":true,"is_cliff":false,"is_urban":false,"notes":"Gili Air harbour / south arrival — busiest Air node after the beaches. Beachfront freehold basis ~USD 16–20k/are; near-coast ~10–15k. Air is the middle island commercially (families + divers). Published Air near-beach comps have printed ~USD 11–17k/are freehold-scale; harbour adjacency adds logistics premium.","tenure":"Leasehold 25–30 yr is the foreign norm · freehold via nominee common but fragile · price freehold basis, underwrite as lease","zoning_note":"Harbour public access + boat traffic · coastal setback · mixed tourism/commercial at pier","plot_are_typical":[5,15],"buildable_pct":[40,60],"access":"Main Air pier · Bangsal boats · bike island","water_type":"Harbour / channel · dive boats"},"invest":{"land_appr_pct":9,"driver":"Air harbour logistics","years_to_2x":8},"snapshot":{"beach":"Coast","airport_min":60,"best_for":"Coastal land"},"verified":true},"air_east":{"tier":"B","beachfront":true,"land":{"per_are_usd":[12000,16000],"segments":{"inland":{"usd_per_are":[3600,7700],"idr_per_are":[57600000,123200000]},"near_coast":{"usd_per_are":[7400,11500],"idr_per_are":[118400000,184000000]},"beachfront":{"usd_per_are":[12000,16000],"idr_per_are":[192000000,256000000]}},"has_beachfront":true,"is_cliff":false,"is_urban":false,"notes":"Sunrise / east coast of Gili Air — popular villa and dive-lodge belt. Beachfront/near ~USD 12–16k / 7.4–11.5k freehold basis, consistent with Air near-beach asks (sold examples ~11k; asks to ~17k). Strong walkable beach product; occupancy reality is mid-30s–40s% market-wide (AirROI) so underwrite yield carefully.","tenure":"Leasehold 25–30 yr is the foreign norm · freehold via nominee common but fragile · price freehold basis, underwrite as lease","zoning_note":"East-coast tourism strip · setback + beach public path · dive-operator adjacency common","plot_are_typical":[5,15],"buildable_pct":[40,60],"access":"East bike circuit from harbour · walkable beach bars","water_type":"Sunrise beach · reef/snorkel fringe"},"invest":{"land_appr_pct":8,"driver":"Air sunrise villa belt","years_to_2x":9},"snapshot":{"beach":"Coast","airport_min":60,"best_for":"Coastal land"},"verified":true},"air_north":{"tier":"B","beachfront":true,"land":{"per_are_usd":[12000,16000],"segments":{"inland":{"usd_per_are":[3600,7700],"idr_per_are":[57600000,123200000]},"near_coast":{"usd_per_are":[7400,11500],"idr_per_are":[118400000,184000000]},"beachfront":{"usd_per_are":[12000,16000],"idr_per_are":[192000000,256000000]}},"has_beachfront":true,"is_cliff":false,"is_urban":false,"notes":"North Air / Camilla Beach axis — quieter villa pads with published sale comps (e.g. 2BR freehold ~USD 214k on ~2.4 are near beach). Land near-coast freehold basis ~USD 7.4–11.5k; beachfront ~12–16k. Lifestyle + light STR; not Trawangan party density. Good reference pocket for calibrated Air bands.","tenure":"Leasehold 25–30 yr is the foreign norm · freehold via nominee common but fragile · price freehold basis, underwrite as lease","zoning_note":"North residential/tourism · setback · confirm beach access rights and neighbour leases","plot_are_typical":[5,15],"buildable_pct":[40,60],"access":"North bike from harbour · quieter than east strip","water_type":"North beach · reef fringe"},"invest":{"land_appr_pct":8,"driver":"Air north villa comps","years_to_2x":9},"snapshot":{"beach":"Coast","airport_min":60,"best_for":"Coastal land"},"verified":true},"air_west":{"tier":"C","beachfront":true,"land":{"per_are_usd":[7400,10000],"segments":{"inland":{"usd_per_are":[2200,5000],"idr_per_are":[35200000,80000000]},"near_coast":{"usd_per_are":[4600,7400],"idr_per_are":[73600000,118400000]},"beachfront":{"usd_per_are":[7400,10000],"idr_per_are":[118400000,160000000]}},"has_beachfront":true,"is_cliff":false,"is_urban":false,"notes":"West / sunset side of Air facing Meno channel. Beachfront/near ~USD 7.4–10k / 4.6–7.4k freehold basis — discount to east sunrise belt. Quieter nights, thinner F&B. Solid second-choice Air location for lifestyle operators; confirm lagoon/channel setbacks.","tenure":"Leasehold 25–30 yr is the foreign norm · freehold via nominee common but fragile · price freehold basis, underwrite as lease","zoning_note":"West channel coast · lower density than east · setback + water/septic diligence","plot_are_typical":[5,15],"buildable_pct":[40,60],"access":"West bike circuit · quieter than harbour/east","water_type":"Channel water toward Meno · sunset aspect"},"invest":{"land_appr_pct":6,"driver":"Air west quiet belt","years_to_2x":12},"snapshot":{"beach":"Coast","airport_min":60,"best_for":"Coastal land"}},"air_village":{"tier":"D","beachfront":false,"land":{"per_are_usd":[4800,6700],"segments":{"inland":{"usd_per_are":[1400,3300],"idr_per_are":[22400000,52800000]},"near_coast":{"usd_per_are":[3000,4900],"idr_per_are":[48000000,78400000]},"beachfront":{"usd_per_are":[4800,6700],"idr_per_are":[76800000,107200000]}},"has_beachfront":true,"is_cliff":false,"is_urban":false,"notes":"Kampung Air — local interior lanes. Screening ~USD 3–6.7k/are freehold basis depending on near vs inland. Cheapest Air entry; conversion to tourist villa needs neighbour buy-in, drainage, and lease clarity. Not a beach product — underwrite as village land with island tourism spillover.","tenure":"Leasehold 25–30 yr is the foreign norm · freehold via nominee common but fragile · price freehold basis, underwrite as lease","zoning_note":"Village residential · denser neighbour rights · septic/drainage first-class diligence","plot_are_typical":[5,15],"buildable_pct":[40,60],"access":"Interior lanes · bike to harbour/beaches · no cars","water_type":"Inland village · not coastal"},"invest":{"land_appr_pct":5,"driver":"Village spillover Air","years_to_2x":14.4},"snapshot":{"beach":"Coast","airport_min":60,"best_for":"Coastal land"}}}};
-
+const PRICING = {"tiers":{"S":{"label":"Premium","rental_nightly":{"1br":[90,180],"2br":[140,300],"3br":[220,450],"4br+":[350,900]},"rental_monthly":{"1br":[1300,2600],"2br":[2100,4200],"3br":[3300,6800],"4br+":[5200,12000]},"occupancy":62,"villa":{"1br":[122000,203000],"2br":[204000,336000],"3br":[334000,556000],"4br+":[604000,1126000]},"land_per_are":[12000,26000]},"A":{"label":"High","rental_nightly":{"1br":[70,140],"2br":[110,220],"3br":[170,350],"4br+":[260,600]},"rental_monthly":{"1br":[1000,2000],"2br":[1600,3200],"3br":[2500,5200],"4br+":[3900,9000]},"occupancy":55,"villa":{"1br":[98000,160000],"2br":[164000,266000],"3br":[268000,442000],"4br+":[444000,726000]},"land_per_are":[9000,18000]},"B":{"label":"Mid","rental_nightly":{"1br":[50,100],"2br":[80,160],"3br":[130,260],"4br+":[200,420]},"rental_monthly":{"1br":[750,1500],"2br":[1200,2400],"3br":[1900,3900],"4br+":[3000,6300]},"occupancy":48,"villa":{"1br":[78000,125000],"2br":[131000,209000],"3br":[214000,346000],"4br+":[352000,568000]},"land_per_are":[6500,14000]},"C":{"label":"Quiet","rental_nightly":{"1br":[35,75],"2br":[60,120],"3br":[95,190],"4br+":[150,320]},"rental_monthly":{"1br":[520,1100],"2br":[900,1800],"3br":[1400,2900],"4br+":[2200,4800]},"occupancy":44,"villa":{"1br":[60000,96000],"2br":[100000,160000],"3br":[164000,266000],"4br+":[270000,435000]},"land_per_are":[4000,9000]},"D":{"label":"Village","rental_nightly":{"1br":[25,55],"2br":[40,85],"3br":[70,140],"4br+":[110,230]},"rental_monthly":{"1br":[380,820],"2br":[600,1300],"3br":[1000,2100],"4br+":[1600,3400]},"occupancy":38,"villa":{"1br":[44000,69000],"2br":[72000,116000],"3br":[119000,191000],"4br+":[195000,315000]},"land_per_are":[2500,6000]},"E":{"label":"Frontier","rental_nightly":{"1br":[18,40],"2br":[30,65],"3br":[50,105],"4br+":[80,170]},"rental_monthly":{"1br":[270,600],"2br":[450,970],"3br":[750,1600],"4br+":[1200,2500]},"occupancy":30,"villa":{"1br":[30000,49000],"2br":[50000,82000],"3br":[83000,135000],"4br+":[138000,222000]},"land_per_are":[1500,4000]}},"areas":{"tra_harbour":{"tier":"A","beachfront":true,"land":{"per_are_usd":[16000,20500],"segments":{"inland":{"usd_per_are":[5000,9900],"idr_per_are":[80000000,158400000]},"near_coast":{"usd_per_are":[10000,15000],"idr_per_are":[160000000,240000000]},"beachfront":{"usd_per_are":[16000,20500],"idr_per_are":[256000000,328000000]}},"has_beachfront":true,"is_cliff":false,"is_urban":false,"notes":"Main pier / boat-arrival spine of Gili T. Near-harbour villa pads and commercial-capable lots screen ~USD 10–15k/are near-coast; raw beach strip extrapolated ~16–20k freehold basis (2025–26 asks). Logistics premium is real — horse-cart / bike access only. Lease term remaining drives value more than cadastral size.","tenure":"Leasehold 25–30 yr is the foreign norm · freehold via nominee common but fragile · price freehold basis, underwrite as lease","zoning_note":"Coastal setback + pier/public-access easements · no formal RDTR pink strip like Bali · confirm desa + environmental permits before build","plot_are_typical":[5,15],"buildable_pct":[40,60],"access":"Harbour pier · Bangsal / Teluk Nare boats · bike-lane island, no cars","water_type":"Harbour / channel water · dive boats dense"},"invest":{"land_appr_pct":9,"driver":"Harbour logistics premium","years_to_2x":8},"snapshot":{"beach":"Harbour / channel water · dive boats dense","airport_min":120,"best_for":"Harbour logistics premium","airport":"LOP"},"verified":"2026-08","rental":{"occupancy_pct":52,"nightly_usd_by_br":{"1br":[70,140],"2br":[110,220],"3br":[170,350],"4br+":[260,600]},"monthly_usd_by_br":{"1br":[1000,2000],"2br":[1600,3200],"3br":[2500,5200],"4br+":[3900,9000]}},"buying":{"villa_usd_by_br":{"1br":[98000,160000],"2br":[164000,266000],"3br":[268000,442000],"4br+":[444000,726000]}}},"tra_sentral":{"tier":"S","beachfront":true,"land":{"per_are_usd":[17500,25000],"segments":{"inland":{"usd_per_are":[11500,19000],"idr_per_are":[184000000,304000000]},"near_coast":{"usd_per_are":[17500,25000],"idr_per_are":[280000000,400000000]}},"has_beachfront":false,"is_cliff":false,"is_urban":false,"notes":"Party-strip / main-road core of Trawangan — densest STR demand on the three islands. Freehold-scale near-coast screens ~USD 17–25k/are; inland back-lanes still double-digit. Night economy + walkable F&B is the thesis; noise and lease-stack risk are the offsets. Comps thin at pure beachfront — scarce and often hotel-grade.","tenure":"Leasehold 25–30 yr is the foreign norm · freehold via nominee common but fragile · price freehold basis, underwrite as lease","zoning_note":"Mixed commercial/tourism use along strip · setbacks and noise buffers matter · verify building coverage vs neighbour rights","plot_are_typical":[8,30],"buildable_pct":[30,55],"access":"Island centre · 5–10 min bike to harbour · walk-in tourist demand","water_type":"Inland of east beach · not a waterfront product"},"invest":{"land_appr_pct":11,"driver":"STR density + strip scarcity","years_to_2x":6.5},"snapshot":{"beach":"Inland of east beach · not a waterfront product","airport_min":125,"best_for":"STR density + strip scarcity","airport":"LOP"},"verified":"2026-08","rental":{"occupancy_pct":58,"nightly_usd_by_br":{"1br":[90,180],"2br":[140,300],"3br":[220,450],"4br+":[350,900]},"monthly_usd_by_br":{"1br":[1300,2600],"2br":[2100,4200],"3br":[3300,6800],"4br+":[5200,12000]}},"buying":{"villa_usd_by_br":{"1br":[122000,203000],"2br":[204000,336000],"3br":[334000,556000],"4br+":[604000,1126000]}}},"tra_northeast":{"tier":"A","beachfront":true,"land":{"per_are_usd":[12500,17500],"segments":{"inland":{"usd_per_are":[8300,13500],"idr_per_are":[132800000,216000000]},"near_coast":{"usd_per_are":[12500,17500],"idr_per_are":[200000000,280000000]}},"has_beachfront":false,"is_cliff":false,"is_urban":false,"notes":"Quieter NE shore of Trawangan — villa and boutique hotel belt east of the strip. Near-coast freehold-basis asks cluster ~USD 12–17k/are (in line with published GiliT near-beach comps ~10–14k). Less party bleed than Sentral; still bike-only logistics. Good middle ground between strip yield and pure sunset lifestyle.","tenure":"Leasehold 25–30 yr is the foreign norm · freehold via nominee common but fragile · price freehold basis, underwrite as lease","zoning_note":"Tourism/residential mix · watch coastal setback and turtle-nesting sensitivity on NE beaches","plot_are_typical":[8,30],"buildable_pct":[30,55],"access":"Bike lanes from harbour · quieter than strip · dive-boat traffic offshore","water_type":"East / NE reef fringe · snorkel access"},"invest":{"land_appr_pct":9,"driver":"Villa belt east of strip","years_to_2x":8},"snapshot":{"beach":"East / NE reef fringe · snorkel access","airport_min":125,"best_for":"Villa belt east of strip","airport":"LOP"},"verified":"2026-08","rental":{"occupancy_pct":48,"nightly_usd_by_br":{"1br":[70,140],"2br":[110,220],"3br":[170,350],"4br+":[260,600]},"monthly_usd_by_br":{"1br":[1000,2000],"2br":[1600,3200],"3br":[2500,5200],"4br+":[3900,9000]}},"buying":{"villa_usd_by_br":{"1br":[98000,160000],"2br":[164000,266000],"3br":[268000,442000],"4br+":[444000,726000]}}},"tra_turtle":{"tier":"A","beachfront":true,"land":{"per_are_usd":[12500,17500],"segments":{"inland":{"usd_per_are":[8300,13500],"idr_per_are":[132800000,216000000]},"near_coast":{"usd_per_are":[12500,17500],"idr_per_are":[200000000,280000000]}},"has_beachfront":false,"is_cliff":false,"is_urban":false,"notes":"Turtle Point / NE conservation-flavoured pocket. Near-coast ~USD 12–17k/are freehold basis; beachfront extrapolated and often restricted by nesting/setback practice. Lifestyle + light boutique thesis — not a dense villa grid. Confirm any conservation or desa-level build limits before pricing as prime.","tenure":"Leasehold 25–30 yr is the foreign norm · freehold via nominee common but fragile · price freehold basis, underwrite as lease","zoning_note":"Higher conservation sensitivity (turtle nesting lore) · setback and lighting rules can constrain design · verify with desa","plot_are_typical":[8,30],"buildable_pct":[30,55],"access":"NE bike circuit · quieter nights · snorkel entry nearby","water_type":"Reef fringe · turtle-watching water"},"invest":{"land_appr_pct":8,"driver":"Quiet NE lifestyle belt","years_to_2x":9},"snapshot":{"beach":"Reef fringe · turtle-watching water","airport_min":130,"best_for":"Quiet NE lifestyle belt","airport":"LOP"},"verified":"2026-08","rental":{"occupancy_pct":46,"nightly_usd_by_br":{"1br":[70,140],"2br":[110,220],"3br":[170,350],"4br+":[260,600]},"monthly_usd_by_br":{"1br":[1000,2000],"2br":[1600,3200],"3br":[2500,5200],"4br+":[3900,9000]}},"buying":{"villa_usd_by_br":{"1br":[98000,160000],"2br":[164000,266000],"3br":[268000,442000],"4br+":[444000,726000]}}},"tra_northend":{"tier":"B","beachfront":true,"land":{"per_are_usd":[9500,13500],"segments":{"inland":{"usd_per_are":[6100,10500],"idr_per_are":[97600000,168000000]},"near_coast":{"usd_per_are":[9500,13500],"idr_per_are":[152000000,216000000]}},"has_beachfront":false,"is_cliff":false,"is_urban":false,"notes":"North tip of Trawangan — more open, thinner F&B stack. Near-coast screens ~USD 9.5–13.5k/are freehold basis. Wind exposure and longer bike haul from harbour discount vs strip. Patient capital / second-home more than pure STR density play.","tenure":"Leasehold 25–30 yr is the foreign norm · freehold via nominee common but fragile · price freehold basis, underwrite as lease","zoning_note":"Low-density coastal · setback + storm exposure diligence · power/water runs thinner at the tip","plot_are_typical":[8,30],"buildable_pct":[30,55],"access":"Longer bike from harbour pier · quieter nights","water_type":"North open water · more wind/swell exposure"},"invest":{"land_appr_pct":7,"driver":"North-tip space premium","years_to_2x":10.3},"snapshot":{"beach":"North open water · more wind/swell exposure","airport_min":130,"best_for":"North-tip space premium","airport":"LOP"},"rental":{"occupancy_pct":42,"nightly_usd_by_br":{"1br":[50,100],"2br":[80,160],"3br":[130,260],"4br+":[200,420]},"monthly_usd_by_br":{"1br":[750,1500],"2br":[1200,2400],"3br":[1900,3900],"4br+":[3000,6300]}},"buying":{"villa_usd_by_br":{"1br":[78000,125000],"2br":[131000,209000],"3br":[214000,346000],"4br+":[352000,568000]}}},"tra_sunset":{"tier":"A","beachfront":true,"land":{"per_are_usd":[16000,20500],"segments":{"inland":{"usd_per_are":[5000,9900],"idr_per_are":[80000000,158400000]},"near_coast":{"usd_per_are":[10000,15000],"idr_per_are":[160000000,240000000]},"beachfront":{"usd_per_are":[16000,20500],"idr_per_are":[256000000,328000000]}},"has_beachfront":true,"is_cliff":false,"is_urban":false,"notes":"West / sunset coast of Trawangan — bars and cliff-edge villas facing Lombok Strait sunsets. Beachfront/near-coast freehold basis ~USD 10–20k/are band (top of published GiliT near-beach asks). Premium is lifestyle and view, not pier logistics. Lease remaining + cliff/setback risk dominate diligence.","tenure":"Leasehold 25–30 yr is the foreign norm · freehold via nominee common but fragile · price freehold basis, underwrite as lease","zoning_note":"West-coast cliff/setback and public path access · bar/night-use pockets can conflict with pure residential leases","plot_are_typical":[5,15],"buildable_pct":[40,60],"access":"West bike circuit · sunset economy · harbour 10–15 min bike","water_type":"Strait sunset water · dive sites offshore (Shark Point axis)"},"invest":{"land_appr_pct":9,"driver":"Sunset view scarcity","years_to_2x":8},"snapshot":{"beach":"Strait sunset water · dive sites offshore (Shark Point axis)","airport_min":125,"best_for":"Sunset view scarcity","airport":"LOP"},"verified":"2026-08","rental":{"occupancy_pct":50,"nightly_usd_by_br":{"1br":[70,140],"2br":[110,220],"3br":[170,350],"4br+":[260,600]},"monthly_usd_by_br":{"1br":[1000,2000],"2br":[1600,3200],"3br":[2500,5200],"4br+":[3900,9000]}},"buying":{"villa_usd_by_br":{"1br":[98000,160000],"2br":[164000,266000],"3br":[268000,442000],"4br+":[444000,726000]}}},"tra_hill":{"tier":"E","beachfront":false,"land":{"per_are_usd":[2400,3800],"segments":{"inland":{"usd_per_are":[1500,2900],"idr_per_are":[24000000,46400000]},"near_coast":{"usd_per_are":[2400,3800],"idr_per_are":[38400000,60800000]}},"has_beachfront":false,"is_cliff":false,"is_urban":false,"notes":"Bukit Trawangan (~80 m DEM) — only real elevation on the three islands. Land is cheap vs coast (~USD 2.4–3.8k/are near-road screening); view corridors and climb access set value, not beach. Not an STR density play — viewpoint / retreat / second-row lifestyle. Water and vehicle-less build logistics still apply.","tenure":"Leasehold 25–30 yr is the foreign norm · freehold via nominee common but fragile · price freehold basis, underwrite as lease","zoning_note":"Interior hill · confirm slope stability, view easements, and any viewpoint/public path rights","plot_are_typical":[8,30],"buildable_pct":[30,55],"access":"Hill path / bike climb from village · no car · build materials via cart","water_type":"No beach product · elevation views over strait"},"invest":{"land_appr_pct":4,"driver":"Hill viewpoint optionality","years_to_2x":18},"snapshot":{"beach":"No beach product · elevation views over strait","airport_min":130,"best_for":"Hill viewpoint optionality","airport":"LOP"},"rental":{"occupancy_pct":28,"nightly_usd_by_br":{"1br":[18,40],"2br":[30,65],"3br":[50,105],"4br+":[80,170]},"monthly_usd_by_br":{"1br":[270,600],"2br":[450,970],"3br":[750,1600],"4br+":[1200,2500]}},"buying":{"villa_usd_by_br":{"1br":[30000,49000],"2br":[50000,82000],"3br":[83000,135000],"4br+":[138000,222000]}}},"tra_village":{"tier":"D","beachfront":false,"land":{"per_are_usd":[3800,5700],"segments":{"inland":{"usd_per_are":[2400,4400],"idr_per_are":[38400000,70400000]},"near_coast":{"usd_per_are":[3800,5700],"idr_per_are":[60800000,91200000]}},"has_beachfront":false,"is_cliff":false,"is_urban":false,"notes":"Kampung Trawangan — local residential core inland of the strip. Screening ~USD 3.8–5.7k/are near-lane. Cheapest Trawangan entry but neighbour density, drainage, and lease-from-family complexity are high. Underwrite as village land with tourism spillover, not beach product.","tenure":"Leasehold 25–30 yr is the foreign norm · freehold via nominee common but fragile · price freehold basis, underwrite as lease","zoning_note":"Village residential · denser neighbour rights · confirm drainage and septic before villa conversion","plot_are_typical":[8,30],"buildable_pct":[30,55],"access":"Walk/bike to strip · no cars · local lanes narrow","water_type":"Inland village · not coastal"},"invest":{"land_appr_pct":5,"driver":"Village spillover from strip","years_to_2x":14.4},"snapshot":{"beach":"Inland village · not coastal","airport_min":125,"best_for":"Village spillover from strip","airport":"LOP"},"rental":{"occupancy_pct":36,"nightly_usd_by_br":{"1br":[25,55],"2br":[40,85],"3br":[70,140],"4br+":[110,230]},"monthly_usd_by_br":{"1br":[380,820],"2br":[600,1300],"3br":[1000,2100],"4br+":[1600,3400]}},"buying":{"villa_usd_by_br":{"1br":[44000,69000],"2br":[72000,116000],"3br":[119000,191000],"4br+":[195000,315000]}}},"tra_southend":{"tier":"B","beachfront":true,"land":{"per_are_usd":[9500,13500],"segments":{"inland":{"usd_per_are":[6100,10500],"idr_per_are":[97600000,168000000]},"near_coast":{"usd_per_are":[9500,13500],"idr_per_are":[152000000,216000000]}},"has_beachfront":false,"is_cliff":false,"is_urban":false,"notes":"South end of Trawangan — quieter than strip, closer to some dive boat routes. Near-coast ~USD 9.5–13.5k/are freehold basis. Less night economy than Sentral/Sunset; more room and slightly lower entry. Good screening middle for operators who want Trawangan brand without strip noise.","tenure":"Leasehold 25–30 yr is the foreign norm · freehold via nominee common but fragile · price freehold basis, underwrite as lease","zoning_note":"Coastal tourism/residential · setback + boat-access lanes · thinner commercial stack than strip","plot_are_typical":[8,30],"buildable_pct":[30,55],"access":"South bike circuit · harbour reachable · quieter nights","water_type":"South channel / dive-boat water"},"invest":{"land_appr_pct":7,"driver":"Quiet south Trawangan belt","years_to_2x":10.3},"snapshot":{"beach":"South channel / dive-boat water","airport_min":125,"best_for":"Quiet south Trawangan belt","airport":"LOP"},"rental":{"occupancy_pct":45,"nightly_usd_by_br":{"1br":[50,100],"2br":[80,160],"3br":[130,260],"4br+":[200,420]},"monthly_usd_by_br":{"1br":[750,1500],"2br":[1200,2400],"3br":[1900,3900],"4br+":[3000,6300]}},"buying":{"villa_usd_by_br":{"1br":[78000,125000],"2br":[131000,209000],"3br":[214000,346000],"4br+":[352000,568000]}}},"meno_north":{"tier":"C","beachfront":true,"land":{"per_are_usd":[7400,10000],"segments":{"inland":{"usd_per_are":[2200,5000],"idr_per_are":[35200000,80000000]},"near_coast":{"usd_per_are":[4600,7400],"idr_per_are":[73600000,118400000]},"beachfront":{"usd_per_are":[7400,10000],"idr_per_are":[118400000,160000000]}},"has_beachfront":true,"is_cliff":false,"is_urban":false,"notes":"North tip of Meno — quietest of the three islands’ north shores. Beachfront/near screens ~USD 7.4–10k / 4.6–7.4k freehold basis. Market thinner than T/Air; branded residences (long-lease beachfront) trade far above and are excluded from bands. Thesis is low-density lifestyle, not strip yield.","tenure":"Leasehold 25–30 yr is the foreign norm · freehold via nominee common but fragile · price freehold basis, underwrite as lease","zoning_note":"Low-density island · conservation and salt-lake ecology nearby · setback and density norms stricter in practice","plot_are_typical":[5,15],"buildable_pct":[40,60],"access":"Meno harbour east · boat only · bike/foot on island","water_type":"North open water · quieter than T"},"invest":{"land_appr_pct":6,"driver":"Meno quiet-north scarcity","years_to_2x":12},"snapshot":{"beach":"North open water · quieter than T","airport_min":135,"best_for":"Meno quiet-north scarcity","airport":"LOP"},"rental":{"occupancy_pct":40,"nightly_usd_by_br":{"1br":[35,75],"2br":[60,120],"3br":[95,190],"4br+":[150,320]},"monthly_usd_by_br":{"1br":[520,1100],"2br":[900,1800],"3br":[1400,2900],"4br+":[2200,4800]}},"buying":{"villa_usd_by_br":{"1br":[60000,96000],"2br":[100000,160000],"3br":[164000,266000],"4br+":[270000,435000]}}},"meno_harbour":{"tier":"B","beachfront":true,"land":{"per_are_usd":[12000,16000],"segments":{"inland":{"usd_per_are":[3600,7700],"idr_per_are":[57600000,123200000]},"near_coast":{"usd_per_are":[7400,11500],"idr_per_are":[118400000,184000000]},"beachfront":{"usd_per_are":[12000,16000],"idr_per_are":[192000000,256000000]}},"has_beachfront":true,"is_cliff":false,"is_urban":false,"notes":"Meno harbour / east arrival — primary boat landing and services node. Beachfront ~USD 12–16k/are freehold basis; near-coast lower. Thin absolute liquidity vs Trawangan but scarcity on a small island supports prices. Confirm pier easements and public path before treating as pure villa pad.","tenure":"Leasehold 25–30 yr is the foreign norm · freehold via nominee common but fragile · price freehold basis, underwrite as lease","zoning_note":"Harbour-edge public access + boat logistics · mixed commercial/tourism · setback from high-water","plot_are_typical":[5,15],"buildable_pct":[40,60],"access":"Main Meno pier · Bangsal boats · island bikes only","water_type":"Harbour / channel to Air & T"},"invest":{"land_appr_pct":7,"driver":"Meno harbour scarcity","years_to_2x":10.3},"snapshot":{"beach":"Harbour / channel to Air & T","airport_min":130,"best_for":"Meno harbour scarcity","airport":"LOP"},"verified":"2026-08","rental":{"occupancy_pct":44,"nightly_usd_by_br":{"1br":[50,100],"2br":[80,160],"3br":[130,260],"4br+":[200,420]},"monthly_usd_by_br":{"1br":[750,1500],"2br":[1200,2400],"3br":[1900,3900],"4br+":[3000,6300]}},"buying":{"villa_usd_by_br":{"1br":[78000,125000],"2br":[131000,209000],"3br":[214000,346000],"4br+":[352000,568000]}}},"meno_lake":{"tier":"D","beachfront":false,"land":{"per_are_usd":[4800,6700],"segments":{"inland":{"usd_per_are":[1400,3300],"idr_per_are":[22400000,52800000]},"near_coast":{"usd_per_are":[3000,4900],"idr_per_are":[48000000,78400000]},"beachfront":{"usd_per_are":[4800,6700],"idr_per_are":[76800000,107200000]}},"has_beachfront":true,"is_cliff":false,"is_urban":false,"notes":"Salt-lake / interior lagoon side of Meno — the island’s signature ecology. Screening beach/near bands ~USD 4.8–6.7k / 3–4.9k freehold basis, but buildability is the constraint (wetland, bird habitat, drainage). Price as constrained lifestyle land, not beach villa grid. Environmental diligence first.","tenure":"Leasehold 25–30 yr is the foreign norm · freehold via nominee common but fragile · price freehold basis, underwrite as lease","zoning_note":"Salt-lake ecology sensitive · bird habitat lore · building coverage and drainage heavily constrained in practice","plot_are_typical":[5,15],"buildable_pct":[40,60],"access":"Interior of Meno · walk/bike from harbour · no cars","water_type":"Salt lake / brackish lagoon · not open beach product"},"invest":{"land_appr_pct":5,"driver":"Salt-lake constrained lifestyle","years_to_2x":14.4},"snapshot":{"beach":"Salt lake / brackish lagoon · not open beach product","airport_min":135,"best_for":"Salt-lake constrained lifestyle","airport":"LOP"},"rental":{"occupancy_pct":32,"nightly_usd_by_br":{"1br":[25,55],"2br":[40,85],"3br":[70,140],"4br+":[110,230]},"monthly_usd_by_br":{"1br":[380,820],"2br":[600,1300],"3br":[1000,2100],"4br+":[1600,3400]}},"buying":{"villa_usd_by_br":{"1br":[44000,69000],"2br":[72000,116000],"3br":[119000,191000],"4br+":[195000,315000]}}},"meno_west":{"tier":"B","beachfront":true,"land":{"per_are_usd":[12000,16000],"segments":{"inland":{"usd_per_are":[3600,7700],"idr_per_are":[57600000,123200000]},"near_coast":{"usd_per_are":[7400,11500],"idr_per_are":[118400000,184000000]},"beachfront":{"usd_per_are":[12000,16000],"idr_per_are":[192000000,256000000]}},"has_beachfront":true,"is_cliff":false,"is_urban":false,"notes":"West beach of Meno — quieter sunset side facing Trawangan channel. Beachfront/near ~USD 12–16k / 7.4–11.5k freehold basis. Boutique villa and honeymoon product more than party STR. Market depth thin; lease remaining and water access dominate. Branded long-lease beach residences are a separate (higher) segment.","tenure":"Leasehold 25–30 yr is the foreign norm · freehold via nominee common but fragile · price freehold basis, underwrite as lease","zoning_note":"West-coast setback · low-density Meno norms · confirm well/water and septic capacity","plot_are_typical":[5,15],"buildable_pct":[40,60],"access":"West path from harbour · very quiet nights","water_type":"West channel sunset water toward Trawangan"},"invest":{"land_appr_pct":7,"driver":"Meno west boutique scarcity","years_to_2x":10.3},"snapshot":{"beach":"West channel sunset water toward Trawangan","airport_min":135,"best_for":"Meno west boutique scarcity","airport":"LOP"},"verified":"2026-08","rental":{"occupancy_pct":42,"nightly_usd_by_br":{"1br":[50,100],"2br":[80,160],"3br":[130,260],"4br+":[200,420]},"monthly_usd_by_br":{"1br":[750,1500],"2br":[1200,2400],"3br":[1900,3900],"4br+":[3000,6300]}},"buying":{"villa_usd_by_br":{"1br":[78000,125000],"2br":[131000,209000],"3br":[214000,346000],"4br+":[352000,568000]}}},"meno_south":{"tier":"C","beachfront":true,"land":{"per_are_usd":[7400,10000],"segments":{"inland":{"usd_per_are":[2200,5000],"idr_per_are":[35200000,80000000]},"near_coast":{"usd_per_are":[4600,7400],"idr_per_are":[73600000,118400000]},"beachfront":{"usd_per_are":[7400,10000],"idr_per_are":[118400000,160000000]}},"has_beachfront":true,"is_cliff":false,"is_urban":false,"notes":"South tip of Meno — sparse, early. Beachfront/near ~USD 7.4–10k / 4.6–7.4k freehold basis. Liquidity thinner than harbour/west; patient capital only. Good screening discount to T/Air for pure quiet, bad if you need nightly volume.","tenure":"Leasehold 25–30 yr is the foreign norm · freehold via nominee common but fragile · price freehold basis, underwrite as lease","zoning_note":"Sparse south coast · setback + infrastructure thin · verify power and fresh water before build","plot_are_typical":[5,15],"buildable_pct":[40,60],"access":"Longer walk/bike from harbour · quietest nights","water_type":"South open water · thin boat traffic"},"invest":{"land_appr_pct":6,"driver":"Meno south early land","years_to_2x":12},"snapshot":{"beach":"South open water · thin boat traffic","airport_min":140,"best_for":"Meno south early land","airport":"LOP"},"rental":{"occupancy_pct":36,"nightly_usd_by_br":{"1br":[35,75],"2br":[60,120],"3br":[95,190],"4br+":[150,320]},"monthly_usd_by_br":{"1br":[520,1100],"2br":[900,1800],"3br":[1400,2900],"4br+":[2200,4800]}},"buying":{"villa_usd_by_br":{"1br":[60000,96000],"2br":[100000,160000],"3br":[164000,266000],"4br+":[270000,435000]}}},"air_harbour":{"tier":"A","beachfront":true,"land":{"per_are_usd":[16000,20500],"segments":{"inland":{"usd_per_are":[5000,9900],"idr_per_are":[80000000,158400000]},"near_coast":{"usd_per_are":[10000,15000],"idr_per_are":[160000000,240000000]},"beachfront":{"usd_per_are":[16000,20500],"idr_per_are":[256000000,328000000]}},"has_beachfront":true,"is_cliff":false,"is_urban":false,"notes":"Gili Air harbour / south arrival — busiest Air node after the beaches. Beachfront freehold basis ~USD 16–20k/are; near-coast ~10–15k. Air is the middle island commercially (families + divers). Published Air near-beach comps have printed ~USD 11–17k/are freehold-scale; harbour adjacency adds logistics premium.","tenure":"Leasehold 25–30 yr is the foreign norm · freehold via nominee common but fragile · price freehold basis, underwrite as lease","zoning_note":"Harbour public access + boat traffic · coastal setback · mixed tourism/commercial at pier","plot_are_typical":[5,15],"buildable_pct":[40,60],"access":"Main Air pier · Bangsal boats · bike island","water_type":"Harbour / channel · dive boats"},"invest":{"land_appr_pct":9,"driver":"Air harbour logistics","years_to_2x":8},"snapshot":{"beach":"Harbour / channel · dive boats","airport_min":115,"best_for":"Air harbour logistics","airport":"LOP"},"verified":"2026-08","rental":{"occupancy_pct":50,"nightly_usd_by_br":{"1br":[70,140],"2br":[110,220],"3br":[170,350],"4br+":[260,600]},"monthly_usd_by_br":{"1br":[1000,2000],"2br":[1600,3200],"3br":[2500,5200],"4br+":[3900,9000]}},"buying":{"villa_usd_by_br":{"1br":[98000,160000],"2br":[164000,266000],"3br":[268000,442000],"4br+":[444000,726000]}}},"air_east":{"tier":"B","beachfront":true,"land":{"per_are_usd":[12000,16000],"segments":{"inland":{"usd_per_are":[3600,7700],"idr_per_are":[57600000,123200000]},"near_coast":{"usd_per_are":[7400,11500],"idr_per_are":[118400000,184000000]},"beachfront":{"usd_per_are":[12000,16000],"idr_per_are":[192000000,256000000]}},"has_beachfront":true,"is_cliff":false,"is_urban":false,"notes":"Sunrise / east coast of Gili Air — popular villa and dive-lodge belt. Beachfront/near ~USD 12–16k / 7.4–11.5k freehold basis, consistent with Air near-beach asks (sold examples ~11k; asks to ~17k). Strong walkable beach product; occupancy reality is mid-30s–40s% market-wide (AirROI) so underwrite yield carefully.","tenure":"Leasehold 25–30 yr is the foreign norm · freehold via nominee common but fragile · price freehold basis, underwrite as lease","zoning_note":"East-coast tourism strip · setback + beach public path · dive-operator adjacency common","plot_are_typical":[5,15],"buildable_pct":[40,60],"access":"East bike circuit from harbour · walkable beach bars","water_type":"Sunrise beach · reef/snorkel fringe"},"invest":{"land_appr_pct":8,"driver":"Air sunrise villa belt","years_to_2x":9},"snapshot":{"beach":"Sunrise beach · reef/snorkel fringe","airport_min":120,"best_for":"Air sunrise villa belt","airport":"LOP"},"verified":"2026-08","rental":{"occupancy_pct":48,"nightly_usd_by_br":{"1br":[50,100],"2br":[80,160],"3br":[130,260],"4br+":[200,420]},"monthly_usd_by_br":{"1br":[750,1500],"2br":[1200,2400],"3br":[1900,3900],"4br+":[3000,6300]}},"buying":{"villa_usd_by_br":{"1br":[78000,125000],"2br":[131000,209000],"3br":[214000,346000],"4br+":[352000,568000]}}},"air_north":{"tier":"B","beachfront":true,"land":{"per_are_usd":[12000,16000],"segments":{"inland":{"usd_per_are":[3600,7700],"idr_per_are":[57600000,123200000]},"near_coast":{"usd_per_are":[7400,11500],"idr_per_are":[118400000,184000000]},"beachfront":{"usd_per_are":[12000,16000],"idr_per_are":[192000000,256000000]}},"has_beachfront":true,"is_cliff":false,"is_urban":false,"notes":"North Air / Camilla Beach axis — quieter villa pads with published sale comps (e.g. 2BR freehold ~USD 214k on ~2.4 are near beach). Land near-coast freehold basis ~USD 7.4–11.5k; beachfront ~12–16k. Lifestyle + light STR; not Trawangan party density. Good reference pocket for calibrated Air bands.","tenure":"Leasehold 25–30 yr is the foreign norm · freehold via nominee common but fragile · price freehold basis, underwrite as lease","zoning_note":"North residential/tourism · setback · confirm beach access rights and neighbour leases","plot_are_typical":[5,15],"buildable_pct":[40,60],"access":"North bike from harbour · quieter than east strip","water_type":"North beach · reef fringe"},"invest":{"land_appr_pct":8,"driver":"Air north villa comps","years_to_2x":9},"snapshot":{"beach":"North beach · reef fringe","airport_min":125,"best_for":"Air north villa comps","airport":"LOP"},"verified":"2026-08","rental":{"occupancy_pct":46,"nightly_usd_by_br":{"1br":[50,100],"2br":[80,160],"3br":[130,260],"4br+":[200,420]},"monthly_usd_by_br":{"1br":[750,1500],"2br":[1200,2400],"3br":[1900,3900],"4br+":[3000,6300]}},"buying":{"villa_usd_by_br":{"1br":[78000,125000],"2br":[131000,209000],"3br":[214000,346000],"4br+":[352000,568000]}}},"air_west":{"tier":"C","beachfront":true,"land":{"per_are_usd":[7400,10000],"segments":{"inland":{"usd_per_are":[2200,5000],"idr_per_are":[35200000,80000000]},"near_coast":{"usd_per_are":[4600,7400],"idr_per_are":[73600000,118400000]},"beachfront":{"usd_per_are":[7400,10000],"idr_per_are":[118400000,160000000]}},"has_beachfront":true,"is_cliff":false,"is_urban":false,"notes":"West / sunset side of Air facing Meno channel. Beachfront/near ~USD 7.4–10k / 4.6–7.4k freehold basis — discount to east sunrise belt. Quieter nights, thinner F&B. Solid second-choice Air location for lifestyle operators; confirm lagoon/channel setbacks.","tenure":"Leasehold 25–30 yr is the foreign norm · freehold via nominee common but fragile · price freehold basis, underwrite as lease","zoning_note":"West channel coast · lower density than east · setback + water/septic diligence","plot_are_typical":[5,15],"buildable_pct":[40,60],"access":"West bike circuit · quieter than harbour/east","water_type":"Channel water toward Meno · sunset aspect"},"invest":{"land_appr_pct":6,"driver":"Air west quiet belt","years_to_2x":12},"snapshot":{"beach":"Channel water toward Meno · sunset aspect","airport_min":125,"best_for":"Air west quiet belt","airport":"LOP"},"rental":{"occupancy_pct":42,"nightly_usd_by_br":{"1br":[35,75],"2br":[60,120],"3br":[95,190],"4br+":[150,320]},"monthly_usd_by_br":{"1br":[520,1100],"2br":[900,1800],"3br":[1400,2900],"4br+":[2200,4800]}},"buying":{"villa_usd_by_br":{"1br":[60000,96000],"2br":[100000,160000],"3br":[164000,266000],"4br+":[270000,435000]}}},"air_village":{"tier":"D","beachfront":false,"land":{"per_are_usd":[3000,4900],"segments":{"inland":{"usd_per_are":[1400,3300],"idr_per_are":[22400000,52800000]},"near_coast":{"usd_per_are":[3000,4900],"idr_per_are":[48000000,78400000]}},"has_beachfront":false,"is_cliff":false,"is_urban":false,"notes":"Kampung Air — local interior lanes. Screening ~USD 3–6.7k/are freehold basis depending on near vs inland. Cheapest Air entry; conversion to tourist villa needs neighbour buy-in, drainage, and lease clarity. Not a beach product — underwrite as village land with island tourism spillover.","tenure":"Leasehold 25–30 yr is the foreign norm · freehold via nominee common but fragile · price freehold basis, underwrite as lease","zoning_note":"Village residential · denser neighbour rights · septic/drainage first-class diligence","plot_are_typical":[5,15],"buildable_pct":[40,60],"access":"Interior lanes · bike to harbour/beaches · no cars","water_type":"Inland village · not coastal"},"invest":{"land_appr_pct":5,"driver":"Village spillover Air","years_to_2x":14.4},"snapshot":{"beach":"Inland village · not coastal","airport_min":120,"best_for":"Village spillover Air","airport":"LOP"},"rental":{"occupancy_pct":34,"nightly_usd_by_br":{"1br":[25,55],"2br":[40,85],"3br":[70,140],"4br+":[110,230]},"monthly_usd_by_br":{"1br":[380,820],"2br":[600,1300],"3br":[1000,2100],"4br+":[1600,3400]}},"buying":{"villa_usd_by_br":{"1br":[44000,69000],"2br":[72000,116000],"3br":[119000,191000],"4br+":[195000,315000]}}}},"meta":{"idr_per_usd":16000}};
 /* ============================================================
    REGION NAVIGATION — level 1 / level 2 zoom
    ============================================================ */
@@ -2434,45 +2753,456 @@ function fmtRange(arr) {
 }
 function midpoint(arr) { return Math.round((arr[0] + arr[1]) / 2); }
 
-function renderDiscoverPanel(d, idx) {
-  const statsHtml = d.stats.map(([label, val]) =>
-    '<div><div class="takeover__stat-label">' + label + '</div><div class="takeover__stat-value">' + val + '</div></div>'
-  ).join('');
-  const tagsHtml = d.tags.map(t => '<span>' + t + '</span>').join('');
-  const quote = d.vibe || '';
-  const stripped = quote.replace(/^["“”']+|["“”']+$/g, '');
-  return `
-    <div class="takeover__eyebrow">${d.eyebrow}</div>
-    <h1 class="takeover__name">${d.name}</h1>
-    <div class="takeover__pullquote">${stripped}</div>
-    <div class="takeover__prose"><p>${d.story}</p></div>
-    <div class="takeover__stats">${statsHtml}</div>
-    <div class="takeover__tags">${tagsHtml}</div>
-    <div class="takeover__end">◆ ◆ ◆</div>`;
+function rangeAvg(arr) {
+  if (!Array.isArray(arr) || arr.length < 2) return null;
+  const a = Number(arr[0]), b = Number(arr[1]);
+  if (!isFinite(a) || !isFinite(b)) return null;
+  return Math.round((a + b) / 2);
+}
+/** Prefer core (near_coast) · beachfront · inland · per_are_usd · tier land band */
+function pickLandBandUsd(p) {
+  if (!p) return null;
+  const l = p.land || {};
+  const segs = l.segments || {};
+  const order = [
+    ['near_coast', 'core'],
+    ['beachfront', 'front'],
+    ['inland', 'interior'],
+  ];
+  for (const [k, label] of order) {
+    const s = segs[k];
+    const r = s && (s.usd_per_are || s.usd);
+    if (Array.isArray(r) && r.length === 2 && (Number(r[0]) || Number(r[1]))) return { range: r, label };
+  }
+  if (Array.isArray(l.per_are_usd) && l.per_are_usd.length === 2) return { range: l.per_are_usd, label: 'band' };
+  const t = (PRICING.tiers && PRICING.tiers[p.tier]) || {};
+  if (Array.isArray(t.land_per_are) && t.land_per_are.length === 2) return { range: t.land_per_are, label: 'tier' };
+  return null;
+}
+/**
+ * Compact screening strip: nightly · villa · land ranges + avg midpoints.
+ * Anchor BR defaults to 2br (ops-ready tourist villa).
+ */
+function renderPriceSnapshot(key, opts) {
+  const p = PRICING.areas && PRICING.areas[key];
+  if (!p) return '';
+  const r = p.rental || {};
+  const b = p.buying || {};
+  const l = p.land || {};
+  /* price-snap tier fallback */
+  const t = (PRICING.tiers && PRICING.tiers[p.tier]) || {};
+  const BRS = ['1br', '2br', '3br', '4br+'];
+  const BR_SHORT = { '1br': '1BR', '2br': '2BR', '3br': '3BR', '4br+': '4BR+' };
+  const nightlyOf = (br) => (r.nightly_usd_by_br && r.nightly_usd_by_br[br]) || (t.rental_nightly && t.rental_nightly[br]) || null;
+  const monthlyOf = (br) => (r.monthly_usd_by_br && r.monthly_usd_by_br[br]) || (t.rental_monthly && t.rental_monthly[br]) || null;
+  const villaOf = (br) => (b.villa_usd_by_br && b.villa_usd_by_br[br]) || (t.villa && t.villa[br]) || null;
+  const segs = l.segments || {};
+  const landBands = [];
+  const landOrder = [
+    ['inland', 'Interior'],
+    ['near_coast', 'Core'],
+    ['beachfront', 'Front'],
+  ];
+  for (const [k, label] of landOrder) {
+    const s = segs[k];
+    const range = s && (s.usd_per_are || s.usd);
+    if (Array.isArray(range) && range.length === 2 && (Number(range[0]) || Number(range[1]))) {
+      landBands.push({ key: k, label, range });
+    }
+  }
+  if (!landBands.length) {
+    const fb = pickLandBandUsd(p);
+    if (fb) landBands.push({ key: 'band', label: 'Band', range: fb.range });
+  }
+
+  const fmtLand = (arr) => '$' + Number(arr[0]).toLocaleString() + ' – $' + Number(arr[1]).toLocaleString();
+  const midStr = (arr) => {
+    const m = rangeAvg(arr);
+    return m != null ? fmtUsd(m) : '—';
+  };
+  const midLand = (arr) => {
+    const m = rangeAvg(arr);
+    return m != null ? ('$' + m.toLocaleString()) : '—';
+  };
+
+  // Headline mids (2BR anchor + land core/front preference)
+  const n2 = nightlyOf('2br');
+  const v2 = villaOf('2br');
+  const landHead = landBands.find(x => x.key === 'near_coast') || landBands.find(x => x.key === 'beachfront') || landBands[0] || null;
+  const headChips = [
+    n2 ? ('<div class="takeover__mid-chip"><span class="takeover__mid-chip-k">Nightly mid · 2BR</span><span class="takeover__mid-chip-v">' + midStr(n2) + '<i>/n</i></span></div>') : '',
+    v2 ? ('<div class="takeover__mid-chip"><span class="takeover__mid-chip-k">Villa mid · 2BR</span><span class="takeover__mid-chip-v">' + midStr(v2) + '</span></div>') : '',
+    landHead ? ('<div class="takeover__mid-chip"><span class="takeover__mid-chip-k">Land mid · ' + landHead.label + '</span><span class="takeover__mid-chip-v">' + midLand(landHead.range) + '<i>/are</i></span></div>') : '',
+  ].filter(Boolean).join('');
+
+  const row = (k, rangeStr, avgStr, unit) =>
+    '<div class="takeover__snap-row">' +
+      '<div class="takeover__snap-k">' + k + '</div>' +
+      '<div class="takeover__snap-range">' + rangeStr + (unit ? '<span>' + unit + '</span>' : '') + '</div>' +
+      '<div class="takeover__snap-avg">' + (avgStr && avgStr !== '—' ? ('mid <strong>' + avgStr + '</strong>') : '—') + '</div>' +
+    '</div>';
+
+  // Nightly all BRs
+  let nRows = '';
+  for (const br of BRS) {
+    const band = nightlyOf(br);
+    if (!band) continue;
+    nRows += row('Nightly · ' + BR_SHORT[br], fmtRange(band), midStr(band), '/night');
+  }
+  // Monthly all BRs (more mid)
+  let mRows = '';
+  for (const br of BRS) {
+    const band = monthlyOf(br);
+    if (!band) continue;
+    mRows += row('Monthly · ' + BR_SHORT[br], fmtRange(band), midStr(band), '/mo');
+  }
+  // Villa all BRs
+  let vRows = '';
+  for (const br of BRS) {
+    const band = villaOf(br);
+    if (!band) continue;
+    vRows += row('Villa · ' + BR_SHORT[br], fmtRange(band), midStr(band), '');
+  }
+  // Land all segments
+  let lRows = '';
+  for (const lb of landBands) {
+    lRows += row('Land · ' + lb.label, fmtLand(lb.range), midLand(lb.range), '/are');
+  }
+  if (!nRows && !vRows && !lRows) return '';
+
+  const section = (title, body) => body
+    ? ('<div class="takeover__snap-sec"><div class="takeover__snap-sec-h">' + title + '</div>' + body + '</div>')
+    : '';
+
+  return (
+    '<div class="takeover__price-snap" aria-label="Screening price ranges and midpoints">' +
+      '<div class="takeover__price-snap-h">Screening bands · range + mid (every size)</div>' +
+      (headChips ? ('<div class="takeover__mid-row">' + headChips + '</div>') : '') +
+      section('Nightly rates', nRows) +
+      section('Monthly long-term', mRows) +
+      section('Villa purchase', vRows) +
+      section('Land · USD / are', lRows) +
+      '<div class="takeover__price-snap-note">Mid = midpoint of each screening band · not appraisals, bookings, or offers</div>' +
+    '</div>'
+  );
 }
 
-const BR_ORDER = ['1br', '2br', '3br', '4br+'];
-const BR_LABEL = { '1br': '1 bedroom', '2br': '2 bedroom', '3br': '3 bedroom', '4br+': '4+ bedroom' };
+
+/* —— Area media bank (Magnific Nano Banana 1K) —— */
+const AREA_PLACE_PHOTOS = {
+  "tra_harbour": [['https://img.b2bpic.net/premium-photo/gili-trawangan-indonesia-july-4-2017-coast-gili-trawangan-beautiful-view-blue-ocean-sky-background_158538-26129.jpg', 'GILI TRAWANGAN INDONESIA JULY 4 2017 Coast of Gili TRAWANGAN Beautiful view on b'], ['https://img.b2bpic.net/premium-photo/tourist-boats-clear-azure-water-ocean-against-green-mountains_384592-182.jpg', 'Tourist boats in clear azure water of an ocean against the green mountains']],
+  "tra_sentral": [['https://img.b2bpic.net/premium-photo/idyllic-kalanggaman-island-near-leyte-philippines_1598714-1066.jpg', 'The idyllic kalanggaman island near leyte in the philippines'], ['https://img.b2bpic.net/premium-photo/cdcim106goprogopr0378gpr_1598714-1925.jpg', 'CDCIM106GOPROGOPR0378GPR']],
+  "tra_northeast": [['https://img.b2bpic.net/premium-photo/idyllic-kalanggaman-island-near-leyte-philippines_1598714-1066.jpg', 'The idyllic kalanggaman island near leyte in the philippines'], ['https://img.b2bpic.net/premium-photo/cdcim106goprogopr0378gpr_1598714-1925.jpg', 'CDCIM106GOPROGOPR0378GPR']],
+  "tra_turtle": [['https://img.b2bpic.net/premium-photo/travel-summerclear-sea-waves-beach-island_213396-8429.jpg', 'Travel summerClear sea and waves at the beach on the island'], ['https://img.b2bpic.net/premium-photo/travel-summerclear-sea-waves-beach-island_1039297-2281.jpg', 'Travel summerClear sea and waves at the beach on the island']],
+  "tra_northend": [['https://img.b2bpic.net/premium-photo/scenic-view-sea-against-sky_1612899-212.jpg', 'Scenic view of sea against sky'], ['https://img.b2bpic.net/premium-photo/idyllic-kalanggaman-island-near-leyte-philippines_1598714-1066.jpg', 'The idyllic kalanggaman island near leyte in the philippines']],
+  "tra_sunset": [['https://img.b2bpic.net/premium-photo/spectacular-sunset-gili-air-island-with-colorful-sky-boat-sea-bali-indonesia_759575-4808.jpg', 'Spectacular sunset at Gili Air island with colorful sky and boat in the sea, Bal'], ['https://img.b2bpic.net/premium-photo/spectacular-sunset-gili-air-island-with-colorful-sky-boat-sea-bali-indonesia_759575-4809.jpg', 'Spectacular sunset at Gili Air island with colorful sky and boat in the sea, Bal']],
+  "tra_hill": [['https://img.b2bpic.net/premium-photo/serangan-beach-paradise-island-bali_600612-173.jpg', 'Serangan Beach in Paradise Island of Bali'], ['https://img.b2bpic.net/premium-photo/beach-with-boat-mountains-background_851298-177.jpg', 'A beach with a boat and mountains in the background']],
+  "tra_village": [['https://img.b2bpic.net/premium-photo/rear-view-boy-girl-walking-beach_1622035-496.jpg', 'Rear view of boy and girl walking at beach'], ['https://img.b2bpic.net/premium-photo/gilis-indonesia_1166198-10869.jpg', 'Gilis at Indonesia']],
+  "tra_southend": [['https://img.b2bpic.net/premium-photo/high-angle-view-people-beach_1605240-47.jpg', 'High angle view of people at beach'], ['https://img.b2bpic.net/premium-photo/scenic-view-sea-against-sky_1612899-212.jpg', 'Scenic view of sea against sky']],
+  "meno_harbour": [['https://img.b2bpic.net/premium-photo/gili-trawangan-indonesia-july-4-2017-coast-gili-trawangan-beautiful-view-blue-ocean-sky-background_158538-26129.jpg', 'GILI TRAWANGAN INDONESIA JULY 4 2017 Coast of Gili TRAWANGAN Beautiful view on b'], ['https://img.b2bpic.net/premium-photo/sailboats-moored-beach-against-sky_1624183-143.jpg', 'Sailboats moored on beach against sky']],
+  "meno_north": [['https://img.b2bpic.net/free-photo/gili-trawangan-indonesia-july-4-2017-coast-gili-trawangan-beautiful-view-blue-ocean-sky-background_158538-26131.jpg', 'GILI TRAWANGAN INDONESIA JULY 4 2017 Coast of Gili TRAWANGAN Beautiful view on b'], ['https://img.b2bpic.net/premium-photo/scenic-view-sea-against-sky_1612899-212.jpg', 'Scenic view of sea against sky']],
+  "meno_lake": [['https://img.b2bpic.net/premium-photo/high-angle-view-construction-small-hut-sitting-beach_35364-1926.jpg', 'High angle view of construction of a small hut sitting on beach'], ['https://img.b2bpic.net/premium-photo/water-small-hut-constructions-blue-azure-turquoise-lagoon-with-corals-sampoerna_35364-6462.jpg', 'Over water small hut under constructions blue azure turquoise lagoon with corals']],
+  "meno_west": [['https://img.b2bpic.net/premium-photo/collection-rocks-beach-island-gili-trawangan-lombok-indonesia_26365-7889.jpg', 'A collection of rocks on a beach on the island of gili trawangan lombok indonesi'], ['https://img.b2bpic.net/premium-photo/collection-rocks-beach-island-gili-trawangan-lombok-indonesia_26365-7883.jpg', 'A collection of rocks on a beach on the island of gili trawangan lombok indonesi']],
+  "meno_south": [['https://img.b2bpic.net/premium-photo/summer-fever-dream-sun-beams_1035835-770.jpg', 'summer fever dream sun beams'], ['https://img.b2bpic.net/premium-photo/scenic-view-sea-against-sky_1612899-212.jpg', 'Scenic view of sea against sky']],
+  "air_harbour": [['https://img.b2bpic.net/premium-photo/sailboats-moored-beach-against-sky_1624183-143.jpg', 'Sailboats moored on beach against sky'], ['https://img.b2bpic.net/premium-photo/scenic-view-sea-against-sky_146508-12161.jpg', 'Scenic view of sea against sky']],
+  "air_east": [['https://img.b2bpic.net/premium-photo/spectacular-sunset-gili-air-island-with-colorful-sky-boat-sea-bali-indonesia_759575-4808.jpg', 'Spectacular sunset at Gili Air island with colorful sky and boat in the sea, Bal'], ['https://img.b2bpic.net/premium-photo/spectacular-sunset-gili-air-island-with-colorful-sky-boat-sea-bali-indonesia_759575-4809.jpg', 'Spectacular sunset at Gili Air island with colorful sky and boat in the sea, Bal']],
+  "air_north": [['https://img.b2bpic.net/premium-photo/scenic-view-sea-against-sky_1612899-212.jpg', 'Scenic view of sea against sky'], ['https://img.b2bpic.net/premium-photo/idyllic-kalanggaman-island-near-leyte-philippines_1598714-1066.jpg', 'The idyllic kalanggaman island near leyte in the philippines']],
+  "air_west": [['https://img.b2bpic.net/premium-photo/scenic-view-sea-against-sky-sunset_1635905-16.jpg', 'Scenic view of sea against sky during sunset'], ['https://img.b2bpic.net/premium-photo/serene-tropical-setting-sunset-sunrise_1197524-4215.jpg', 'A serene tropical setting during sunset or sunrise']],
+  "air_village": [['https://img.b2bpic.net/premium-photo/beautiful-bay-with-coconut-palm-trees-wooden-bungalows-which-is-reflected-seawater-tropical-sand-beach-green-palm-leaf-sea-water-island-koh-phangan-thailand_185094-6734.jpg', 'Beautiful bay with coconut palm trees and wooden bungalows which is reflected in'], ['https://img.b2bpic.net/premium-photo/scenic-view-sea-against-sky_1647632-474.jpg', 'Scenic view of sea against sky']],
+};
+const AREA_PHOTO_BANK = {
+  surf: [
+    ['https://img.b2bpic.net/free-photo/surfer-blue-wave_72229-1300.jpg', 'Surfer on a blue wave. '],
+    ['https://img.b2bpic.net/free-photo/surfer-blue-wave_72229-1301.jpg', 'Surfer on a blue wave. '],
+    ['https://img.b2bpic.net/free-photo/surfer-blue-wave_72229-1299.jpg', 'Surfer on a blue wave. '],
+    ['https://img.b2bpic.net/free-photo/surfer-blue-wave_72229-1302.jpg', 'Surfer on a blue wave. '],
+  ],
+  rice: [
+    ['https://img.b2bpic.net/premium-photo/tegalalang-rice-terrace-ubud-bali_130291-1720.jpg', 'Tegalalang rice terrace in the Ubud, Bali.'],
+    ['https://img.b2bpic.net/premium-photo/mom-son-travelers-beautiful-jatiluwih-rice-terraces-against-background-famous-volcanoes-bali-indonesia-traveling-with-children-concept_247622-14274.jpg', 'Mom and son travelers on Beautiful Jatiluwih Rice Terraces against the backgroun'],
+    ['https://img.b2bpic.net/premium-photo/terrace-rice-fields-ubud-bali-indonesia_314485-393.jpg', 'Terrace rice fields in Ubud on Bali, Indonesia'],
+    ['https://img.b2bpic.net/premium-photo/scenic-view-rice-field_1607354-283.jpg', 'Scenic view of rice field'],
+  ],
+  cliff: [
+    ['https://img.b2bpic.net/premium-photo/scenic-view-sea-against-sky_1639375-574.jpg', 'Scenic view of sea against sky'],
+    ['https://img.b2bpic.net/premium-photo/high-angle-view-rocks-beach_1635676-134.jpg', 'High angle view of rocks on beach'],
+    ['https://img.b2bpic.net/premium-photo/temple-edge-cliff-pura-luhur-uluwatu-bali-indonesia_1599683-267.jpg', 'The temple at the edge of the cliff pura luhur uluwatu bali indonesia'],
+    ['https://img.b2bpic.net/premium-photo/scenic-view-sea-against-sky_1598568-397.jpg', 'Scenic view of sea against sky'],
+  ],
+  beach: [
+    ['https://img.b2bpic.net/premium-photo/golden-sunrise-tropical-bali-beach-with-palm-trees-surfer_646421-4563.jpg', 'Golden sunrise at a tropical Bali beach with palm trees and a surfer'],
+    ['https://img.b2bpic.net/premium-photo/landscape-wide-angle-view-coconut-palm-trees-sunset-sunrise-sky-seabeautiful-light-nature-seascape-nature-background_34362-4607.jpg', 'Landscape wide angle view coconut palm trees in sunset or sunrise sky over seaBe'],
+    ['https://img.b2bpic.net/premium-photo/tropical-beach-with-white-sand-palm-trees-beach-holiday-destination_236845-5677.jpg', 'Tropical beach with white sand and palm trees beach holiday destination'],
+    ['https://img.b2bpic.net/premium-photo/tropical-beach-with-white-sand-palm-trees-beach-holiday-destination_236845-5963.jpg', 'Tropical beach with white sand and palm trees beach holiday destination'],
+  ],
+  town: [
+    ['https://img.b2bpic.net/premium-photo/bali-penjor-bamboo-pole-decoration-hindu-holidays-indonesian-art_875825-186399.jpg', 'Bali Penjor Bamboo pole decoration for Hindu holidays Indonesian art'],
+    ['https://img.b2bpic.net/premium-photo/bali-penjor-bamboo-pole-decoration-hindu-holidays-indonesian-art_875825-186459.jpg', 'Bali Penjor Bamboo pole decoration for Hindu holidays Indonesian art'],
+    ['https://img.b2bpic.net/premium-photo/bali-penjor-bamboo-pole-decoration-hindu-holidays-indonesian-art_875825-186372.jpg', 'Bali Penjor Bamboo pole decoration for Hindu holidays Indonesian art'],
+    ['https://img.b2bpic.net/premium-photo/bali-penjor-traditional-bamboo-pole-decoration-hindu-holiday_875825-186448.jpg', 'Bali Penjor Traditional bamboo pole decoration for Hindu holiday'],
+  ],
+  resort: [
+    ['https://img.b2bpic.net/premium-photo/view-swimming-pool-water-sunbeds-tropical-jungle-morning-near-ubud-bali-indonesia-top-view_185094-3744.jpg', 'View of the swimming pool water and sunbeds in the tropical jungle in the mornin'],
+    ['https://img.b2bpic.net/premium-photo/view-tropical-garden-swimming-pool-ubud-bali-indonesia-close-up_185094-6512.jpg', 'View of a tropical garden and swimming pool in Ubud Bali Indonesia close up'],
+    ['https://img.b2bpic.net/premium-photo/pool-bali-resort_416553-79.jpg', 'The pool at the bali resort'],
+    ['https://img.b2bpic.net/premium-photo/pool-villa-ubud_416553-93.jpg', 'The pool at the villa ubud'],
+  ],
+  highland: [
+    ['https://img.b2bpic.net/premium-photo/beautiful-foggy-morning-view-tangkuban-perahu-mountain-lembang-bandung-west-java-indonesia_979520-7429.jpg', 'beautiful foggy morning view of Tangkuban Perahu mountain in Lembang Bandung Wes'],
+    ['https://img.b2bpic.net/premium-photo/camping-site-crater-rim-mount-rinjani-sunset_37885-87.jpg', 'Camping site on crater rim of Mount Rinjani at sunset.'],
+    ['https://img.b2bpic.net/premium-photo/camping-site-crater-rim-mount-rinjani-sunset-lombok-island-indonesia_37885-61.jpg', 'Camping site on crater rim of Mount Rinjani at sunset. Lombok Island, Indonesia.'],
+    ['https://img.b2bpic.net/premium-photo/active-volcano-baru-jari_37885-97.jpg', 'Active volcano Baru Jari'],
+  ],
+  island: [
+    ['https://img.b2bpic.net/premium-photo/beach-front-mountains_851298-175.jpg', 'The beach in front of the mountains'],
+    ['https://img.b2bpic.net/premium-photo/beautiful-tropical-ocean-view-gili-island-seascape-lombok-bali-indonesia_1121685-763.jpg', 'Beautiful tropical ocean view of gili island seascape in lombok bali indonesia'],
+    ['https://img.b2bpic.net/premium-photo/aerial-view-pristine-sandbar-surrounded-by-clear-turquoise-water-gili-islands-lombok-with_130291-7268.jpg', 'Aerial view pristine sandbar surrounded by clear turquoise water in gili islands'],
+    ['https://img.b2bpic.net/premium-photo/beach-with-boat-distance_851298-7.jpg', 'A beach with a boat in the distance'],
+  ],
+};
+const AREA_MOOD_LABELS = {
+  surf: ['Surf', 'Break', 'Sand', 'Tide'],
+  rice: ['Paddy', 'Canopy', 'Village', 'Green'],
+  cliff: ['Cliff', 'View', 'Drop', 'Wind'],
+  beach: ['Beach', 'Palm', 'Shore', 'Blue'],
+  town: ['Street', 'Hub', 'Market', 'Grid'],
+  resort: ['Resort', 'Pool', 'Villa', 'Calm'],
+  highland: ['Ridge', 'Cool', 'Forest', 'Mist'],
+  island: ['Islet', 'Reef', 'Boat', 'Clear'],
+};
+function hashSeed(str) {
+  let h = 2166136261;
+  const s = String(str || '');
+  for (let i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619); }
+  return h >>> 0;
+}
+function areaMoodKey(key, d) {
+  const blob = ((d && (d.eyebrow + ' ' + d.name + ' ' + (d.tags || []).join(' ') + ' ' + (d.vibe || ''))) + ' ' + key).toLowerCase();
+  if (/gili|islet|reef|snorkel|harbour|harbor/.test(blob)) return 'island';
+  if (/surf|break|echo|uluwatu|medewi|lakey|gerupuk|mandalika|cemagi|seseh/.test(blob)) return 'surf';
+  if (/cliff|uluw|pecatu|bingin|padang|sulub|bukit|ungasan|nihi|headland/.test(blob)) return 'cliff';
+  if (/ubud|paddy|rice|tegallalang|sayan|payangan|sidemen/.test(blob)) return 'rice';
+  if (/resort|nusa dua|jimbaran|seminyak|sanur|pool|villa strip/.test(blob)) return 'resort';
+  if (/highland|rinjani|batur|kintamani|senaru|sembalun|munduk|mountain/.test(blob)) return 'highland';
+  if (/town|city|mataram|denpasar|renon|ampena|waingapu|bima|urban|street/.test(blob)) return 'town';
+  if (/beach|coast|sand|bay|shore|lovina|amed|sanur/.test(blob)) return 'beach';
+  return 'beach';
+}
+function areaPhotos(key, d) {
+  const mood = areaMoodKey(key, d);
+  const placeList = (typeof AREA_PLACE_PHOTOS !== 'undefined' && AREA_PLACE_PHOTOS[key]) || [];
+  const bank = AREA_PHOTO_BANK[mood] || AREA_PHOTO_BANK.beach;
+  const labels = AREA_MOOD_LABELS[mood] || AREA_MOOD_LABELS.beach;
+  const seed = hashSeed((typeof ISLAND_SHEET !== 'undefined' ? ISLAND_SHEET : '') + ':' + key);
+  const out = [];
+  const used = new Set();
+  for (let i = 0; i < placeList.length && out.length < 4; i++) {
+    const pair = placeList[i];
+    if (!pair || !pair[0]) continue;
+    const url = pair[0];
+    if (used.has(url)) continue;
+    used.add(url);
+    out.push({
+      url: url,
+      cap: (d && d.name ? d.name : key) + ' · ' + (pair[1] || 'Magnific stock'),
+      mood: 'place',
+    });
+  }
+  for (let i = 0; out.length < 4 && i < 12; i++) {
+    const idx = (seed + i * 7) % bank.length;
+    const [url, cap] = bank[idx];
+    if (used.has(url)) continue;
+    used.add(url);
+    out.push({
+      url: url,
+      cap: (d && d.name ? d.name : key) + ' · ' + (labels[out.length] || cap),
+      mood,
+    });
+  }
+  return out;
+}
+function escRich(s) {
+  return String(s == null ? '' : s)
+    .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+}
+const ISLAND_SHEET = 'gili';
+function renderAreaGallery(key, d) {
+  const photos = areaPhotos(key, d);
+  if (!photos.length) return '';
+  const hero = photos[0];
+  const side = photos.slice(1, 4);
+  return (
+    '<div class="takeover__gallery" aria-label="Place photography">' +
+      '<div class="takeover__gallery-hero">' +
+        '<span class="takeover__gallery-badge">Magnific stock</span>' +
+        '<img src="' + escRich(hero.url) + '" alt="' + escRich(hero.cap) + '" loading="eager" decoding="async" />' +
+        '<div class="takeover__gallery-cap">' + escRich(hero.cap) + '</div>' +
+      '</div>' +
+      side.map(function (ph) {
+        return '<div class="takeover__gallery-side">' +
+          '<img src="' + escRich(ph.url) + '" alt="' + escRich(ph.cap) + '" loading="lazy" decoding="async" />' +
+          '<div class="takeover__gallery-cap">' + escRich(ph.cap) + '</div>' +
+        '</div>';
+      }).join('') +
+    '</div>'
+  );
+}
+function renderAreaDossier(key, d) {
+  const p = (typeof PRICING !== 'undefined' && PRICING.areas && PRICING.areas[key]) || null;
+  const l = (p && p.land) || {};
+  const inv = (p && p.invest) || {};
+  const snap = (p && p.snapshot) || l || {};
+  const r = (p && p.rental) || {};
+  const tier = p && PRICING.tiers && PRICING.tiers[p.tier];
+  const facts = [];
+  const push = (k, v) => { if (v != null && String(v).trim() && String(v) !== '—') facts.push([k, String(v)]); };
+  if (p) push('Tier', (tier && tier.label ? tier.label + ' · ' : '') + (p.tier || ''));
+  if (p && p.verified) push('Verified', typeof p.verified === 'string' ? p.verified : 'Yes');
+  push('Best for', snap.best_for || inv.driver || '');
+  push('Water', l.water_type || snap.beach || '');
+  if (snap.airport_min != null || l.access) {
+    const code = snap.airport ? (' ' + snap.airport) : '';
+    push('Airport', snap.airport_min != null ? ('~' + snap.airport_min + ' min' + code) : l.access);
+  } else if (l.access) push('Access', l.access);
+  push('Tenure', l.tenure || '');
+  push('Zoning', l.zoning_note || '');
+  if (r.occupancy_pct != null) push('Occupancy', r.occupancy_pct + '% typ.');
+  else if (tier && tier.occupancy != null) push('Occupancy', tier.occupancy + '% tier');
+  if (inv.land_appr_pct != null) push('Land appr.', '≈' + inv.land_appr_pct + '% / yr');
+  if (inv.years_to_2x != null) push('Years to 2×', String(inv.years_to_2x));
+  push('Driver', inv.driver || '');
+  // live mids
+  try {
+    if (typeof nightlyOf !== 'function' && p) {
+      const n2 = (r.nightly_usd_by_br && r.nightly_usd_by_br['2br']);
+      const v2 = (p.buying && p.buying.villa_usd_by_br && p.buying.villa_usd_by_br['2br']);
+      if (n2 && typeof rangeAvg === 'function') push('Nightly mid', fmtUsd(rangeAvg(n2)) + '/n · 2BR');
+      if (v2 && typeof rangeAvg === 'function') push('Villa mid', fmtUsd(rangeAvg(v2)) + ' · 2BR');
+      const lb = typeof pickLandBandUsd === 'function' ? pickLandBandUsd(p) : null;
+      if (lb && typeof rangeAvg === 'function') push('Land mid', '$' + rangeAvg(lb.range).toLocaleString() + '/are');
+    }
+  } catch (e) {}
+  if (p) {
+    const n2 = (r.nightly_usd_by_br && r.nightly_usd_by_br['2br']) || (tier && tier.rental_nightly && tier.rental_nightly['2br']);
+    const v2 = (p.buying && p.buying.villa_usd_by_br && p.buying.villa_usd_by_br['2br']) || (tier && tier.villa && tier.villa['2br']);
+    if (n2 && typeof rangeAvg === 'function' && typeof fmtUsd === 'function') push('Nightly mid', fmtUsd(rangeAvg(n2)) + '/n · 2BR');
+    if (v2 && typeof rangeAvg === 'function' && typeof fmtUsd === 'function') push('Villa mid', fmtUsd(rangeAvg(v2)) + ' · 2BR');
+    const lb = typeof pickLandBandUsd === 'function' ? pickLandBandUsd(p) : null;
+    if (lb && typeof rangeAvg === 'function') push('Land mid', '$' + rangeAvg(lb.range).toLocaleString() + '/are · ' + (lb.label || 'band'));
+  }
+
+  const mood = areaMoodKey(key, d || {});
+  const moods = (AREA_MOOD_LABELS[mood] || []).map(function (m) {
+    return '<span class="takeover__mood">' + escRich(m) + '</span>';
+  }).join('');
+
+  const marketFacts = facts.slice(0, 8).map(function (pair) {
+    return '<div class="takeover__dossier-fact"><div class="takeover__dossier-fk">' + escRich(pair[0]) + '</div><div class="takeover__dossier-fv">' + escRich(pair[1]) + '</div></div>';
+  }).join('');
+
+  const accessFacts = [
+    ['Access', l.access || (snap.airport_min != null ? ('~' + snap.airport_min + ' min' + (snap.airport ? ' ' + snap.airport : '')) : '—')],
+    ['Water', l.water_type || snap.beach || '—'],
+    ['Tenure', l.tenure || '—'],
+    ['Zoning', l.zoning_note || '—'],
+  ].map(function (pair) {
+    return '<div class="takeover__dossier-fact"><div class="takeover__dossier-fk">' + escRich(pair[0]) + '</div><div class="takeover__dossier-fv">' + escRich(pair[1]) + '</div></div>';
+  }).join('');
+
+  const note = (l.notes || '').trim();
+  const noteHtml = note
+    ? ('<div class="takeover__dossier-card wide"><div class="takeover__dossier-k">Field notes · land</div><div class="takeover__dossier-note">' + escRich(note) + '</div></div>')
+    : '';
+
+  // Extra stats from AREAS when thin
+  let areaStats = '';
+  if (d && Array.isArray(d.stats) && d.stats.length) {
+    areaStats = d.stats.map(function (pair) {
+      return '<div class="takeover__dossier-fact"><div class="takeover__dossier-fk">' + escRich(pair[0]) + '</div><div class="takeover__dossier-fv">' + escRich(pair[1]) + '</div></div>';
+    }).join('');
+  }
+
+  return (
+    '<div class="takeover__mood-strip" aria-label="Place mood">' + moods + '</div>' +
+    '<div class="takeover__dossier">' +
+      '<div class="takeover__dossier-card"><div class="takeover__dossier-k">Market snapshot</div>' + (marketFacts || areaStats || '<div class="takeover__dossier-note">Open rental / buying / land for full bands.</div>') + '</div>' +
+      '<div class="takeover__dossier-card"><div class="takeover__dossier-k">Access · tenure · water</div>' + accessFacts + '</div>' +
+      (areaStats && marketFacts ? ('<div class="takeover__dossier-card wide"><div class="takeover__dossier-k">Place card stats</div>' + areaStats + '</div>') : '') +
+      noteHtml +
+    '</div>'
+  );
+}
+function renderAreaRichHeader(key, d) {
+  return renderAreaGallery(key, d) + renderAreaDossier(key, d);
+}
+
+function renderDiscoverPanel(d, idx) {
+  const key = (typeof idx === 'string' && PRICING && PRICING.areas && PRICING.areas[idx])
+    ? idx
+    : (typeof window !== 'undefined' && window.__openAreaKey) || (typeof _openAreaKey !== 'undefined' ? _openAreaKey : null) || (d && d._key) || null;
+  // Prefer AREA_ORDER index map when idx is number
+  let areaKey = key;
+  if (!areaKey && typeof idx === 'number' && typeof AREA_ORDER !== 'undefined') {
+    areaKey = AREA_ORDER[idx - 1] || AREA_ORDER[idx] || null;
+  }
+  if (!areaKey && d && d.name && typeof AREAS !== 'undefined') {
+    areaKey = Object.keys(AREAS).find(function (k) { return AREAS[k] && AREAS[k].name === d.name; }) || null;
+  }
+  const statsHtml = (d.stats || []).map(function (pair) {
+    return '<div><div class="takeover__stat-label">' + pair[0] + '</div>' +
+      '<div class="takeover__stat-value">' + pair[1] + '</div></div>';
+  }).join('');
+  const tagsHtml = (d.tags || []).map(function (t) { return '<span>' + t + '</span>'; }).join('');
+  let quote = (d.vibe || '').trim();
+  const stripped = quote.replace(/^[\u201C\u201D"']+|[\u201C\u201D"']+$/g, '');
+  const gallery = areaKey ? renderAreaGallery(areaKey, d) : '';
+  const dossier = areaKey ? renderAreaDossier(areaKey, d) : '';
+  const snap = (areaKey && typeof renderPriceSnapshot === 'function' && PRICING && PRICING.areas && PRICING.areas[areaKey])
+    ? renderPriceSnapshot(areaKey)
+    : '';
+  return `
+    <div class="takeover__eyebrow">${d.eyebrow || ''}</div>
+    <h1 class="takeover__name">${d.name || ''}</h1>
+    <blockquote class="takeover__pullquote">${stripped}</blockquote>
+    ${gallery}
+    <div class="takeover__rule"></div>
+    <div class="takeover__prose">
+      <p>${d.story || ''}</p>
+    </div>
+    ${dossier}
+    ${snap}
+    ${statsHtml ? '<div class="takeover__stats">' + statsHtml + '</div>' : ''}
+    ${tagsHtml ? '<div class="takeover__tags">' + tagsHtml + '</div>' : ''}
+    <div class="takeover__end">· · ·</div>
+  `;
+}
 
 function renderRentalPanel(d, key) {
   const p = PRICING.areas[key];
   if (!p) return renderDiscoverPanel(d, AREA_ORDER.indexOf(key) + 1);
   const t = PRICING.tiers[p.tier];
-  const rows = BR_ORDER.map(br => `
+  const rows = BR_ORDER.map(br => {
+    const nightly = (p.rental && p.rental.nightly_usd_by_br && p.rental.nightly_usd_by_br[br]) || t.rental_nightly[br];
+    const monthly = (p.rental && p.rental.monthly_usd_by_br && p.rental.monthly_usd_by_br[br]) || t.rental_monthly[br];
+    const nMid = midpoint(nightly);
+    return `
     <div class="takeover__br-row">
       <div class="takeover__br-label">${BR_LABEL[br]}</div>
-      <div class="takeover__br-primary">${fmtRange(t.rental_nightly[br])}<span>/ night</span></div>
-      <div class="takeover__br-secondary">${fmtRange(t.rental_monthly[br])} / month</div>
-    </div>`).join('');
-  const mid2 = midpoint(t.rental_nightly['2br']);
-  const gross = Math.round(mid2 * 365 * (t.occupancy / 100));
+      <div class="takeover__br-primary">${fmtRange(nightly)}<span>/ night</span></div>
+      <div class="takeover__br-secondary">mid ${fmtUsd(nMid)}/n · mid ${fmtUsd(midpoint(monthly))}/mo · ${fmtRange(monthly)}/mo</div>
+    </div>`;
+  }).join('');
+  const mid2 = midpoint((p.rental && p.rental.nightly_usd_by_br && p.rental.nightly_usd_by_br['2br']) || t.rental_nightly['2br']);
+  const occ = (p.rental && p.rental.occupancy_pct != null) ? p.rental.occupancy_pct : t.occupancy;
+  const gross = Math.round(mid2 * 365 * (occ / 100));
   return `
     <div class="takeover__eyebrow">${d.eyebrow} · RENTAL</div>
     <h1 class="takeover__name">${d.name}</h1>
+    ${renderAreaGallery(key, d)}${renderPriceSnapshot(key)}
     <div class="takeover__price-label">Nightly rate, by villa size</div>
     <div class="takeover__br-grid">${rows}</div>
     <div class="takeover__stats">
-      <div><div class="takeover__stat-label">Occupancy, typical</div><div class="takeover__stat-value">≈${t.occupancy}% year-round</div></div>
+      <div><div class="takeover__stat-label">Occupancy, typical</div><div class="takeover__stat-value">≈${occ}% year-round</div></div>
       <div><div class="takeover__stat-label">Gross yield sketch · 2BR</div><div class="takeover__stat-value">≈ ${fmtUsd(gross)} / yr</div></div>
     </div>
     <span class="takeover__tier-badge">Tier ${p.tier} · ${t.label}</span>
@@ -2484,15 +3214,20 @@ function renderBuyingPanel(d, key) {
   const p = PRICING.areas[key];
   if (!p) return renderDiscoverPanel(d, AREA_ORDER.indexOf(key) + 1);
   const t = PRICING.tiers[p.tier];
-  const rows = BR_ORDER.map(br => `
+  const rows = BR_ORDER.map(br => {
+    const villa = (p.buying && p.buying.villa_usd_by_br && p.buying.villa_usd_by_br[br]) || t.villa[br];
+    const vMid = midpoint(villa);
+    return `
     <div class="takeover__br-row">
       <div class="takeover__br-label">${BR_LABEL[br]}</div>
-      <div class="takeover__br-primary">${fmtRange(t.villa[br])}</div>
-      <div class="takeover__br-secondary">turnkey asks · lease &amp; freehold mixed</div>
-    </div>`).join('');
+      <div class="takeover__br-primary">${fmtRange(villa)}</div>
+      <div class="takeover__br-secondary">avg ${fmtUsd(vMid)} · turnkey asks · lease &amp; freehold mixed</div>
+    </div>`;
+  }).join('');
   return `
     <div class="takeover__eyebrow">${d.eyebrow} · BUYING</div>
     <h1 class="takeover__name">${d.name}</h1>
+    ${renderAreaGallery(key, d)}${renderPriceSnapshot(key)}
     <div class="takeover__price-label">Villa price, by size</div>
     <div class="takeover__br-grid">${rows}</div>
     <span class="takeover__tier-badge">Tier ${p.tier} · ${t.label}</span>
@@ -2503,7 +3238,7 @@ function renderBuyingPanel(d, key) {
 
 function renderLandPanel(d, key) {
   const p = PRICING.areas[key];
-  if (!p) return renderDiscoverPanel(d);
+  if (!p) return renderDiscoverPanel(d) + (PRICING.areas && PRICING.areas[key] ? renderPriceSnapshot(key) : '');
   const l = p.land || {};
   const t = PRICING.tiers[p.tier] || {};
   const tierLabel = t.label || p.tier;
@@ -2603,7 +3338,11 @@ function renderLandPanel(d, key) {
     const s = segs[seg];
     if (!s) return '';
     const usd = s.usd_per_are || [0, 0];
-    const idr = s.idr_per_are || [usd[0] * 16000, usd[1] * 16000];
+    const FX = (typeof PRICING !== 'undefined' && PRICING.meta && PRICING.meta.idr_per_usd) || 16000;
+    let idr = s.idr_per_are;
+    if (!Array.isArray(idr) || idr.length < 2 || ((Number(idr[0]) === 0 && usd[0] > 0) || (Number(idr[1]) === 0 && usd[1] > 0))) {
+      idr = [Math.round(usd[0] * FX), Math.round(usd[1] * FX)];
+    }
     let isPremium = false;
     if (segCount >= 2) {
       // Village / hill / sentral: “near_coast” is the product (path/ridge), not absolute beach.
@@ -2612,7 +3351,17 @@ function renderLandPanel(d, key) {
       if (!premiumIsNear && !segs.beachfront && seg === 'near_coast') isPremium = true;
       if (premiumIsNear && !segs.near_coast && seg === 'inland') isPremium = true;
     }
-    const idrStr = (idr[0] / 1e6).toFixed(0) + 'M – ' + (idr[1] / 1e6).toFixed(0) + 'M';
+    const fmtIdr = (n) => {
+      n = Math.max(0, Number(n) || 0);
+      if (n >= 1e9) return (n / 1e9).toFixed(n >= 1e10 ? 0 : 1).replace(/\.0$/, '') + 'B';
+      if (n >= 1e6) {
+        const m = n / 1e6;
+        return (m >= 10 ? m.toFixed(0) : m.toFixed(1).replace(/\.0$/, '')) + 'M';
+      }
+      if (n >= 1e3) return Math.round(n / 1e3) + 'k';
+      return String(Math.round(n));
+    };
+    const idrStr = fmtIdr(idr[0]) + ' – ' + fmtIdr(idr[1]);
     const usdStr = '$' + Number(usd[0]).toLocaleString() + ' – $' + Number(usd[1]).toLocaleString();
     const midUsd = Math.round((usd[0] + usd[1]) / 2);
     return `
@@ -2623,7 +3372,7 @@ function renderLandPanel(d, key) {
         </div>
         <div class="takeover__seg-primary">
           <div class="takeover__seg-idr">${idrStr} <span>IDR/are</span></div>
-          <div class="takeover__seg-usd">${usdStr} USD/are · mid $${midUsd.toLocaleString()}</div>
+          <div class="takeover__seg-usd">${usdStr} USD/are · <span class="takeover__seg-mid">MID ${midUsd.toLocaleString()}</span></div>
         </div>
       </div>`;
   }).join('');
@@ -2632,7 +3381,7 @@ function renderLandPanel(d, key) {
   const perAre = l.per_are_usd || t.land_per_are || [0, 0];
   const singleBlock = segRows ? '' : `
     <div class="takeover__price">${fmtRange(perAre)}</div>
-    <div class="takeover__price-range">per are (100 m²) · screening band</div>`;
+    <div class="takeover__price-range">per are (100 m²) · avg ${fmtUsd(rangeAvg(perAre) || midpoint(perAre))} · screening band</div>`;
 
   const appr = inv.land_appr_pct || 6;
   const y2x = inv.years_to_2x || (appr > 0 ? +(72 / appr).toFixed(1) : '—');
@@ -2643,10 +3392,13 @@ function renderLandPanel(d, key) {
   const zoning = l.zoning_note || 'Confirm zoning / tourism zone before acquisition';
   const access = l.access || (snap.airport_min != null ? snap.airport_min + ' min to airport' : '—');
   const water = l.water_type || snap.beach || '—';
-  const best = snap.best_for || '—';
+  const bestRaw = snap.best_for || '';
+  const bestGeneric = /^(Coastal land|Land banking|Day-trip only|—)?$/i.test(bestRaw.trim());
+  const best = (!bestGeneric && bestRaw) ? bestRaw : (inv.driver || bestRaw || '—');
 
+  const verifiedWhen = (typeof p.verified === 'string' && p.verified) ? p.verified : '2026';
   const verifiedBadge = p.verified
-    ? '<div class="takeover__verified">✓ Verified · research-backed screening · 2026</div>'
+    ? '<div class="takeover__verified">✓ Verified · research-backed screening · ' + verifiedWhen + '</div>'
     : '<div class="takeover__unverified">◆ Screening band · verify on the ground</div>';
 
   const notesBlock = l.notes ? '<div class="takeover__notes">' + l.notes + '</div>' : '';
@@ -2679,6 +3431,8 @@ function renderLandPanel(d, key) {
     <div class="takeover__tier-badge">${tierLabel} · Tier ${p.tier}</div>
     <p class="takeover__land-lede">${best !== '—' ? best + ' · ' : ''}${water !== '—' ? water + ' · ' : ''}${access}</p>
 
+    ${renderAreaGallery(key, d)}${renderAreaDossier(key, d)}${renderPriceSnapshot(key)}
+
     <div class="takeover__rule" style="margin-top:18px"></div>
     <div class="takeover__price-label">${headerLabel}</div>
     <div class="takeover__seg-grid">${segRows}</div>
@@ -2703,7 +3457,7 @@ function renderLandPanel(d, key) {
       <div class="takeover__land-card">
         <div class="takeover__land-card-k">Access</div>
         <div class="takeover__land-card-v">${access}</div>
-        <div class="takeover__land-card-s">Water: ${water}</div>
+        <div class="takeover__land-card-s">${snap.airport_min != null ? '~' + snap.airport_min + ' min' + (snap.airport ? ' ' + snap.airport : ' airport') + ' · ' : ''}Water: ${water}</div>
       </div>
     </div>
 
@@ -2919,7 +3673,7 @@ function openArea(key) {
   if (mode === 'rental')      article.innerHTML = renderRentalPanel(d, key);
   else if (mode === 'buying') article.innerHTML = renderBuyingPanel(d, key);
   else if (mode === 'land')   article.innerHTML = renderLandPanel(d, key);
-  else                        article.innerHTML = renderDiscoverPanel(d, idx);
+  else                        article.innerHTML = renderDiscoverPanel(d, key);
   document.getElementById('takeover').classList.add('open');
   document.getElementById('takeover').setAttribute('aria-hidden', 'false');
   document.body.classList.add('takeover-open');
@@ -3436,6 +4190,8 @@ document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeArea(
   const NET_FACTOR = 0.55;
   const PICK_COLORS = ['#b8612e', '#2a5d4e', '#5d92b1'];
 
+  const IDR_PER_USD = (typeof PRICING !== 'undefined' && PRICING.meta && PRICING.meta.idr_per_usd) || 16000;
+  const IDR_NOTE = 'Screening bands, not appraisals · IDR ' + Number(IDR_PER_USD).toLocaleString('en-US') + ' / USD · Refreshed 2026-08';
   const COLS = [
     { id:'pick',   label:'◇',              always:true, nosort:true },
     { id:'name',   label:'Place',          always:true },
@@ -3462,7 +4218,7 @@ document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeArea(
   const VIEWS = {
     overview: { cols:['pick','name','sec','tier','night','month','villa','land','occ','beach','air','best'],
                 sort:{ col:'land', dir:-1 }, chart:false,
-                note:'Screening bands, not appraisals · IDR 16,000 / USD · Refreshed 2026-07' },
+                note: IDR_NOTE },
     villa:    { cols:['pick','name','sec','tier','villa','night','occ','roi','opt','vappr','payback'],
                 sort:{ col:'roi', dir:-1 }, chart:true,
                 note:'Yield & ROI are screening estimates — net of ~45% running costs · Not investment advice' },
@@ -3530,7 +4286,7 @@ document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeArea(
       key, name: a.name || key,
       regionKey: regionOf[key],
       region: (typeof REGIONS === 'object' && REGIONS[regionOf[key]]) ? REGIONS[regionOf[key]].name : '—',
-      tier: p.tier, verified: !!p.verified,
+      tier: p.tier, verified: p.verified || false,
       nightly, monthly, villa, roi, occ, optBr,
       land: (p.land && p.land.per_are_usd) || t.land_per_are,
       ...((() => { const sg = pickSeg(p, t); return { seg: sg.range, segKey: sg.key, segmid: mid(sg.range) }; })()),
@@ -3539,7 +4295,7 @@ document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeArea(
       lappr, vappr: clampN(Math.round(lappr * 0.6), 2, 12),
       x2: lappr > 0 ? +(72 / lappr).toFixed(1) : 99,
       driver: inv.driver || '—',
-      beach: snap.beach || '—', air: snap.airport_min || 0, best: snap.best_for || '',
+      beach: (p.land && p.land.water_type) || snap.beach || '—', air: snap.airport_min || 0, airport: snap.airport || '', best: snap.best_for || '',
       tags: (a.tags || []).join(' ').toLowerCase(),
     };
   });
@@ -3657,7 +4413,7 @@ document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeArea(
     switch (id) {
       case 'pick': { const on = state.picks.includes(r.key);
         return `<td class="c-pick"><button class="pickbtn ${on ? 'on' : ''}" data-pick="${r.key}" title="Pick to compare (up to 3)">${on ? '◆' : '◇'}</button></td>`; }
-      case 'name':  return `<td class="c-name">${esc(r.name)}${r.verified ? '<span class="v" title="Research-verified">✓</span>' : ''}</td>`;
+      case 'name':  return `<td class="c-name">${esc(r.name)}${r.verified ? '<span class="v" title="Verified · ' + (typeof r.verified === 'string' ? r.verified : 'screening') + '">✓</span>' : ''}</td>`;
       case 'sec':   return `<td class="c-sec">${esc(r.region)}</td>`;
       case 'tier':  return `<td class="c-tier"><span class="sw" style="background:${TIER_COLORS[r.tier]}"></span>${r.tier}</td>`;
       case 'night': return `<td class="num">${rng(r.nightly[state.br], n => '$' + Math.round(n))}${rangeBar(r.nightly[state.br], EXT.night)}</td>`;
@@ -3668,7 +4424,7 @@ document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeArea(
       case 'tenure': { const tc = r.tenureChip || tenureChip(r.tenure); return `<td class="c-tenure" title="${esc(tc.full || r.tenure || '')}"><span class="tn ${tc.cls}">${esc(tc.label)}</span></td>`; }
       case 'occ':   return `<td class="num c-occ">${r.occ}%<span class="bar"><i style="width:${r.occ}%"></i></span></td>`;
       case 'beach': return `<td class="c-beach">${esc(r.beach)}</td>`;
-      case 'air':   return `<td class="num c-air">${r.air ? r.air + ' min' : '—'}</td>`;
+      case 'air':   return `<td class="num c-air">${r.air ? r.air + ' min' + (r.airport ? ' ' + r.airport : '') : '—'}</td>`;
       case 'best':  return `<td class="c-best">${esc(r.best)}</td>`;
       case 'roi':   return `<td class="num c-roi"${tint(pctl(sorted(rows.map(x => x.roi[state.br])), r.roi[state.br]))}><b>${r.roi[state.br]}%</b></td>`;
       case 'opt':   return `<td class="num c-opt">${BR_SHORT[r.optBr]} · ${money(mid(r.villa[r.optBr]))} → ${r.roi[r.optBr]}%</td>`;
@@ -3850,7 +4606,7 @@ document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeArea(
       ['Appreciation', r => '≈' + r.lappr + '%/yr', (a, b) => a > b],
       ['Years to 2×', r => r.x2 + ' yr', (a, b) => a < b],
       ['Occupancy', r => r.occ + '%', (a, b) => a > b],
-      ['Airport', r => r.air + ' min', (a, b) => a < b],
+      ['Airport', r => r.air + ' min' + (r.airport ? ' ' + r.airport : ''), (a, b) => a < b],
       ['Driver', r => r.driver, null],
       ['Core mid', r => r.segmid > 0 ? money(r.segmid) : '—', null],
       ['Tenure', r => (r.tenureChip && r.tenureChip.label) || '—', null],
@@ -3877,7 +4633,7 @@ document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeArea(
         <svg class="radar__svg" viewBox="0 0 220 216">${svg}</svg>
       </div>
       <div class="radar__right">${table}
-        <div class="tierpop__note">Every axis is this place's rank among all 78 — a full pentagon would beat the whole island on yield, growth, bookings, affordability and access at once.</div>
+        <div class="tierpop__note">Every axis is this place's rank among all ${rows.length} — a full pentagon would beat the whole island on yield, growth, bookings, affordability and access at once.</div>
       </div>`;
     panel.classList.add('on');
     panel.setAttribute('aria-hidden', 'false');
@@ -4036,6 +4792,13 @@ document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeArea(
     }
   });
   observer.observe(document.body, { attributes: true, attributeFilter: ['data-mode'] });
+
+  // Boot: honest FX note before compare open (static #ledgerNote may lag meta.idr_per_usd)
+  try {
+    const _ln = document.getElementById('ledgerNote');
+    if (_ln && typeof IDR_NOTE === 'string') _ln.textContent = IDR_NOTE;
+  } catch (e) {}
+
 
   document.addEventListener('keydown', e => {
     if (e.key !== 'Escape') return;
